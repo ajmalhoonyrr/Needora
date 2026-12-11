@@ -1,4 +1,4 @@
-const inputClass =
+export const inputClass =
   "w-full rounded-xl border px-4 py-3.5 text-[15px] text-ink outline-none placeholder:text-[#8a99b2] focus:border-brand focus:bg-white";
 
 type BaseProps = {
@@ -106,14 +106,22 @@ export function TextArea({
   );
 }
 
-export function SubmitButton({ children, loading }: { children: React.ReactNode; loading?: boolean }) {
+export function SubmitButton({
+  children,
+  loading,
+  loadingText = "Sending...",
+}: {
+  children: React.ReactNode;
+  loading?: boolean;
+  loadingText?: string;
+}) {
   return (
     <button
       type="submit"
       disabled={loading}
       className="mt-1 w-full rounded-xl bg-brand-gradient px-6 py-3.5 text-[15px] font-semibold text-white disabled:opacity-60"
     >
-      {loading ? "Sending..." : children}
+      {loading ? loadingText : children}
     </button>
   );
 }
