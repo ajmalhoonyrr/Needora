@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b1f3a;
+  --color-muted: #5b6b85;
+  --color-line: #e3eaf6;
+  --color-canvas: #f4f7fb;
+  --color-brand: #006dfc;
+  --color-brand-soft: #eaf2ff;
+  /* a shade darker for small text on light-blue/grey backgrounds (passes WCAG AA) */
+  --color-brand-ink: #005fdd;
+  --color-footer-text: #9fb3d1;
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-poppins);
+
+  --shadow-card: 0 8px 12px #0a1f401a;
+
+  --animate-float: float 6s ease-in-out infinite;
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+}
+
+/* page container: 1120px content like the figma frame, a bit wider on big screens */
+@utility wrap {
+  width: 100%;
+  max-width: 1168px;
+  margin-inline: auto;
+  padding-inline: 24px;
+
+  @media (width >= 96rem) {
+    max-width: 1328px;
+  }
+}
+
+@utility bg-brand-gradient {
+  background-image: linear-gradient(155deg, #0062f0 0%, #0a8fe0 71%);
+}
+
+@utility bg-navy-gradient {
+  background-image: linear-gradient(165deg, #0b1f3a 0%, #0a3a7a 71%);
+}
+
+body {
+  color: var(--color-ink);
+  background: #fff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* keyboard focus, same look everywhere (classes like outline-none still win) */
+:where(a, button, input, select, textarea, summary, [role="switch"]):focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
