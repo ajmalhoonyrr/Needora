@@ -1,133 +1,92 @@
 import type { Tone } from "./admin";
+import { label, timeAgo } from "@/lib/admin-api";
 
-// Staff, roles, audit log and system settings. Demo records until the admin API is live.
-// Ayesha Bilal is the signed-in staff member (staffUser in admin.ts).
+// Staff, roles, audit log and system settings. Records come from /api/v1/admin/staff, /admin/audit
+// and /admin/settings; this file keeps the shapes and the fixed lists.
 
-// roles a new member can be invited with
-export const inviteRoles = ["Operations admin", "Verification", "Finance", "Support", "Read only"];
+// roles a new member can be given (label shown -> backend role code)
+export const inviteRoles = ["Support", "Admin", "Super admin"];
+export const roleCodes: Record<string, string> = { Support: "support", Admin: "admin", "Super admin": "super_admin" };
+export const staffRoles = ["support", "admin", "super_admin"];
 
-export type StaffMember = {
-  name: string;
-  email: string;
-  role: string;
-  lastActive: string;
-  twoFactor: boolean;
-  status: "Active" | "Pending";
+// GET /admin/staff -> items[] (user_view)
+export type ApiStaff = {
+  id: string;
+  phone: string;
+  email: string | null;
+  full_name: string | null;
+  roles: string[];
+  account_status: string;
+  created_at: string;
 };
 
-export const staffStatusTone: Record<StaffMember["status"], Tone> = { Active: "green", Pending: "amber" };
+export const staffStatusTone: Record<string, Tone> = { Active: "green", Pending: "amber", Suspended: "red", Banned: "red" };
 
-export const staffMembers: StaffMember[] = [
-  { name: "Ayesha Bilal", email: "ayesha@needora.pk", role: "Operations admin", lastActive: "Today", twoFactor: true, status: "Active" },
-  { name: "Hamza Raza", email: "hamza@needora.pk", role: "Finance", lastActive: "Today", twoFactor: true, status: "Active" },
-  { name: "Sara Latif", email: "sara@needora.pk", role: "Support", lastActive: "3 d ago", twoFactor: false, status: "Pending" },
-];
+// highest staff role of a person, e.g. "Super admin"
+export function staffRole(m: ApiStaff) {
+  const code = [...staffRoles].reverse().find((r) => m.roles.includes(r));
+  return code ? label(code) : "-";
+}
 
 // ---- A-52 role & permission matrix ----
+// These match the checks in the backend (support < admin < super_admin).
 
 export const permissions = ["View", "Edit", "Approve", "Export"];
 
-// one row per role, same order as `permissions`
 export const roleMatrix: { role: string; allowed: boolean[] }[] = [
-  { role: "Verification", allowed: [true, true, true, false] },
-  { role: "Finance", allowed: [true, true, true, true] },
   { role: "Support", allowed: [true, true, false, false] },
-  { role: "Read only", allowed: [true, false, false, false] },
+  { role: "Admin", allowed: [true, true, true, true] },
+  { role: "Super admin", allowed: [true, true, true, true] },
 ];
 
 // ---- audit log (A-18 tab, A-53 detail) ----
 
-export type AuditEvent = {
+export type AuditEntry = {
   id: string;
-  actor: string;
+  admin: string | null;
   action: string;
-  area: string;
-  time: string;
-  // changed fields: "before" is removed, "after" is added
-  changes: { field: string; before?: string; after?: string }[];
-  // fields that stayed the same, shown greyed out under the diff
-  context: { field: string; value: string }[];
+  target_type: string;
+  target_id: string | null;
+  reason: string | null;
+  meta: Record<string, unknown> | null;
+  created_at: string;
 };
 
-export const auditEvents: AuditEvent[] = [
-  {
-    id: "AE-9921",
-    actor: "Ayesha Bilal",
-    action: "Changed matching radius",
-    area: "Matching",
-    time: "Today 11:20",
-    changes: [{ field: "maxRadius", before: "20 km", after: "25 km" }],
-    context: [{ field: "version", value: "v7" }],
-  },
-  {
-    id: "AE-9918",
-    actor: "Hamza Raza",
-    action: "Issued refund",
-    area: "Payments",
-    time: "Today 09:41",
-    changes: [
-      { field: "refunded", before: "Rs 0", after: "Rs 400" },
-      { field: "paymentStatus", before: "Paid", after: "Partly refunded" },
-    ],
-    context: [{ field: "job", value: "JOB-1140" }],
-  },
-  {
-    id: "AE-9912",
-    actor: "Ayesha Bilal",
-    action: "Changed role permissions",
-    area: "Staff & Audit",
-    time: "Yesterday 15:30",
-    changes: [{ field: "Support.approve", before: "true", after: "false" }],
-    context: [{ field: "Support.edit", value: "true" }],
-  },
-  {
-    id: "AE-9907",
-    actor: "Sara Latif",
-    action: "Added account note",
-    area: "Customers",
-    time: "Dec 09 14:12",
-    changes: [{ field: "note", after: "Repeat-complaint check" }],
-    context: [{ field: "customer", value: "CUS-0412" }],
-  },
-];
-
-export function getAuditEvent(id: string) {
-  return auditEvents.find((e) => e.id === id);
+// turns audit rows into "Recent activity" items (titles must be unique for the list keys)
+export function auditActivity(entries: AuditEntry[], count = 4) {
+  const seen = new Set<string>();
+  const items: { title: string; text: string; meta: string; href: string }[] = [];
+  for (const a of entries) {
+    const title = label(a.action);
+    if (seen.has(title)) continue;
+    seen.add(title);
+    items.push({ title, text: `By ${a.admin ?? "system"}`, meta: timeAgo(a.created_at), href: `/admin/staff/audit/${a.id}` });
+    if (items.length === count) break;
+  }
+  return items;
 }
-
-// ---- A-51 recent invitations ----
-
-export const recentInvites = staffMembers.filter((m) => m.name !== "Hamza Raza");
 
 // ---- A-19 system settings ----
 
-export const generalSettings = {
-  platformName: "Needora",
-  supportEmail: "help@needora.pk",
-  language: "English",
-  currency: "PKR",
-};
+export type ApiSetting = { key: string; value: unknown; default: unknown; updated_at: string | null };
 
-export const languages = ["English", "Urdu"];
-export const currencies = ["PKR"];
-
-export const settingSwitches = [
-  { label: "Maintenance mode", text: "Pause new requests", on: false },
-  { label: "Require 2FA for staff", on: true },
-  { label: "Customer chat", on: true },
+// text / number settings shown in the "General" card
+export const generalFields: { key: string; label: string; type?: string }[] = [
+  { key: "support_phone", label: "Support phone" },
+  { key: "support_email", label: "Support email", type: "email" },
+  { key: "maintenance_banner", label: "Maintenance banner" },
+  { key: "platform_fee_percent", label: "Platform fee (%)", type: "number" },
 ];
 
-// ---- bottom cards shared by every screen in this section (same as Figma) ----
-
-export const recentActivity = [
-  { title: "Role updated", text: "By Ayesha Bilal", meta: "2 min ago" },
-  { title: "Invite sent", text: "To a new support agent", meta: "18 min ago" },
-  { title: "2FA turned on", text: "For a finance user", meta: "1 h ago" },
-  { title: "Audit entry", text: "Recorded automatically", meta: "3 h ago" },
+// on/off settings shown in the "Switches" card (ai_enabled stays off until the AI module is ready)
+export const settingSwitches: { key: string; label: string; text?: string }[] = [
+  { key: "auto_broadcast_leads", label: "Auto-send leads", text: "Send new requests to the top 5 pros" },
+  { key: "arrival_code_required", label: "Arrival code", text: "Pro enters the customer's 4 digit code" },
+  { key: "free_cancel_before_arrival", label: "Free cancel before arrival" },
+  { key: "pro_verification_required", label: "Pro verification required" },
 ];
 
 export const relatedRecords = [
-  { title: "Last change", text: "Open the latest audit event", meta: "View", href: "/admin/staff/audit/AE-9921" },
   { title: "Roles & permissions", text: "Who can do what", meta: "View", href: "/admin/staff/roles" },
   { title: "Audit trail", text: "See every change", meta: "View", href: "/admin/staff" },
   { title: "System settings", text: "Security and platform options", meta: "Open", href: "/admin/settings" },

@@ -87,6 +87,7 @@ export function ConfirmAction({
   icon,
   small,
   confirmLabel = "Confirm",
+  onConfirm,
 }: {
   label: string;
   title: string;
@@ -96,17 +97,33 @@ export function ConfirmAction({
   icon?: IconName;
   small?: boolean;
   confirmLabel?: string;
+  // optional server call; if it throws, its message is shown and the dialog stays open
+  onConfirm?: (reason: string) => Promise<unknown> | unknown;
 }) {
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState("");
   const [error, setError] = useState(false);
+  const [serverError, setServerError] = useState("");
+  const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState("");
   const reasonId = useId();
 
-  function confirm() {
+  async function confirm() {
     if (reason.trim().length < 5) {
       setError(true);
       return;
+    }
+    if (onConfirm) {
+      setBusy(true);
+      setServerError("");
+      try {
+        await onConfirm(reason.trim());
+      } catch (e) {
+        setServerError(e instanceof Error ? e.message : "Something went wrong. Please try again.");
+        return;
+      } finally {
+        setBusy(false);
+      }
     }
     setOpen(false);
     setReason("");
@@ -141,11 +158,16 @@ export function ConfirmAction({
             Please write a short reason (at least 5 characters).
           </p>
         )}
+        {serverError && (
+          <p role="alert" className="mt-1.5 text-[13px] text-[#d92d20]">
+            {serverError}
+          </p>
+        )}
         <div className="mt-5 flex justify-end gap-2.5">
           <button type="button" onClick={() => setOpen(false)} className={buttonClass("ghost")}>
             Cancel
           </button>
-          <button type="button" onClick={confirm} className={buttonClass(variant === "danger" ? "danger" : "primary")}>
+          <button type="button" onClick={confirm} disabled={busy} className={buttonClass(variant === "danger" ? "danger" : "primary")}>
             {confirmLabel}
           </button>
         </div>
@@ -181,8 +203,26 @@ export function ToastButton({
   );
 }
 
-export function Toggle({ label, text, defaultOn = false }: { label: string; text?: string; defaultOn?: boolean }) {
-  const [on, setOn] = useState(defaultOn);
+export function Toggle({
+  label,
+  text,
+  defaultOn = false,
+  checked,
+  onChange,
+}: {
+  label: string;
+  text?: string;
+  defaultOn?: boolean;
+  // pass checked + onChange to control it from the page
+  checked?: boolean;
+  onChange?: (on: boolean) => void;
+}) {
+  const [own, setOwn] = useState(defaultOn);
+  const on = checked ?? own;
+  function setOn(next: boolean) {
+    setOwn(next);
+    onChange?.(next);
+  }
   return (
     <div className="flex items-center justify-between gap-4 py-3">
       <div>

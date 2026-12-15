@@ -1,32 +1,38 @@
-import { notFound } from "next/navigation";
-import { PageHeader, Card, KeyValues, Pill, Split, buttonClass } from "@/components/admin/ui";
-import { ToastButton } from "@/components/admin/interactive";
-import { templates, getTemplate, templateStatusTone } from "@/data/admin-content";
+"use client";
+
+import { useParams } from "next/navigation";
+import { PageHeader, Card, KeyValues, Pill, Split, EmptyState, buttonClass } from "@/components/admin/ui";
+import { ConfirmAction } from "@/components/admin/interactive";
+import { api, label, useAdminData } from "@/lib/admin-api";
+import { templateStatus, templateStatusTone, type Template } from "@/data/admin-content";
 import SectionFooter from "../../_components/SectionFooter";
+import LoadNote from "../../../staff/_components/LoadNote";
 import TemplateForm from "./TemplateForm";
 
-// demo ids are known ahead of time
-export const instant = false;
+// A-47 Notification template editor ([id] is the template key, e.g. quote_sent)
+export default function TemplatePage() {
+  const { id } = useParams<{ id: string }>();
+  const { data, loading, error, reload } = useAdminData<{ items: Template[] }>("/admin/templates");
+  const template = data?.items.find((t) => t.key === id);
 
-export function generateStaticParams() {
-  return templates.map((t) => ({ id: t.id }));
-}
-
-// A-47 Notification template editor
-export default async function TemplatePage(props: PageProps<"/admin/content/templates/[id]">) {
-  const { id } = await props.params;
-  const template = getTemplate(id);
-  if (!template) notFound();
+  if (!template) {
+    return (
+      <Card>
+        {data ? <EmptyState title="Template not found" text="Go back and pick a template from the list." /> : <LoadNote loading={loading} error={error} />}
+      </Card>
+    );
+  }
 
   return (
     <>
       <PageHeader
-        title={`Template: ${template.name}`}
-        text={template.channel === "Push" ? "Push notification" : `${template.channel} notification`}
+        title={`Template: ${label(template.key)}`}
+        text="Push notification"
         back={{ href: "/admin/content", label: "Notifications & Content" }}
         actions={
           <>
-            <ToastButton label="Send test" message="Test sent to your device" />
+            {/* no test-send endpoint yet, see backend-gaps.md */}
+            <ConfirmAction label="Send test" title="Send a test" text="Sends this template to your own device." done="Test sent to your device" onConfirm={() => api(`/admin/templates/${template.key}/test`, { body: {} })} />
             {/* submits the form below through the form attribute */}
             <button type="submit" form="template-form" className={buttonClass("primary")}>
               Save
@@ -40,15 +46,15 @@ export default async function TemplatePage(props: PageProps<"/admin/content/temp
           <Card title="Delivery">
             <KeyValues
               items={[
-                { label: "Channel", value: template.channel },
-                { label: "Trigger", value: template.name },
-                { label: "Status", value: <Pill tone={templateStatusTone[template.status]}>{template.status}</Pill> },
+                { label: "Channel", value: "Push" },
+                { label: "Trigger", value: label(template.key) },
+                { label: "Status", value: <Pill tone={templateStatusTone[templateStatus(template)]}>{templateStatus(template)}</Pill> },
               ]}
             />
           </Card>
         }
       >
-        <TemplateForm template={template} />
+        <TemplateForm key={template.key} template={template} onSaved={reload} />
       </Split>
 
       <SectionFooter />

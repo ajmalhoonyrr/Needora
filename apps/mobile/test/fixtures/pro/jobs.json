@@ -1,0 +1,109 @@
+{
+ "items": [
+  {
+   "id": "72a821ff-0e2f-4606-a5d7-09ac4e96399c",
+   "code": "JOB-661533",
+   "title": "Kitchen tap is leaking under the sink",
+   "category": {
+    "id": "5fa03fad-3088-4702-ace8-015124b70e35",
+    "name": "Plumbing",
+    "icon_key": "water_drop"
+   },
+   "status": "CLOSED",
+   "urgency": "NORMAL",
+   "area": "Madhalii Road, Sahiwal",
+   "visit_fee": 500,
+   "preferred_from": "2026-12-14T11:00:00+00:00",
+   "created_at": "2026-12-14T17:32:23.323248+00:00",
+   "updated_at": "2026-12-15T01:20:17.239988+00:00",
+   "payment": {
+    "id": "0cf5ae20-868a-416e-9c9f-8365d00bf238",
+    "code": "TX-775841",
+    "job_id": "72a821ff-0e2f-4606-a5d7-09ac4e96399c",
+    "job_title": "Kitchen tap is leaking under the sink",
+    "job_code": "JOB-661533",
+    "method": "CASH",
+    "amount": 1650,
+    "currency": "PKR",
+    "status": "CASH_CONFIRMED",
+    "customer_confirmed_at": "2026-12-15T01:10:56.105147+00:00",
+    "pro_confirmed_at": "2026-12-15T01:20:17.231550+00:00",
+    "settled_at": "2026-12-15T01:20:17.231576+00:00",
+    "refunded_amount": 0,
+    "created_at": "2026-12-15T01:10:29.242936+00:00",
+    "platform_fee": 165,
+    "pro_earning": 1485
+   }
+  },
+  {
+   "id": "7ca57c88-dff1-4baf-9244-163c3187d029",
+   "code": "JOB-834578",
+   "title": "Kitchen tap leak",
+   "category": {
+    "id": "5fa03fad-3088-4702-ace8-015124b70e35",
+    "name": "Plumbing",
+    "icon_key": "water_drop"
+   },
+   "status": "DISPUTED",
+   "urgency": "NORMAL",
+   "area": "Model Town",
+   "visit_fee": 500,
+   "preferred_from": null,
+   "created_at": "2026-12-14T13:33:39.697531+00:00",
+   "updated_at": "2026-12-14T17:05:19.458189+00:00",
+   "payment": {
+    "id": "57b31c7d-8dda-4a4c-9011-d1829027129b",
+    "code": "TX-943196",
+    "job_id": "7ca57c88-dff1-4baf-9244-163c3187d029",
+    "job_title": "Kitchen tap leak",
+    "job_code": "JOB-834578",
+    "method": "CASH",
+    "amount": 2800,
+    "currency": "PKR",
+    "status": "CASH_DUE",
+    "customer_confirmed_at": "2026-12-14T17:05:19.255667+00:00",
+    "pro_confirmed_at": null,
+    "settled_at": null,
+    "refunded_amount": 0,
+    "created_at": "2026-12-14T13:34:07.154221+00:00",
+    "platform_fee": 280,
+    "pro_earning": 2520
+   }
+  },
+  {
+   "id": "7e423930-f0c4-4494-b482-5f90867e7652",
+   "code": "JOB-341216",
+   "title": "Test leak",
+   "category": {
+    "id": "5fa03fad-3088-4702-ace8-015124b70e35",
+    "name": "Plumbing",
+    "icon_key": "water_drop"
+   },
+   "status": "CLOSED",
+   "urgency": "NORMAL",
+   "area": "Farid Town",
+   "visit_fee": 500,
+   "preferred_from": null,
+   "created_at": "2026-12-14T17:03:39.742339+00:00",
+   "updated_at": "2026-12-14T17:03:40.257200+00:00",
+   "payment": {
+    "id": "f61c7f38-6d49-4ad8-8388-8aae022fe85b",
+    "code": "TX-604345",
+    "job_id": "7e423930-f0c4-4494-b482-5f90867e7652",
+    "job_title": "Test leak",
+    "job_code": "JOB-341216",
+    "method": "CASH",
+    "amount": 1500,
+    "currency": "PKR",
+    "status": "CASH_CONFIRMED",
+    "customer_confirmed_at": null,
+    "pro_confirmed_at": "2026-12-14T17:03:40.253905+00:00",
+    "settled_at": "2026-12-14T17:03:40.253920+00:00",
+    "refunded_amount": 0,
+    "created_at": "2026-12-14T17:03:40.202790+00:00",
+    "platform_fee": 150,
+    "pro_earning": 1350
+   }
+  }
+ ]
+}

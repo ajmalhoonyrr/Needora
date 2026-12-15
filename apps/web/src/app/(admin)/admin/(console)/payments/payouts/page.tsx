@@ -1,46 +1,88 @@
-import { PageHeader, Card, DataTable, Pill, RowLink, InfoNote, ActivityList } from "@/components/admin/ui";
-import { ConfirmAction } from "@/components/admin/interactive";
-import { payoutBatch, commissionRate, rupees, paymentActivity, paymentLinks } from "@/data/admin-money";
+"use client";
 
-// A-43 Payout batch preparation & release
+import { PageHeader, Card, DataTable, Pill, RowLink, InfoNote, ActivityList, EmptyState } from "@/components/admin/ui";
+import { api, useAdminData, rupees, shortDate, timeAgo, label } from "@/lib/admin-api";
+import { moneyStatusTone, paymentLinks, type ApiPayout } from "@/data/admin-money";
+import ReasonButton from "../_components/ReasonButton";
+
+// payout_method is whatever the pro saved, e.g. { provider: "JazzCash", account: "..." }
+function methodText(method: ApiPayout["method"]) {
+  if (!method) return "-";
+  return method.provider ?? method.type ?? method.bank ?? (Object.values(method)[0] || "-");
+}
+
+// A-43 Payout requests from professionals
 export default function PayoutsPage() {
-  const batch = payoutBatch;
+  const { data, error, loading, reload } = useAdminData<{ items: ApiPayout[] }>("/admin/payouts", ["payout.", "payment."]);
+
+  const rows = data?.items ?? [];
+  const waiting = rows.filter((p) => p.status === "REQUESTED");
+  const total = waiting.reduce((sum, p) => sum + p.amount, 0);
+
+  async function decide(p: ApiPayout, status: "PAID" | "REJECTED", note: string) {
+    await api(`/admin/payouts/${p.id}/decision`, { body: { status, note } });
+    reload();
+    return status === "PAID" ? `${p.code} marked as paid` : `${p.code} rejected`;
+  }
 
   return (
     <>
       <PageHeader
-        title={`Payout Batch ${batch.id}`}
-        text={`${batch.pros} professionals · ${rupees(batch.total)}`}
+        title="Payout Requests"
+        text={`${waiting.length} waiting · ${rupees(total)}`}
         back={{ href: "/admin/payments", label: "Payments" }}
-        actions={
-          <>
-            <ConfirmAction label="Hold" title={`Hold batch ${batch.id}`} done="Payout batch put on hold" />
-            <ConfirmAction
-              label="Release batch"
-              icon="wallet"
-              variant="primary"
-              title={`Release batch ${batch.id}`}
-              text={`${batch.pros} professionals will be paid ${rupees(batch.total)} in total. Pros on hold are skipped. This is recorded in the audit log.`}
-              done="Payout batch released"
-              confirmLabel="Release"
-            />
-          </>
-        }
       />
 
       <Card className="mb-4">
-        <DataTable
-          rows={batch.lines}
-          rowKey={(p) => p.id}
-          columns={[
-            { label: "Professional", cell: (p) => <RowLink href={`/admin/professionals/${p.id}`}>{p.pro}</RowLink> },
-            { label: "Jobs", cell: (p) => p.jobs },
-            { label: "Gross", cell: (p) => rupees(p.gross) },
-            { label: "Commission", cell: (p) => rupees(Math.round(p.gross * commissionRate)) },
-            { label: "Net", cell: (p) => rupees(p.gross - Math.round(p.gross * commissionRate)) },
-            { label: "Status", cell: (p) => (p.onHold ? <Pill tone="amber">On hold</Pill> : <Pill tone="green">Ready</Pill>) },
-          ]}
-        />
+        {loading ? (
+          <p className="py-10 text-center text-[13.5px] text-muted">Loading payouts...</p>
+        ) : error ? (
+          <EmptyState title="Could not load payouts" text={error.message} />
+        ) : (
+          <DataTable
+            rows={rows}
+            rowKey={(p) => p.id}
+            emptyTitle="No payout requests"
+            empty="Professionals request payouts from their app."
+            columns={[
+              { label: "Professional", cell: (p) => <RowLink href={`/admin/professionals/${p.professional_id}`}>{p.professional}</RowLink> },
+              { label: "Request", cell: (p) => p.code },
+              { label: "Amount", cell: (p) => rupees(p.amount) },
+              { label: "Method", cell: (p) => methodText(p.method) },
+              { label: "Date", cell: (p) => shortDate(p.created_at) },
+              { label: "Status", cell: (p) => <Pill tone={moneyStatusTone(p.status)}>{label(p.status)}</Pill> },
+              {
+                label: "Action",
+                cell: (p) =>
+                  p.status === "REQUESTED" ? (
+                    <div className="flex gap-2">
+                      <ReasonButton
+                        small
+                        label="Reject"
+                        title={`Reject ${p.code}`}
+                        text="The professional is told why. This is recorded in the audit log."
+                        confirmLabel="Reject"
+                        variant="danger"
+                        onConfirm={(note) => decide(p, "REJECTED", note)}
+                      />
+                      <ReasonButton
+                        small
+                        label="Mark paid"
+                        variant="primary"
+                        title={`Pay ${p.code}`}
+                        text={`Only confirm after ${rupees(p.amount)} has been sent to ${p.professional}. This is recorded in the audit log.`}
+                        field="Note"
+                        confirmLabel="Mark paid"
+                        onConfirm={(note) => decide(p, "PAID", note)}
+                      />
+                    </div>
+                  ) : (
+                    <span className="text-[12.5px] text-muted">{p.note || "-"}</span>
+                  ),
+              },
+            ]}
+          />
+        )}
       </Card>
 
       <div className="mb-4">
@@ -49,10 +91,16 @@ export default function PayoutsPage() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title="Recent activity">
-          <ActivityList items={paymentActivity} />
+          <ActivityList
+            items={rows.slice(0, 4).map((p) => ({
+              title: `${p.code} ${label(p.status).toLowerCase()}`,
+              text: `${p.professional} · ${rupees(p.amount)}`,
+              meta: timeAgo(p.created_at),
+            }))}
+          />
         </Card>
         <Card title="Related records">
-          <ActivityList items={paymentLinks("JOB-1182", "CUS-0412", "/admin/payments/TXN-9021#ledger")} />
+          <ActivityList items={paymentLinks(null, null, rows[0]?.professional_id ?? null, "/admin/payments")} />
         </Card>
       </div>
     </>

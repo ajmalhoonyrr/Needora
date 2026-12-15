@@ -4,25 +4,34 @@ import { useState } from "react";
 import { PageHeader, Card, KeyValues, InfoNote, Split, buttonClass } from "@/components/admin/ui";
 import { Modal } from "@/components/admin/interactive";
 import { SelectField, TextArea, TextField } from "@/components/ui/FormFields";
-import { audienceRoles, cityReach } from "@/data/admin-content";
+import { api, useAdminData, ApiError } from "@/lib/admin-api";
+import { audienceRoles, audienceCodes } from "@/data/admin-content";
+import type { ApiZone } from "@/data/admin-catalogue";
 import SectionFooter from "../_components/SectionFooter";
 
 type Errors = { title?: string; body?: string };
 
 // A-48 Broadcast composer & audience preview
+// The backend sends in-app + push to everyone with the role; city targeting and SMS/email are not there yet.
 export default function BroadcastPage() {
-  const [title, setTitle] = useState("Service update");
-  const [body, setBody] = useState("We have added new areas in Sahiwal.");
+  const [title, setTitle] = useState("");
+  const [body, setBody] = useState("");
   const [channel, setChannel] = useState("Push");
   const [role, setRole] = useState(audienceRoles[0]);
-  const [city, setCity] = useState("Sahiwal");
+  const [city, setCity] = useState("All cities");
   const [errors, setErrors] = useState<Errors>({});
   const [previewOpen, setPreviewOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [sending, setSending] = useState(false);
   const [sent, setSent] = useState("");
+  const [failed, setFailed] = useState("");
 
-  const place = cityReach.find((c) => c.city === city) ?? cityReach[0];
-  const reach = role === "Customers" ? place.customers : role === "Professionals" ? place.pros : place.customers + place.pros;
+  const counts = useAdminData<{ customers: number; professionals: number }>("/admin/dashboard", ["account."]).data;
+  const zones = useAdminData<{ items: ApiZone[] }>("/admin/zones").data?.items ?? [];
+  const cities = ["All cities", ...new Set(zones.map((z) => z.city))];
+  const customers = counts?.customers ?? 0;
+  const pros = counts?.professionals ?? 0;
+  const reach = role === "Customers" ? customers : role === "Professionals" ? pros : customers + pros;
 
   // broadcasts always need a check and a confirmation before sending
   function sendNow() {
@@ -33,9 +42,20 @@ export default function BroadcastPage() {
     if (Object.keys(next).length === 0) setConfirmOpen(true);
   }
 
-  function confirmSend() {
-    setConfirmOpen(false);
-    setSent(`"${title}" is sending to ${reach.toLocaleString("en-US")} people.`);
+  async function confirmSend() {
+    setSending(true);
+    setFailed("");
+    try {
+      const res = await api<{ sent_count: number }>("/admin/broadcasts", { body: { audience: audienceCodes[role], title: title.trim(), body: body.trim() } });
+      setSent(`"${title}" sent to ${res.sent_count.toLocaleString("en-US")} people.`);
+      setTitle("");
+      setBody("");
+    } catch (e) {
+      setFailed(e instanceof ApiError ? e.message : "Could not send the broadcast.");
+    } finally {
+      setSending(false);
+      setConfirmOpen(false);
+    }
   }
 
   return (
@@ -61,6 +81,11 @@ export default function BroadcastPage() {
           <InfoNote tone="green">{sent}</InfoNote>
         </div>
       )}
+      {failed && (
+        <div className="mb-4">
+          <InfoNote tone="red">{failed}</InfoNote>
+        </div>
+      )}
 
       <Split
         side={
@@ -76,14 +101,14 @@ export default function BroadcastPage() {
           <div className="flex flex-col gap-4">
             <TextField label="Title" name="title" value={title} error={errors.title} onChange={(e) => setTitle(e.target.value)} />
             <TextArea label="Body" name="body" rows={3} value={body} error={errors.body} onChange={(e) => setBody(e.target.value)} />
-            <SelectField label="Channel" name="channel" placeholder="Choose channel" options={["Push", "SMS", "Email"]} value={channel} onChange={(e) => setChannel(e.target.value || "Push")} />
+            <SelectField label="Channel" name="channel" placeholder="Choose channel" options={["Push"]} value={channel} onChange={(e) => setChannel(e.target.value || "Push")} />
           </div>
         </Card>
 
         <Card title="Audience">
           <div className="grid gap-4 sm:grid-cols-2">
             <SelectField label="Role" name="role" placeholder="Choose role" options={audienceRoles} value={role} onChange={(e) => setRole(e.target.value || audienceRoles[0])} />
-            <SelectField label="City" name="city" placeholder="Choose city" options={cityReach.map((c) => c.city)} value={city} onChange={(e) => setCity(e.target.value || "Sahiwal")} />
+            <SelectField label="City" name="city" placeholder="Choose city" options={cities} value={city} onChange={(e) => setCity(e.target.value || "All cities")} />
           </div>
         </Card>
       </Split>
@@ -113,7 +138,7 @@ export default function BroadcastPage() {
           <button type="button" onClick={() => setConfirmOpen(false)} className={buttonClass("ghost")}>
             Cancel
           </button>
-          <button type="button" onClick={confirmSend} className={buttonClass("primary")}>
+          <button type="button" onClick={confirmSend} disabled={sending} className={buttonClass("primary")}>
             Send now
           </button>
         </div>

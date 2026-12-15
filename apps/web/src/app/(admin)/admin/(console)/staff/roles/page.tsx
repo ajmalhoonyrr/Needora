@@ -3,12 +3,14 @@
 import { useState } from "react";
 import { PageHeader, Card, DataTable, type Column } from "@/components/admin/ui";
 import { ConfirmAction } from "@/components/admin/interactive";
+import { api } from "@/lib/admin-api";
 import { roleMatrix, permissions } from "@/data/admin-staff";
 import BottomCards from "../_components/BottomCards";
 
 type Row = (typeof roleMatrix)[number] & { index: number };
 
 // A-52 Role & Permission Matrix
+// Permissions are fixed in the backend for now; saving calls PUT /admin/roles (see backend-gaps.md).
 export default function RolesPage() {
   const [matrix, setMatrix] = useState(roleMatrix.map((r) => r.allowed));
 
@@ -40,7 +42,21 @@ export default function RolesPage() {
         title="Role Permissions"
         text="What each role can do"
         back={{ href: "/admin/staff", label: "Staff, Roles & Audit" }}
-        actions={<ConfirmAction label="Save" variant="primary" title="Save role permissions" done="Permissions saved" confirmLabel="Save" />}
+        actions={
+          <ConfirmAction
+            label="Save"
+            variant="primary"
+            title="Save role permissions"
+            done="Permissions saved"
+            confirmLabel="Save"
+            onConfirm={(reason) =>
+              api("/admin/roles", {
+                method: "PUT",
+                body: { roles: roleMatrix.map((r, i) => ({ role: r.role, allowed: permissions.filter((_, c) => matrix[i][c]) })), reason },
+              })
+            }
+          />
+        }
       />
 
       <Card title="Permissions">

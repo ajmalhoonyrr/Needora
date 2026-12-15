@@ -1,36 +1,50 @@
-import { notFound } from "next/navigation";
-import { PageHeader, Card, Pill, RowLink, KeyValues, ActivityList, InfoNote } from "@/components/admin/ui";
-import { ConfirmAction, ToastButton } from "@/components/admin/interactive";
+"use client";
+
+import { useParams } from "next/navigation";
+import { PageHeader, Card, Pill, RowLink, KeyValues, ActivityList, InfoNote, EmptyState, ButtonLink } from "@/components/admin/ui";
 import Step from "../_components/Step";
-import { transactions, getTransaction, txnStatusTone, rupees, jobHref, paymentActivity, paymentLinks } from "@/data/admin-money";
+import { useAdminData, rupees, shortDate, timeAgo, label } from "@/lib/admin-api";
+import { moneyStatusTone, paymentLinks, type ApiPayment, type ApiRefund } from "@/data/admin-money";
 
-export const instant = false;
+type PaymentDetail = ApiPayment & {
+  events: { event_type: string; note: string | null; created_at: string }[];
+  refunds: ApiRefund[];
+};
 
-export function generateStaticParams() {
-  return transactions.map((t) => ({ id: t.id }));
+function when(iso: string | null) {
+  return iso ? `${shortDate(iso)} ${new Date(iso).toLocaleTimeString("en-PK", { hour: "2-digit", minute: "2-digit" })}` : undefined;
 }
 
-// A-42 Payment transaction & ledger reconciliation
-export default async function TransactionPage(props: PageProps<"/admin/payments/[id]">) {
-  const { id } = await props.params;
-  const txn = getTransaction(id);
-  if (!txn) notFound();
+// A-42 Payment transaction & ledger
+export default function TransactionPage() {
+  const { id } = useParams<{ id: string }>();
+  const { data: txn, error, loading } = useAdminData<PaymentDetail>(`/admin/payments/${id}`, ["payment.", "job."]);
 
-  const { ledger } = txn;
-  const reconciled = Boolean(ledger.reconciled);
+  if (loading) return <p className="py-10 text-center text-[13.5px] text-muted">Loading payment...</p>;
+  if (error || !txn) return <EmptyState title="Could not load this payment" text={error?.message ?? "Payment not found."} />;
+
+  const cash = txn.method === "CASH";
+  // ledger steps in order; the first one without a time is the current one
+  const steps = [
+    { title: "Payment created", time: when(txn.created_at) },
+    { title: "Customer confirmed", time: when(txn.customer_confirmed_at) },
+    { title: cash ? "Cash received by professional" : "Payment received", time: when(txn.pro_confirmed_at) },
+    { title: "Settled", time: when(txn.settled_at) },
+  ];
+  const current = steps.findIndex((s) => !s.time);
+  const pendingRefund = txn.refunds.find((r) => r.status === "PENDING" || r.status === "APPROVED");
 
   return (
     <>
       <PageHeader
-        title={txn.id}
-        text={txn.status === "Failed" ? "Failed online payment" : `${txn.method} payment · reconciled`}
+        title={txn.code}
+        text={`${cash ? "Cash" : "Online"} payment · ${label(txn.status).toLowerCase()}`}
         back={{ href: "/admin/payments", label: "Payments" }}
         actions={
-          !reconciled && (
-            <>
-              {!ledger.callback && <ToastButton label="Retry callback" message="Callback retry sent to the gateway" />}
-              <ConfirmAction label="Mark reconciled" icon="shield" variant="primary" title={`Mark ${txn.id} as reconciled`} done="Transaction marked as reconciled" />
-            </>
+          pendingRefund && (
+            <ButtonLink href="/admin/payments/refunds" variant="primary">
+              Open refund
+            </ButtonLink>
           )
         }
       />
@@ -40,22 +54,30 @@ export default async function TransactionPage(props: PageProps<"/admin/payments/
           <Card title="Transaction">
             <KeyValues
               items={[
-                { label: "Job", value: <RowLink href={jobHref(txn.job)}>{txn.job}</RowLink> },
-                { label: "Method", value: txn.method },
+                { label: "Job", value: <RowLink href={`/admin/jobs/${txn.job_id}`}>{txn.job_code}</RowLink> },
+                { label: "Method", value: cash ? "Cash" : label(txn.method) },
                 { label: "Amount", value: rupees(txn.amount) },
-                { label: "Gateway code", value: <Pill tone={txnStatusTone[txn.status]}>{txn.gateway}</Pill> },
+                { label: "Platform fee", value: rupees(txn.platform_fee) },
+                { label: "Pro earning", value: rupees(txn.pro_earning) },
+                { label: "Refunded", value: rupees(txn.refunded_amount) },
+                { label: "Status", value: <Pill tone={moneyStatusTone(txn.status)}>{label(txn.status)}</Pill> },
               ]}
             />
           </Card>
-          {txn.status === "Failed" && <InfoNote tone="amber">Gateway response was not received. Check reconciliation.</InfoNote>}
+          {!cash && <InfoNote tone="amber">Online payments are not live yet. Only cash payments are collected for now.</InfoNote>}
         </div>
 
         <div id="ledger" className="scroll-mt-6">
           <Card title="Ledger">
             <ol className="flex flex-col gap-4">
-              <Step title="Payment started" time={ledger.started} state="done" />
-              <Step title="Gateway callback" time={ledger.callback ?? "Not received"} state={ledger.callback ? "done" : "current"} />
-              <Step title="Reconciled" time={ledger.reconciled} state={reconciled ? "done" : ledger.callback ? "current" : "waiting"} />
+              {steps.map((s, i) => (
+                <Step
+                  key={s.title}
+                  title={s.title}
+                  time={s.time ?? "Not yet"}
+                  state={s.time ? "done" : i === current ? "current" : "waiting"}
+                />
+              ))}
             </ol>
           </Card>
         </div>
@@ -63,10 +85,24 @@ export default async function TransactionPage(props: PageProps<"/admin/payments/
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title="Recent activity">
-          <ActivityList items={paymentActivity} />
+          {txn.events.length ? (
+            <ul className="flex flex-col gap-3">
+              {[...txn.events].reverse().map((e, i) => (
+                <li key={i} className="flex items-start justify-between gap-3 text-[13.5px]">
+                  <span>
+                    <span className="block font-medium text-ink">{label(e.event_type)}</span>
+                    {e.note && <span className="block text-[12.5px] text-muted">{e.note}</span>}
+                  </span>
+                  <span className="shrink-0 text-[12px] text-muted">{timeAgo(e.created_at)}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-[13.5px] text-muted">No activity yet.</p>
+          )}
         </Card>
         <Card title="Related records">
-          <ActivityList items={paymentLinks(txn.job, txn.customerId, "#ledger")} />
+          <ActivityList items={paymentLinks(txn.job_id, txn.customer_id ?? null, txn.professional_id ?? null, "#ledger")} />
         </Card>
       </div>
     </>

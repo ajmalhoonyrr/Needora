@@ -1,22 +1,26 @@
-import { notFound } from "next/navigation";
+"use client";
+
+import { useState } from "react";
 import { PageHeader, Card, Pill, InfoNote, Split } from "@/components/admin/ui";
 import { ConfirmAction, Toggle } from "@/components/admin/interactive";
-import { adminCategories, getAdminCategory, safetyPolicies } from "@/data/admin-catalogue";
+import { api, label, useAdminData } from "@/lib/admin-api";
+import type { SafetyRule } from "@/data/admin-catalogue";
 import EditorNav from "../../_components/EditorNav";
 import CatalogueFooter from "../../_components/CatalogueFooter";
-
-export const instant = false;
-
-export function generateStaticParams() {
-  return adminCategories.map((c) => ({ slug: c.slug }));
-}
+import CategoryLoading from "../../_components/CategoryLoading";
+import LoadNote from "../../../staff/_components/LoadNote";
+import { useCategory } from "../../_components/useCategory";
 
 // A-28 Category safety policy editor
-export default async function SafetyEditorPage(props: PageProps<"/admin/catalogue/[slug]/safety">) {
-  const { slug } = await props.params;
-  const category = getAdminCategory(slug);
-  if (!category) notFound();
-  const policy = safetyPolicies[slug];
+// High-risk tags + safety note come from the category. The on/off rules have no table yet (see backend-gaps.md).
+export default function SafetyEditorPage() {
+  const { category, loading, error } = useCategory();
+  const rules = useAdminData<{ items: SafetyRule[] }>(category ? `/admin/categories/${category.id}/safety-rules` : null, ["catalogue."]);
+  const [changed, setChanged] = useState<Record<string, boolean>>({});
+  if (!category) return <CategoryLoading loading={loading} error={error} />;
+
+  const list = (rules.data?.items ?? []).map((r) => ({ ...r, on: changed[r.label] ?? r.on }));
+  const risks = category.risk_tags ?? [];
 
   return (
     <>
@@ -24,24 +28,36 @@ export default async function SafetyEditorPage(props: PageProps<"/admin/catalogu
         title="Safety Policy"
         text={`${category.name} · high-risk rules`}
         back={{ href: "/admin/catalogue", label: "Catalogue" }}
-        actions={<ConfirmAction label="Save" variant="primary" title="Save safety policy" done="Safety policy saved for sign-off" />}
+        actions={
+          <ConfirmAction
+            label="Save"
+            variant="primary"
+            title="Save safety policy"
+            done="Safety policy saved"
+            onConfirm={async (reason) => {
+              await api(`/admin/categories/${category.id}/safety-rules`, { method: "PUT", body: { rules: list, reason } });
+              setChanged({});
+              rules.reload();
+            }}
+          />
+        }
       />
-      <EditorNav slug={slug} />
+      <EditorNav slug={category.slug} />
 
       <Split
         side={
           <Card title="High-risk services">
-            {policy.highRisk.length === 0 ? (
+            {risks.length === 0 ? (
               <p className="text-[13.5px] text-muted">No high-risk services in this category.</p>
             ) : (
               <ul className="flex flex-col gap-2.5">
-                {policy.highRisk.map((item) => (
-                  <li key={item.service} className="flex items-center justify-between gap-3 rounded-xl bg-canvas px-3.5 py-3">
+                {risks.map((tag) => (
+                  <li key={tag} className="flex items-center justify-between gap-3 rounded-xl bg-canvas px-3.5 py-3">
                     <span>
-                      <span className="block text-[13.5px] font-semibold text-ink">{item.service}</span>
-                      <span className="block text-[12px] text-muted">{item.note}</span>
+                      <span className="block text-[13.5px] font-semibold text-ink">{label(tag)}</span>
+                      {category.safety_note && <span className="block text-[12px] text-muted">{category.safety_note}</span>}
                     </span>
-                    <Pill tone={item.level === "High" ? "red" : "amber"}>{item.level}</Pill>
+                    <Pill tone="red">High</Pill>
                   </li>
                 ))}
               </ul>
@@ -50,11 +66,15 @@ export default async function SafetyEditorPage(props: PageProps<"/admin/catalogu
         }
       >
         <Card title="Safety rules">
-          <div className="divide-y divide-[#eef2f8]">
-            {policy.rules.map((rule) => (
-              <Toggle key={rule.label} label={rule.label} defaultOn={rule.on} />
-            ))}
-          </div>
+          {!rules.data ? (
+            <LoadNote loading={rules.loading} error={rules.error} />
+          ) : (
+            <div className="divide-y divide-[#eef2f8]">
+              {list.map((rule) => (
+                <Toggle key={rule.label} label={rule.label} checked={rule.on} onChange={(on) => setChanged({ ...changed, [rule.label]: on })} />
+              ))}
+            </div>
+          )}
           <div className="mt-3">
             <InfoNote tone="amber">Proposed safety rules. Pending policy sign-off by the team.</InfoNote>
           </div>

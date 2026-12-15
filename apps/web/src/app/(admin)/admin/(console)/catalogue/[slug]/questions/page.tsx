@@ -1,18 +1,13 @@
-import { notFound } from "next/navigation";
-import { adminCategories, getAdminCategory, questionTemplates } from "@/data/admin-catalogue";
+"use client";
+
 import QuestionTable from "../../_components/QuestionTable";
-
-export const instant = false;
-
-export function generateStaticParams() {
-  return adminCategories.map((c) => ({ slug: c.slug }));
-}
+import CategoryLoading from "../../_components/CategoryLoading";
+import { useCategory } from "../../_components/useCategory";
 
 // A-29 Question template builder
-export default async function QuestionsEditorPage(props: PageProps<"/admin/catalogue/[slug]/questions">) {
-  const { slug } = await props.params;
-  const category = getAdminCategory(slug);
-  if (!category) notFound();
+export default function QuestionsEditorPage() {
+  const { category, loading, error } = useCategory();
+  if (!category) return <CategoryLoading loading={loading} error={error} />;
 
-  return <QuestionTable slug={slug} categoryName={category.name} initial={questionTemplates[slug]} />;
+  return <QuestionTable category={category} />;
 }

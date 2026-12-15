@@ -1,0 +1,35 @@
+{
+ "rating": 4.9,
+ "count": 128,
+ "items": [
+  {
+   "id": "45552412-2eac-4ca2-85c2-e8d532cdd919",
+   "job_id": "72a821ff-0e2f-4606-a5d7-09ac4e96399c",
+   "rating": 5,
+   "text": "",
+   "tags": [
+    "On time",
+    "Clean work"
+   ],
+   "reply_text": null,
+   "moderation_state": "PUBLISHED",
+   "customer_name": "Ahmed",
+   "job_title": "Kitchen tap is leaking under the sink",
+   "created_at": "2026-12-15T01:11:25.949920+00:00"
+  },
+  {
+   "id": "28e86616-fbbb-4f4b-9338-888d6dc6a425",
+   "job_id": "7ca57c88-dff1-4baf-9244-163c3187d029",
+   "rating": 5,
+   "text": "good",
+   "tags": [
+    "On time"
+   ],
+   "reply_text": null,
+   "moderation_state": "PUBLISHED",
+   "customer_name": "Ajmal",
+   "job_title": "Kitchen tap leak",
+   "created_at": "2026-12-14T17:05:19.329469+00:00"
+  }
+ ]
+}

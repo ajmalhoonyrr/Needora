@@ -1,0 +1,60 @@
+{
+ "items": [
+  {
+   "id": "51a57f43-c501-48e0-a3e3-8a1bcd47e875",
+   "city": "Sahiwal",
+   "name": "Canal Colony",
+   "latitude": 30.6705,
+   "longitude": 73.095
+  },
+  {
+   "id": "b34983e2-f91d-4549-a325-dc7ea36fe303",
+   "city": "Sahiwal",
+   "name": "Civil Lines",
+   "latitude": 30.6676,
+   "longitude": 73.1003
+  },
+  {
+   "id": "49907a36-1b3a-4048-b97b-a75114400bf4",
+   "city": "Sahiwal",
+   "name": "Fareed Town Extension",
+   "latitude": 30.679,
+   "longitude": 73.124
+  },
+  {
+   "id": "238a7103-50c2-4f22-948b-e7f181d2eca2",
+   "city": "Sahiwal",
+   "name": "Farid Town",
+   "latitude": 30.6745,
+   "longitude": 73.1195
+  },
+  {
+   "id": "7e7bf047-5913-44d6-9714-30edd8a3d148",
+   "city": "Sahiwal",
+   "name": "Ghalla Mandi",
+   "latitude": 30.664,
+   "longitude": 73.115
+  },
+  {
+   "id": "e5296f17-87c6-49fd-8301-e353f50698c7",
+   "city": "Sahiwal",
+   "name": "Jahaz Ground",
+   "latitude": 30.656,
+   "longitude": 73.108
+  },
+  {
+   "id": "94509953-4b59-42ab-a873-b4ad0b35c0c1",
+   "city": "Sahiwal",
+   "name": "Model Town",
+   "latitude": 30.6611,
+   "longitude": 73.1086
+  },
+  {
+   "id": "50960104-efb3-490a-b7d1-edbdd1e9e3ac",
+   "city": "Sahiwal",
+   "name": "Shadab Town",
+   "latitude": 30.653,
+   "longitude": 73.118
+  }
+ ]
+}

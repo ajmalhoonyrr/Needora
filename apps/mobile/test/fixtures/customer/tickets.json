@@ -1,0 +1,15 @@
+{
+ "items": [
+  {
+   "id": "bb585bb9-fbc2-461a-9710-bdd1f72c53be",
+   "code": "TCK-772940",
+   "topic": "Booking",
+   "subject": "Test",
+   "status": "OPEN",
+   "priority": "NORMAL",
+   "job_id": null,
+   "created_at": "2026-12-14T17:05:19.538366+00:00",
+   "updated_at": "2026-12-14T17:05:19.538369+00:00"
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "id": "3043a850-efb1-4c38-ac13-0c776ecf941b",
+ "name": "Bilal Ahmed",
+ "avatar_url": null,
+ "city": "Sahiwal",
+ "experience_years": 8,
+ "vehicle": "Honda CD70",
+ "rating": 4.9,
+ "rating_count": 128,
+ "jobs_completed": 215,
+ "verified": true,
+ "is_online": true,
+ "distance_km": null,
+ "score": null,
+ "top_rated": true,
+ "user_id": "a872319a-e2de-458a-ae92-2606db73859e",
+ "phone": "+923011111111",
+ "bio": "8 years of experience in Sahiwal.",
+ "verification_status": "APPROVED",
+ "review_reason": null,
+ "submitted_at": null,
+ "approved_at": "2026-12-14T13:24:23.927670+00:00",
+ "working_hours": {
+  "weekdays": true,
+  "weekday_hours": "9:00 AM - 6:00 PM"
+ },
+ "max_concurrent_jobs": 2,
+ "payout_method": {},
+ "trust_score": 99,
+ "jobs_cancelled": 0,
+ "leads_received": 4,
+ "leads_answered": 3,
+ "skills": [
+  {
+   "category_id": "5fa03fad-3088-4702-ace8-015124b70e35",
+   "category": "Plumbing",
+   "status": "APPROVED"
+  },
+  {
+   "category_id": "918f3774-4323-4991-8f48-a057754c73f6",
+   "category": "Geyser and heater",
+   "status": "APPROVED"
+  },
+  {
+   "category_id": "7bc24381-be9e-43d8-9f6e-20efb7119c57",
+   "category": "Water pumps",
+   "status": "APPROVED"
+  }
+ ],
+ "areas": [
+  {
+   "id": "6f754cac-63cc-473b-ab14-433e7f359aba",
+   "city": "Sahiwal",
+   "area_name": "Farid Town",
+   "radius_km": 10.0,
+   "latitude": null,
+   "longitude": null,
+   "is_active": true
+  }
+ ],
+ "documents": [],
+ "portfolio": []
+}

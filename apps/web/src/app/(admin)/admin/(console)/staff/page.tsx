@@ -1,22 +1,57 @@
+"use client";
+
 import { PageHeader, Card, DataTable, Pill, RowLink, ActivityList } from "@/components/admin/ui";
-import { Tabs } from "@/components/admin/interactive";
-import { staffMembers, staffStatusTone, roleMatrix, permissions, auditEvents } from "@/data/admin-staff";
+import { ConfirmAction, Tabs } from "@/components/admin/interactive";
+import { api, label, shortDate, useAdminData } from "@/lib/admin-api";
+import { staffStatusTone, staffRole, staffRoles, roleMatrix, permissions, type ApiStaff, type AuditEntry } from "@/data/admin-staff";
 import { InviteStaffButton } from "./_components/InviteForm";
 import BottomCards from "./_components/BottomCards";
+import LoadNote from "./_components/LoadNote";
+
+function auditTime(iso: string) {
+  return `${shortDate(iso)} ${new Date(iso).toLocaleTimeString("en-PK", { hour: "2-digit", minute: "2-digit" })}`;
+}
 
 // A-18 Staff, Roles & Audit Logs
 export default function StaffPage() {
-  const staffTable = (
+  const staff = useAdminData<{ items: ApiStaff[] }>("/admin/staff", ["account."]);
+  const audit = useAdminData<{ items: AuditEntry[] }>("/admin/audit?limit=100");
+
+  // removes every staff role the person has
+  async function removeStaff(m: ApiStaff) {
+    for (const role of m.roles.filter((r) => staffRoles.includes(r))) {
+      await api(`/admin/staff/${m.id}/roles/${role}`, { method: "DELETE" });
+    }
+    await staff.reload();
+  }
+
+  const staffTable = !staff.data ? (
+    <LoadNote loading={staff.loading} error={staff.error} />
+  ) : (
     <DataTable
-      rows={staffMembers}
-      rowKey={(m) => m.email}
+      rows={staff.data.items}
+      rowKey={(m) => m.id}
       columns={[
-        { label: "Name", cell: (m) => <span className="font-semibold text-ink">{m.name}</span> },
-        { label: "Email", cell: (m) => m.email },
-        { label: "Role", cell: (m) => m.role },
-        { label: "Last active", cell: (m) => m.lastActive },
-        { label: "2FA", cell: (m) => (m.twoFactor ? "On" : <span className="font-medium text-[#b42318]">Off</span>) },
-        { label: "Status", cell: (m) => <Pill tone={staffStatusTone[m.status]}>{m.status}</Pill> },
+        { label: "Name", cell: (m) => <span className="font-semibold text-ink">{m.full_name ?? "-"}</span> },
+        { label: "Phone", cell: (m) => m.phone },
+        { label: "Role", cell: (m) => staffRole(m) },
+        { label: "Joined", cell: (m) => shortDate(m.created_at) },
+        { label: "Status", cell: (m) => <Pill tone={staffStatusTone[label(m.account_status)] ?? "blue"}>{label(m.account_status)}</Pill> },
+        {
+          label: "",
+          // the server refuses removing your own role and says so
+          cell: (m) => (
+            <ConfirmAction
+              label="Remove"
+              small
+              variant="danger"
+              title={`Remove ${m.full_name ?? m.phone} from staff`}
+              text="They lose access to the admin portal. A reason is required for the audit log."
+              done="Staff access removed"
+              onConfirm={() => removeStaff(m)}
+            />
+          ),
+        },
       ]}
     />
   );
@@ -33,23 +68,25 @@ export default function StaffPage() {
     />
   );
 
-  const auditTable = (
+  const auditTable = !audit.data ? (
+    <LoadNote loading={audit.loading} error={audit.error} />
+  ) : (
     <DataTable
-      rows={auditEvents}
+      rows={audit.data.items}
       rowKey={(e) => e.id}
       columns={[
-        { label: "Event", cell: (e) => <RowLink href={`/admin/staff/audit/${e.id}`}>{e.id}</RowLink> },
-        { label: "Action", cell: (e) => e.action },
-        { label: "Actor", cell: (e) => e.actor },
-        { label: "Area", cell: (e) => e.area },
-        { label: "Time", cell: (e) => <span className="whitespace-nowrap">{e.time}</span> },
+        { label: "Event", cell: (e) => <RowLink href={`/admin/staff/audit/${e.id}`}>{e.id.slice(0, 8).toUpperCase()}</RowLink> },
+        { label: "Action", cell: (e) => label(e.action) },
+        { label: "Actor", cell: (e) => e.admin ?? "-" },
+        { label: "Area", cell: (e) => label(e.target_type) },
+        { label: "Time", cell: (e) => <span className="whitespace-nowrap">{auditTime(e.created_at)}</span> },
       ]}
     />
   );
 
   return (
     <>
-      <PageHeader title="Staff, Roles & Audit" text="Who can do what, and what they did" actions={<InviteStaffButton />} />
+      <PageHeader title="Staff, Roles & Audit" text="Who can do what, and what they did" actions={<InviteStaffButton onAdded={staff.reload} />} />
 
       <Card>
         <Tabs

@@ -1,0 +1,168 @@
+{
+ "id": "19e3c705-d28d-4dfa-be65-90bd00d30b12",
+ "code": "JOB-251325",
+ "title": "Fan not working",
+ "category": {
+  "id": "6931d4d6-3815-4e61-bf4b-86da7865071a",
+  "name": "Electrical",
+  "icon_key": "bolt"
+ },
+ "status": "BOOKED",
+ "urgency": "NORMAL",
+ "area": "Model Town",
+ "visit_fee": 500,
+ "preferred_from": null,
+ "created_at": "2026-12-14T17:18:00.774438+00:00",
+ "updated_at": "2026-12-14T17:21:11.917135+00:00",
+ "description": "",
+ "answers": {},
+ "language": "en",
+ "address": {
+  "label": "Home",
+  "address_text": "House 12, Street 4, Model Town",
+  "area": "Model Town",
+  "city": "Sahiwal",
+  "latitude": 30.6615,
+  "longitude": 73.109,
+  "landmark": null
+ },
+ "latitude": 30.6615,
+ "longitude": 73.109,
+ "preferred_to": null,
+ "cancel_reason": null,
+ "media": [],
+ "events": [
+  {
+   "id": "b7b3e7aa-dd50-4490-bde9-20db065d81e4",
+   "event_type": "created",
+   "from_status": "DRAFT",
+   "to_status": "SUBMITTED",
+   "note": null,
+   "data": {},
+   "created_at": "2026-12-14T17:18:00.778811+00:00"
+  },
+  {
+   "id": "7038e5ab-5496-4ce7-a8e6-c48ee12039aa",
+   "event_type": "matching_started",
+   "from_status": "SUBMITTED",
+   "to_status": "PENDING_MATCH",
+   "note": null,
+   "data": {},
+   "created_at": "2026-12-14T17:18:00.778829+00:00"
+  },
+  {
+   "id": "e3d1f305-c9a1-4aa6-88c7-2f5f7cafaa1a",
+   "event_type": "lead_sent",
+   "from_status": null,
+   "to_status": null,
+   "note": null,
+   "data": {
+    "professional_id": "69a7e8ff-5b81-4c11-a605-433eaf2b0f00",
+    "direct": true
+   },
+   "created_at": "2026-12-14T17:21:02.714513+00:00"
+  },
+  {
+   "id": "c7919f6c-02f4-4f00-8b65-0fd537cac826",
+   "event_type": "pro_accepted",
+   "from_status": "PENDING_MATCH",
+   "to_status": "QUOTE_ACCEPTED",
+   "note": null,
+   "data": {
+    "professional_id": "69a7e8ff-5b81-4c11-a605-433eaf2b0f00"
+   },
+   "created_at": "2026-12-14T17:21:11.915973+00:00"
+  },
+  {
+   "id": "2da91a4a-3d1a-490f-b47e-3dd12fe35b4e",
+   "event_type": "visit_booked",
+   "from_status": "QUOTE_ACCEPTED",
+   "to_status": "BOOKED",
+   "note": null,
+   "data": {},
+   "created_at": "2026-12-14T17:21:11.915988+00:00"
+  }
+ ],
+ "my_side": "customer",
+ "allowed_actions": [
+  "cancel",
+  "chat",
+  "call",
+  "open_dispute"
+ ],
+ "professional": {
+  "id": "69a7e8ff-5b81-4c11-a605-433eaf2b0f00",
+  "name": "Ali Raza",
+  "avatar_url": null,
+  "city": "Sahiwal",
+  "experience_years": 4,
+  "vehicle": "Honda CD70",
+  "rating": 4.8,
+  "rating_count": 40,
+  "jobs_completed": 60,
+  "verified": true,
+  "is_online": true,
+  "distance_km": null,
+  "score": null,
+  "top_rated": true,
+  "live_location": null
+ },
+ "booking": {
+  "id": "f9e9fd2f-a524-4874-9774-ba21dec344a4",
+  "status": "CONFIRMED",
+  "start_at": null,
+  "end_at": null,
+  "departed_at": null,
+  "arrived_at": null,
+  "started_at": null,
+  "completion_requested_at": null,
+  "completed_at": null,
+  "completion_note": null,
+  "quote_id": "a5c7c06f-b844-463b-85f7-9f6289439ab7",
+  "arrival_code": "5775"
+ },
+ "quotes": [
+  {
+   "id": "a5c7c06f-b844-463b-85f7-9f6289439ab7",
+   "job_id": "19e3c705-d28d-4dfa-be65-90bd00d30b12",
+   "professional": {
+    "id": "69a7e8ff-5b81-4c11-a605-433eaf2b0f00",
+    "name": "Ali Raza",
+    "avatar_url": null,
+    "city": "Sahiwal",
+    "experience_years": 4,
+    "vehicle": "Honda CD70",
+    "rating": 4.8,
+    "rating_count": 40,
+    "jobs_completed": 60,
+    "verified": true,
+    "is_online": true,
+    "distance_km": null,
+    "score": null,
+    "top_rated": true
+   },
+   "version": 1,
+   "visit_fee": 500,
+   "labour_amount": 0,
+   "parts_amount": 0,
+   "total": 500,
+   "items": [
+    {
+     "label": "Visit fee",
+     "amount": 500
+    }
+   ],
+   "scope": "Inspection visit",
+   "exclusions": "",
+   "note": null,
+   "estimated_minutes": null,
+   "valid_until": null,
+   "status": "ACCEPTED",
+   "created_at": "2026-12-14T17:21:11.907715+00:00"
+  }
+ ],
+ "payment": null,
+ "review": null,
+ "dispute": null,
+ "unread_messages": 0
+}

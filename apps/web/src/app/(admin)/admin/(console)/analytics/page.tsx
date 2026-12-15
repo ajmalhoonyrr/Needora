@@ -1,9 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { PageHeader, ButtonLink, Card, ProgressRow } from "@/components/admin/ui";
-import { periods, weeklyJobs, shareByCategory, shareByArea } from "@/data/admin-content";
+import { PageHeader, ButtonLink, Card, ProgressRow, InfoNote } from "@/components/admin/ui";
+import { useAdminData } from "@/lib/admin-api";
+import type { Tone } from "@/data/admin";
+import { periods, jobBars, jobsInPeriod, type AdminJob } from "@/data/admin-jobs";
 import SectionFooter from "../content/_components/SectionFooter";
+import AdminLoading from "../loading";
+
+const shareTones: Tone[] = ["blue", "green", "amber", "red"];
+
+// percent of jobs per group, biggest first
+function shares(jobs: AdminJob[], key: (j: AdminJob) => string) {
+  const counts: Record<string, number> = {};
+  jobs.forEach((j) => (counts[key(j)] = (counts[key(j)] ?? 0) + 1));
+  return Object.entries(counts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6)
+    .map(([name, n], i) => ({ label: name, percent: Math.round((n / jobs.length) * 100), tone: shareTones[i % shareTones.length] }));
+}
 
 const chipClass = (on: boolean) =>
   `rounded-xl px-4 py-2.5 text-[13px] font-medium whitespace-nowrap transition ${
@@ -16,8 +31,17 @@ export default function AnalyticsPage() {
   const [compare, setCompare] = useState(false);
   const [groupBy, setGroupBy] = useState<"area" | "category">("category");
 
-  const max = Math.max(...weeklyJobs.map((w) => Math.max(w.count, w.previous)));
-  const shares = groupBy === "area" ? shareByArea : shareByCategory;
+  const { data, error, loading } = useAdminData<{ items: AdminJob[] }>("/admin/jobs?limit=200", ["job."]);
+
+  if (loading) return <AdminLoading />;
+  if (!data) return <InfoNote tone="red">{error?.message}</InfoNote>;
+
+  const current = jobBars(data.items, period);
+  const previous = jobBars(data.items, period, 1);
+  const weeklyJobs = current.map((w, i) => ({ ...w, previous: previous[i].count }));
+  const max = Math.max(1, ...weeklyJobs.map((w) => Math.max(w.count, w.previous)));
+  const inPeriod = jobsInPeriod(data.items, period);
+  const rows = groupBy === "area" ? shares(inPeriod, (j) => j.area ?? "Unknown") : shares(inPeriod, (j) => j.category.name);
 
   return (
     <>
@@ -52,8 +76,8 @@ export default function AnalyticsPage() {
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_389px]">
-        <Card title="Jobs completed" action={<span className="text-[12px] font-medium text-brand-ink">Last 10 weeks</span>}>
-          <ul className="flex h-[220px] items-end justify-between gap-1.5 sm:gap-2" aria-label="Jobs completed per week">
+        <Card title="Jobs created" action={<span className="text-[12px] font-medium text-brand-ink">{period}</span>}>
+          <ul className="flex h-[220px] items-end justify-between gap-1.5 sm:gap-2" aria-label="Jobs created per period">
             {weeklyJobs.map((w, i) => (
               <li key={w.week} className="group flex flex-1 flex-col items-center gap-1.5">
                 <span className="text-[11px] font-semibold text-ink opacity-0 transition group-hover:opacity-100">{w.count}</span>
@@ -70,7 +94,7 @@ export default function AnalyticsPage() {
                     className={`w-full rounded-[7px] ${compare ? "max-w-[12px]" : "max-w-[26px]"} ${
                       i === weeklyJobs.length - 1 ? "bg-[linear-gradient(180deg,#0a8fe0,#0062f0)]" : "bg-[#d5e4fa] group-hover:bg-[#b9d2f7]"
                     }`}
-                    style={{ height: `${(w.count / max) * 160}px` }}
+                    style={{ height: `${Math.max(4, (w.count / max) * 160)}px` }}
                   />
                 </span>
                 <span className="text-[10.5px] font-medium text-muted">{w.week}</span>
@@ -82,9 +106,10 @@ export default function AnalyticsPage() {
 
         <Card title={groupBy === "area" ? "Share by area" : "Share by category"}>
           <div className="flex flex-col gap-3.5">
-            {shares.map((s) => (
+            {rows.map((s) => (
               <ProgressRow key={s.label} label={s.label} percent={s.percent} tone={s.tone} />
             ))}
+            {rows.length === 0 && <p className="text-[13px] text-muted">No jobs in this period.</p>}
           </div>
         </Card>
       </div>

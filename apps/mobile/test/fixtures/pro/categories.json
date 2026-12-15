@@ -1,0 +1,687 @@
+{
+ "items": [
+  {
+   "id": "6931d4d6-3815-4e61-bf4b-86da7865071a",
+   "slug": "electrical",
+   "name": "Electrical",
+   "name_ur": "بجلی کا کام",
+   "description": "Wiring faults, switches, sockets, fans and lights.",
+   "icon_key": "bolt",
+   "risk_tags": [
+    "electric",
+    "shock",
+    "fire"
+   ],
+   "safety_note": "If there is sparking or a burning smell, switch off the main breaker if it is safe and keep away. If there is smoke or fire, leave the house and call 16 / 1122.",
+   "visit_fee": 500,
+   "is_active": true,
+   "sort_order": 1,
+   "min_price": null,
+   "max_price": null,
+   "price_unit": null,
+   "subcategories": [
+    {
+     "id": "d03bbcc8-836d-4d16-956c-1eb21653e1ba",
+     "slug": "wiring-fault",
+     "name": "Wiring fault",
+     "is_active": true
+    },
+    {
+     "id": "957bf093-0a11-4a3f-87fe-a3702369052e",
+     "slug": "switch-and-socket",
+     "name": "Switch and socket",
+     "is_active": true
+    },
+    {
+     "id": "0c03c737-20a5-4212-a6c7-0935394b9aec",
+     "slug": "fan-installation",
+     "name": "Fan installation",
+     "is_active": true
+    },
+    {
+     "id": "355cd0ae-85bd-4761-9939-329d77bee6b0",
+     "slug": "light-fitting",
+     "name": "Light fitting",
+     "is_active": true
+    },
+    {
+     "id": "d23cd0d6-a1db-4f95-b23b-d457e62198a3",
+     "slug": "breaker-tripping",
+     "name": "Breaker tripping",
+     "is_active": true
+    }
+   ]
+  },
+  {
+   "id": "5fa03fad-3088-4702-ace8-015124b70e35",
+   "slug": "plumbing",
+   "name": "Plumbing",
+   "name_ur": "پلمبنگ",
+   "description": "Leaking taps, blocked drains, pipes and bathroom fittings.",
+   "icon_key": "water_drop",
+   "risk_tags": [
+    "water"
+   ],
+   "safety_note": null,
+   "visit_fee": 500,
+   "is_active": true,
+   "sort_order": 2,
+   "min_price": null,
+   "max_price": null,
+   "price_unit": null,
+   "subcategories": [
+    {
+     "id": "b279b9e7-cfda-4d35-a2d4-9b8e5fdc2be0",
+     "slug": "tap-and-leak-repair",
+     "name": "Tap and leak repair",
+     "is_active": true
+    },
+    {
+     "id": "8fa3eecd-6ebf-4006-bd5d-cf8447c97e8f",
+     "slug": "drain-unblock",
+     "name": "Drain unblock",
+     "is_active": true
+    },
+    {
+     "id": "85c061dd-63e2-49b5-9cf9-82fd9b338597",
+     "slug": "pipe-fitting",
+     "name": "Pipe fitting",
+     "is_active": true
+    },
+    {
+     "id": "4ffd7909-cb15-4c1e-a21f-f54e62d263ae",
+     "slug": "bathroom-fitting",
+     "name": "Bathroom fitting",
+     "is_active": true
+    },
+    {
+     "id": "94379c2a-d2b3-49d0-9558-aa6b940d5472",
+     "slug": "water-tank",
+     "name": "Water tank",
+     "is_active": true
+    }
+   ]
+  },
+  {
+   "id": "7ae43b8e-a4fd-4556-a74d-52e0806cd24f",
+   "slug": "ac",
+   "name": "AC and cooling",
+   "name_ur": "اے سی",
+   "description": "AC servicing, gas refill, installation and cooling faults.",
+   "icon_key": "ac_unit",
+   "risk_tags": [
+    "electric",
+    "refrigerant"
+   ],
+   "safety_note": "If there is sparking or a burning smell, switch off the main breaker if it is safe and keep away.",
+   "visit_fee": 800,
+   "is_active": true,
+   "sort_order": 3,
+   "min_price": null,
+   "max_price": null,
+   "price_unit": null,
+   "subcategories": [
+    {
+     "id": "9a112b3e-cf8c-4a53-8e72-733f4b2bcbdf",
+     "slug": "ac-servicing",
+     "name": "AC servicing",
+     "is_active": true
+    },
+    {
+     "id": "c067db41-e761-4022-a37b-d6c5e0095bed",
+     "slug": "not-cooling",
+     "name": "Not cooling",
+     "is_active": true
+    },
+    {
+     "id": "2c011a31-521f-4eda-ac0d-0bbecaff9c1b",
+     "slug": "gas-refill",
+     "name": "Gas refill",
+     "is_active": true
+    },
+    {
+     "id": "a83c9e65-8a1c-441b-9d9f-ce28c2fb3108",
+     "slug": "installation",
+     "name": "Installation",
+     "is_active": true
+    },
+    {
+     "id": "d12ef25b-ceef-450d-82ac-636afdf9d77d",
+     "slug": "water-leakage",
+     "name": "Water leakage",
+     "is_active": true
+    }
+   ]
+  },
+  {
+   "id": "aa2ab705-1846-4633-8cdb-216e3201dae5",
+   "slug": "cleaning",
+   "name": "Cleaning",
+   "name_ur": "صفائی",
+   "description": "Home, kitchen and bathroom deep cleaning.",
+   "icon_key": "auto_awesome",
+   "risk_tags": [
+    "chemicals"
+   ],
+   "safety_note": null,
+   "visit_fee": 0,
+   "is_active": true,
+   "sort_order": 4,
+   "min_price": null,
+   "max_price": null,
+   "price_unit": null,
+   "subcategories": [
+    {
+     "id": "ff813803-de91-4f80-addb-0c82b6fc4a14",
+     "slug": "deep-cleaning",
+     "name": "Deep cleaning",
+     "is_active": true
+    },
+    {
+     "id": "9d44ece1-02d7-4a2b-b5a9-aff13a24540f",
+     "slug": "kitchen-cleaning",
+     "name": "Kitchen cleaning",
+     "is_active": true
+    },
+    {
+     "id": "7a15d123-443e-4c6e-850d-4f88c35b9834",
+     "slug": "bathroom-cleaning",
+     "name": "Bathroom cleaning",
+     "is_active": true
+    },
+    {
+     "id": "3f3cc11d-a9dd-43dd-8824-c875676c3f56",
+     "slug": "move-in-move-out",
+     "name": "Move in / move out",
+     "is_active": true
+    }
+   ]
+  },
+  {
+   "id": "d21e2a0f-2a45-4ee8-9357-26db7da00315",
+   "slug": "appliances",
+   "name": "Appliances",
+   "name_ur": "گھریلو آلات",
+   "description": "Washing machine, fridge, oven and small appliance repair.",
+   "icon_key": "build",
+   "risk_tags": [
+    "electric"
+   ],
+   "safety_note": "If there is sparking or a burning smell, switch off the main breaker if it is safe and keep away.",
+   "visit_fee": 500,
+   "is_active": true,
+   "sort_order": 5,
+   "min_price": null,
+   "max_price": null,
+   "price_unit": null,
+   "subcategories": [
+    {
+     "id": "a4f1e5f8-2573-4f71-b674-013f49cf9ee7",
+     "slug": "washing-machine",
+     "name": "Washing machine",
+     "is_active": true
+    },
+    {
+     "id": "09a6d181-7a2f-446a-bd8d-8e5afdca0b46",
+     "slug": "refrigerator",
+     "name": "Refrigerator",
+     "is_active": true
+    },
+    {
+     "id": "69dc6d89-5dec-4695-b5c2-d16dd8403432",
+     "slug": "microwave",
+     "name": "Microwave",
+     "is_active": true
+    },
+    {
+     "id": "6fecdaf4-4815-4dc8-b399-25d7209527fb",
+     "slug": "water-dispenser",
+     "name": "Water dispenser",
+     "is_active": true
+    }
+   ]
+  },
+  {
+   "id": "3e352d50-548d-4a59-b44d-b8fe4cda2d66",
+   "slug": "painting",
+   "name": "Painting",
+   "name_ur": "رنگ و روغن",
+   "description": "Interior and exterior paint, polish and wall finishing.",
+   "icon_key": "format_paint",
+   "risk_tags": [
+    "chemicals"
+   ],
+   "safety_note": null,
+   "visit_fee": 0,
+   "is_active": true,
+   "sort_order": 6,
+   "min_price": null,
+   "max_price": null,
+   "price_unit": null,
+   "subcategories": [
+    {
+     "id": "3614b664-75a2-4583-8c28-c83fa9579930",
+     "slug": "room-painting",
+     "name": "Room painting",
+     "is_active": true
+    },
+    {
+     "id": "8503bfc3-21a0-4db4-b980-d9318b1bd544",
+     "slug": "exterior-painting",
+     "name": "Exterior painting",
+     "is_active": true
+    },
+    {
+     "id": "d5568979-2a78-454e-bd8d-bef78ef43e0b",
+     "slug": "wood-polish",
+     "name": "Wood polish",
+     "is_active": true
+    },
+    {
+     "id": "ebac1818-8cf9-461d-b302-999d9d697ec2",
+     "slug": "wall-putty",
+     "name": "Wall putty",
+     "is_active": true
+    }
+   ]
+  },
+  {
+   "id": "413c2aa3-1ef3-41d2-a96a-2e6da3a0cd8b",
+   "slug": "sofa",
+   "name": "Carpet and sofa",
+   "name_ur": "قالین اور صوفہ",
+   "description": "Sofa, carpet and mattress shampoo cleaning.",
+   "icon_key": "weekend",
+   "risk_tags": [
+    "chemicals"
+   ],
+   "safety_note": null,
+   "visit_fee": 0,
+   "is_active": true,
+   "sort_order": 7,
+   "min_price": null,
+   "max_price": null,
+   "price_unit": null,
+   "subcategories": [
+    {
+     "id": "949b854c-ffb2-48b4-8c86-4a0dffaf91b2",
+     "slug": "sofa-cleaning",
+     "name": "Sofa cleaning",
+     "is_active": true
+    },
+    {
+     "id": "74d4c126-9644-4ee7-a6ea-3dd9125d395c",
+     "slug": "carpet-cleaning",
+     "name": "Carpet cleaning",
+     "is_active": true
+    },
+    {
+     "id": "0b9564e0-cb3d-4989-8f1e-366c78f10075",
+     "slug": "mattress-cleaning",
+     "name": "Mattress cleaning",
+     "is_active": true
+    }
+   ]
+  },
+  {
+   "id": "9b064eda-d622-49ee-9892-1f970d42c3c7",
+   "slug": "solar_wash",
+   "name": "Solar panel washing",
+   "name_ur": "سولر پینل دھلائی",
+   "description": "Safe washing of rooftop solar panels.",
+   "icon_key": "wb_sunny",
+   "risk_tags": [
+    "height",
+    "electric"
+   ],
+   "safety_note": "If there is sparking or a burning smell, switch off the main breaker if it is safe and keep away.",
+   "visit_fee": 0,
+   "is_active": true,
+   "sort_order": 8,
+   "min_price": null,
+   "max_price": null,
+   "price_unit": null,
+   "subcategories": [
+    {
+     "id": "17876300-7363-4113-a2c5-c4c64ea71394",
+     "slug": "panel-washing",
+     "name": "Panel washing",
+     "is_active": true
+    },
+    {
+     "id": "ddf2db22-220b-4234-8c99-32e3eea0c0c1",
+     "slug": "monthly-washing-plan",
+     "name": "Monthly washing plan",
+     "is_active": true
+    }
+   ]
+  },
+  {
+   "id": "2f100fae-6db0-4d48-897a-17a233bb54e0",
+   "slug": "carpentry",
+   "name": "Carpentry",
+   "name_ur": "بڑھئی کا کام",
+   "description": "Doors, cabinets, shelves, beds and furniture repair.",
+   "icon_key": "handyman",
+   "risk_tags": [
+    "tools"
+   ],
+   "safety_note": null,
+   "visit_fee": 500,
+   "is_active": true,
+   "sort_order": 9,
+   "min_price": null,
+   "max_price": null,
+   "price_unit": null,
+   "subcategories": [
+    {
+     "id": "ca561bec-2da6-4491-9c31-806f6a1087fe",
+     "slug": "door-repair",
+     "name": "Door repair",
+     "is_active": true
+    },
+    {
+     "id": "fe8f6ecf-0133-4650-be8c-7a344bf86b9a",
+     "slug": "cabinet-and-shelf",
+     "name": "Cabinet and shelf",
+     "is_active": true
+    },
+    {
+     "id": "142459c9-dc65-4aff-8a02-ffd0e6057642",
+     "slug": "furniture-repair",
+     "name": "Furniture repair",
+     "is_active": true
+    },
+    {
+     "id": "9be9fa2c-8aa9-46f6-9de1-0aa5d6fb2c76",
+     "slug": "lock-fitting",
+     "name": "Lock fitting",
+     "is_active": true
+    }
+   ]
+  },
+  {
+   "id": "1b7488e0-7bbb-4f85-9f41-bad2c23de345",
+   "slug": "solar",
+   "name": "Solar, UPS and inverter",
+   "name_ur": "سولر، یو پی ایس",
+   "description": "Solar, UPS, inverter and battery installation and faults.",
+   "icon_key": "solar_power",
+   "risk_tags": [
+    "electric",
+    "battery"
+   ],
+   "safety_note": "If there is sparking or a burning smell, switch off the main breaker if it is safe and keep away.",
+   "visit_fee": 800,
+   "is_active": true,
+   "sort_order": 10,
+   "min_price": null,
+   "max_price": null,
+   "price_unit": null,
+   "subcategories": [
+    {
+     "id": "bf34f734-d83b-468b-ba55-9d5fa86878d8",
+     "slug": "ups-repair",
+     "name": "UPS repair",
+     "is_active": true
+    },
+    {
+     "id": "7a1c8093-203d-4184-b741-3fbd6521588e",
+     "slug": "inverter-installation",
+     "name": "Inverter installation",
+     "is_active": true
+    },
+    {
+     "id": "6439da9f-3db5-4681-b06d-6a1ff03054ca",
+     "slug": "battery-replacement",
+     "name": "Battery replacement",
+     "is_active": true
+    },
+    {
+     "id": "fe437fe2-a62a-4b59-91ac-3a1561991e6b",
+     "slug": "solar-system-fault",
+     "name": "Solar system fault",
+     "is_active": true
+    }
+   ]
+  },
+  {
+   "id": "5c53ab8b-20dc-4521-9bda-0e5962383a1c",
+   "slug": "cctv",
+   "name": "CCTV and networking",
+   "name_ur": "سی سی ٹی وی",
+   "description": "Camera installation, DVR setup and home WiFi networking.",
+   "icon_key": "videocam",
+   "risk_tags": [
+    "privacy"
+   ],
+   "safety_note": null,
+   "visit_fee": 500,
+   "is_active": true,
+   "sort_order": 11,
+   "min_price": null,
+   "max_price": null,
+   "price_unit": null,
+   "subcategories": [
+    {
+     "id": "c5a4e3f5-5f5d-47de-8452-1cbb6e0e8d00",
+     "slug": "camera-installation",
+     "name": "Camera installation",
+     "is_active": true
+    },
+    {
+     "id": "cd7c6467-50bb-41f0-b869-34759c497e9a",
+     "slug": "dvr-nvr-setup",
+     "name": "DVR / NVR setup",
+     "is_active": true
+    },
+    {
+     "id": "e9a09514-df01-4d2f-b4c7-465ec80eba4f",
+     "slug": "wifi-and-networking",
+     "name": "WiFi and networking",
+     "is_active": true
+    }
+   ]
+  },
+  {
+   "id": "7bc24381-be9e-43d8-9f6e-20efb7119c57",
+   "slug": "pumps",
+   "name": "Water pumps",
+   "name_ur": "واٹر پمپ",
+   "description": "Motor and pump repair, installation and pressure issues.",
+   "icon_key": "water",
+   "risk_tags": [
+    "electric",
+    "water"
+   ],
+   "safety_note": "If there is sparking or a burning smell, switch off the main breaker if it is safe and keep away.",
+   "visit_fee": 500,
+   "is_active": true,
+   "sort_order": 12,
+   "min_price": null,
+   "max_price": null,
+   "price_unit": null,
+   "subcategories": [
+    {
+     "id": "e8ee44b8-275f-4b49-aefb-54d9bbb49a59",
+     "slug": "motor-repair",
+     "name": "Motor repair",
+     "is_active": true
+    },
+    {
+     "id": "a8b40ab7-6c61-4663-832d-a456b5329dd3",
+     "slug": "pump-installation",
+     "name": "Pump installation",
+     "is_active": true
+    },
+    {
+     "id": "512a9b0b-58c6-4771-ba07-daebb1f66395",
+     "slug": "pressure-pump",
+     "name": "Pressure pump",
+     "is_active": true
+    }
+   ]
+  },
+  {
+   "id": "918f3774-4323-4991-8f48-a057754c73f6",
+   "slug": "geyser",
+   "name": "Geyser and heater",
+   "name_ur": "گیزر اور ہیٹر",
+   "description": "Gas and electric geyser and heater installation and repair.",
+   "icon_key": "local_fire_department",
+   "risk_tags": [
+    "gas",
+    "fire"
+   ],
+   "safety_note": "If you smell gas, leave the room, do not use switches and call 1122. If there is smoke or fire, leave the house and call 16 / 1122.",
+   "visit_fee": 500,
+   "is_active": true,
+   "sort_order": 13,
+   "min_price": null,
+   "max_price": null,
+   "price_unit": null,
+   "subcategories": [
+    {
+     "id": "0aef247d-57aa-4625-9e83-668c0df6bdb1",
+     "slug": "geyser-repair",
+     "name": "Geyser repair",
+     "is_active": true
+    },
+    {
+     "id": "33d0da97-8ee3-44ed-80f9-ea4b2b39397a",
+     "slug": "geyser-installation",
+     "name": "Geyser installation",
+     "is_active": true
+    },
+    {
+     "id": "dcf50839-03e6-408b-8440-269dd92827e2",
+     "slug": "gas-heater",
+     "name": "Gas heater",
+     "is_active": true
+    }
+   ]
+  },
+  {
+   "id": "be3d5d47-0f75-4a3f-9a06-92d6948fcaac",
+   "slug": "generator",
+   "name": "Generator",
+   "name_ur": "جنریٹر",
+   "description": "Generator servicing, repair and changeover setup.",
+   "icon_key": "electrical_services",
+   "risk_tags": [
+    "fuel",
+    "electric"
+   ],
+   "safety_note": "If there is sparking or a burning smell, switch off the main breaker if it is safe and keep away.",
+   "visit_fee": 800,
+   "is_active": true,
+   "sort_order": 14,
+   "min_price": null,
+   "max_price": null,
+   "price_unit": null,
+   "subcategories": [
+    {
+     "id": "3903e67c-c71a-4c8b-8cff-e91a2758d50c",
+     "slug": "generator-service",
+     "name": "Generator service",
+     "is_active": true
+    },
+    {
+     "id": "3af8c67e-f64d-4a28-9a22-6d6e903ce62d",
+     "slug": "not-starting",
+     "name": "Not starting",
+     "is_active": true
+    },
+    {
+     "id": "6f8771ec-52a2-4965-8b64-83229abc7cae",
+     "slug": "changeover-fitting",
+     "name": "Changeover fitting",
+     "is_active": true
+    }
+   ]
+  },
+  {
+   "id": "cfacf002-80f7-424a-ab2a-0f3ab5c5251a",
+   "slug": "seepage",
+   "name": "Seepage and waterproofing",
+   "name_ur": "سیلن اور واٹر پروفنگ",
+   "description": "Roof leaks, damp walls and waterproofing.",
+   "icon_key": "roofing",
+   "risk_tags": [
+    "height"
+   ],
+   "safety_note": null,
+   "visit_fee": 800,
+   "is_active": true,
+   "sort_order": 15,
+   "min_price": null,
+   "max_price": null,
+   "price_unit": null,
+   "subcategories": [
+    {
+     "id": "42c93182-bdfa-4090-a345-cb810abc26fb",
+     "slug": "roof-waterproofing",
+     "name": "Roof waterproofing",
+     "is_active": true
+    },
+    {
+     "id": "7650cafe-9eb0-4837-8ae6-2520ce66cfe4",
+     "slug": "damp-walls",
+     "name": "Damp walls",
+     "is_active": true
+    },
+    {
+     "id": "8555ec77-2e98-417e-8bd7-dcac3d8f94f4",
+     "slug": "bathroom-seepage",
+     "name": "Bathroom seepage",
+     "is_active": true
+    }
+   ]
+  },
+  {
+   "id": "ffc4b3ed-97b3-482d-8ea0-0880f500b8ee",
+   "slug": "pest",
+   "name": "Pest control",
+   "name_ur": "کیڑے مار سپرے",
+   "description": "Termite, cockroach, mosquito and rodent control.",
+   "icon_key": "bug_report",
+   "risk_tags": [
+    "chemicals",
+    "pesticide"
+   ],
+   "safety_note": null,
+   "visit_fee": 500,
+   "is_active": true,
+   "sort_order": 16,
+   "min_price": null,
+   "max_price": null,
+   "price_unit": null,
+   "subcategories": [
+    {
+     "id": "a48b5e19-987d-441e-8f4c-ea58ceee6b3e",
+     "slug": "cockroach-control",
+     "name": "Cockroach control",
+     "is_active": true
+    },
+    {
+     "id": "a93942a7-3567-4a4f-a3d5-be8fdd89389b",
+     "slug": "termite-treatment",
+     "name": "Termite treatment",
+     "is_active": true
+    },
+    {
+     "id": "b6f03759-31e8-4a7f-bfee-01f25c87e64a",
+     "slug": "mosquito-spray",
+     "name": "Mosquito spray",
+     "is_active": true
+    },
+    {
+     "id": "97263007-2bd7-47d6-8fe6-59d2a1841621",
+     "slug": "rodent-control",
+     "name": "Rodent control",
+     "is_active": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "id": "7049be0d-959a-4f0d-aff1-4390f7b983b9",
+ "phone": "+923001234567",
+ "email": null,
+ "full_name": "Ajmal Khan",
+ "city": "Sahiwal",
+ "language": "en",
+ "avatar_url": null,
+ "roles": [
+  "customer"
+ ],
+ "account_status": "ACTIVE",
+ "consents": {
+  "terms": true,
+  "ai_photos": false
+ },
+ "notification_prefs": {
+  "job_updates": true
+ },
+ "created_at": "2026-12-14T13:24:23.942750+00:00",
+ "stats": {
+  "jobs": 4,
+  "reviews": 1,
+  "unread_notifications": 1
+ }
+}

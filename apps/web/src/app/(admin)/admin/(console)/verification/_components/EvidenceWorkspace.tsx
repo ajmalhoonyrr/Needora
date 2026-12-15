@@ -1,41 +1,61 @@
 "use client";
 
 import { useState } from "react";
-import { PageHeader, Card, CardLink, Pill, buttonClass, Split } from "@/components/admin/ui";
+import { PageHeader, Card, CardLink, Pill, buttonClass, Split, EmptyState } from "@/components/admin/ui";
 import { ConfirmAction } from "@/components/admin/interactive";
-import { staffUser } from "@/data/admin";
-import type { VerificationCase } from "@/data/admin-pros";
+import { docName, skillNames, type AdminProDetail } from "@/data/admin-pros";
+import { api, getStaffUser, shortDate } from "@/lib/admin-api";
 
 // A-22 body. Lives in one client component so the header "Zoom" button can control the viewer.
-// The real file will come from a signed URL; for now we draw a placeholder document.
-export default function EvidenceWorkspace({ item }: { item: VerificationCase }) {
+// Document images come from short lived signed URLs.
+export default function EvidenceWorkspace({ pro, onChange }: { pro: AdminProDetail; onChange: () => void }) {
   const [index, setIndex] = useState(0);
   const [zoomed, setZoomed] = useState(false);
-  const doc = item.checklist[index];
+  const doc = pro.documents[Math.min(index, pro.documents.length - 1)];
+
+  // name for the watermark, read from the saved login
+  const staff = getStaffUser();
+  const staffName = staff?.full_name ?? staff?.phone ?? "";
+
+  async function markVerified(reason: string) {
+    await api(`/admin/documents/${doc.id}/review`, { body: { status: "APPROVED", note: reason } });
+    onChange();
+  }
 
   return (
     <>
       <PageHeader
         title="Evidence Viewer"
-        text={`${item.applicant} · ${item.category} application`}
+        text={`${pro.name} · ${skillNames(pro)} application`}
         back={{ href: "/admin/verification", label: "Verification Queue" }}
         actions={
-          <>
-            <button type="button" aria-pressed={zoomed} onClick={() => setZoomed(!zoomed)} className={buttonClass("ghost")}>
-              {zoomed ? "Zoom out" : "Zoom"}
-            </button>
-            <ConfirmAction label="Mark verified" variant="primary" title={`Mark ${doc.document} verified`} done={`${doc.document} marked verified`} />
-          </>
+          doc && (
+            <>
+              <button type="button" aria-pressed={zoomed} onClick={() => setZoomed(!zoomed)} className={buttonClass("ghost")}>
+                {zoomed ? "Zoom out" : "Zoom"}
+              </button>
+              {doc.review_status !== "APPROVED" && (
+                <ConfirmAction
+                  label="Mark verified"
+                  variant="primary"
+                  title={`Mark ${docName(doc.document_type)} verified`}
+                  done={`${docName(doc.document_type)} marked verified`}
+                  onConfirm={markVerified}
+                />
+              )}
+            </>
+          )
         }
       />
 
       <div className="mb-4">
         <Split
           side={
-            <Card title="Checklist" action={<CardLink href={`/admin/verification/${item.id}/decision`}>Decision</CardLink>}>
+            <Card title="Checklist" action={<CardLink href={`/admin/verification/${pro.id}/decision`}>Decision</CardLink>}>
+              {pro.documents.length === 0 && <p className="py-2 text-[13.5px] text-muted">No documents uploaded yet.</p>}
               <ul className="flex flex-col gap-1">
-                {item.checklist.map((row, i) => (
-                  <li key={row.document}>
+                {pro.documents.map((row, i) => (
+                  <li key={row.id}>
                     <button
                       type="button"
                       aria-pressed={i === index}
@@ -45,10 +65,12 @@ export default function EvidenceWorkspace({ item }: { item: VerificationCase }) 
                       }`}
                     >
                       <span className="min-w-0">
-                        <span className="block text-[13.5px] font-medium text-ink">{row.document}</span>
-                        <span className="block text-[12.5px] text-muted">{row.note}</span>
+                        <span className="block text-[13.5px] font-medium text-ink">{docName(row.document_type)}</span>
+                        <span className="block text-[12.5px] text-muted">{row.review_note ?? `Uploaded ${shortDate(row.created_at)}`}</span>
                       </span>
-                      <Pill tone={row.ok ? "green" : "amber"}>{row.ok ? "OK" : "Check"}</Pill>
+                      <Pill tone={row.review_status === "APPROVED" ? "green" : row.review_status === "REJECTED" ? "red" : "amber"}>
+                        {row.review_status === "APPROVED" ? "OK" : row.review_status === "REJECTED" ? "Rejected" : "Check"}
+                      </Pill>
                     </button>
                   </li>
                 ))}
@@ -56,30 +78,34 @@ export default function EvidenceWorkspace({ item }: { item: VerificationCase }) 
             </Card>
           }
         >
-          <Card title={doc.document}>
-            <div className="flex h-[280px] items-center justify-center overflow-hidden rounded-2xl bg-[#eef2f8] sm:h-[360px]">
-              <div
-                className="relative flex h-[170px] w-[260px] flex-col justify-between rounded-xl bg-white p-4 shadow-[0_8px_24px_rgba(11,31,58,0.12)] transition-transform duration-200"
-                style={{ transform: zoomed ? "scale(1.5)" : "none" }}
-              >
-                <div className="flex items-start justify-between">
-                  <span className="text-[11px] font-semibold tracking-[0.5px] text-muted uppercase">{doc.document}</span>
-                  <span className="size-9 rounded-md bg-[#dfe6f1]" />
-                </div>
-                <div className="flex flex-col gap-1.5">
-                  <span className="h-2 w-3/4 rounded bg-[#dfe6f1]" />
-                  <span className="h-2 w-1/2 rounded bg-[#dfe6f1]" />
-                  <span className="h-2 w-2/3 rounded bg-[#dfe6f1]" />
-                </div>
+          {doc ? (
+            <Card title={docName(doc.document_type)}>
+              <div className="relative flex h-[280px] items-center justify-center overflow-hidden rounded-2xl bg-[#eef2f8] sm:h-[360px]">
+                {doc.url ? (
+                  // signed url from our storage, so a plain img is enough here
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={doc.url}
+                    alt={docName(doc.document_type)}
+                    className="max-h-full max-w-full object-contain transition-transform duration-200"
+                    style={{ transform: zoomed ? "scale(1.5)" : "none" }}
+                  />
+                ) : (
+                  <p className="text-[13px] text-muted">This file could not be loaded.</p>
+                )}
                 {/* watermark so a leaked screenshot can be traced back */}
-                <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-[11px] font-semibold text-brand/25 select-none">
+                <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-[13px] font-semibold text-brand/25 select-none">
                   <span className="-rotate-[20deg]">
-                    {staffUser.name} · {item.id}
+                    {staffName} · {pro.id.slice(0, 8)}
                   </span>
                 </span>
               </div>
-            </div>
-          </Card>
+            </Card>
+          ) : (
+            <Card>
+              <EmptyState title="No documents" text="This professional has not uploaded any documents yet." />
+            </Card>
+          )}
         </Split>
       </div>
     </>

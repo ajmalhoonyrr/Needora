@@ -1,49 +1,97 @@
-import { PageHeader, Card, DataTable, Pill, StatCard, ActivityList } from "@/components/admin/ui";
-import { ConfirmAction } from "@/components/admin/interactive";
-import { simExamples, matchingActivity, matchingLinks } from "@/data/admin-money";
+"use client";
 
-// A-46 Matching simulation & explainability
+import { useState } from "react";
+import { PageHeader, Card, DataTable, Pill, StatCard, ActivityList, InfoNote, buttonClass } from "@/components/admin/ui";
+import { SelectField } from "@/components/ui/FormFields";
+import { api, useAdminData, ApiError } from "@/lib/admin-api";
+import { matchingLinks } from "@/data/admin";
+import { settingActivity, type AdminJob, type AuditRow, type Candidate } from "@/data/admin-jobs";
+import AdminLoading from "../../loading";
+
+// A-46 Matching simulation & explainability: who would the current settings send a job to?
 export default function MatchingSimulatePage() {
+  const jobs = useAdminData<{ items: AdminJob[] }>("/admin/jobs?limit=50", ["job."]);
+  const audit = useAdminData<{ items: AuditRow[] }>("/admin/audit?target_type=setting&limit=4", ["settings."]);
+  const [picked, setPicked] = useState("");
+  const [result, setResult] = useState<Candidate[] | null>(null);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  if (jobs.loading) return <AdminLoading />;
+  if (!jobs.data) return <InfoNote tone="red">{jobs.error?.message}</InfoNote>;
+
+  const options = jobs.data.items.map((j) => `${j.code} · ${j.category.name}`);
+
+  async function run() {
+    const job = jobs.data?.items.find((j) => `${j.code} · ${j.category.name}` === picked);
+    if (!job) {
+      setError("Choose a job to simulate.");
+      return;
+    }
+    setBusy(true);
+    setError("");
+    try {
+      const res = await api<{ items: Candidate[] }>("/admin/matching/simulate", { body: { job_id: job.id } });
+      setResult(res.items);
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Simulation failed. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const rows = result ?? [];
+  const top = rows[0];
+
   return (
     <>
       <PageHeader
         title="Matching Simulation"
-        text="Compare v7 and v8 on 200 past requests"
+        text="See who the live settings would pick for a job"
         back={{ href: "/admin/matching", label: "Matching" }}
         actions={
-          <ConfirmAction
-            label="Publish v8"
-            variant="primary"
-            title="Publish matching v8"
-            text="New requests will be matched with the v8 weights. This is recorded in the audit log."
-            done="Matching v8 published"
-            confirmLabel="Publish"
-          />
+          <button type="button" onClick={run} disabled={busy} className={buttonClass("primary")}>
+            Run simulation
+          </button>
         }
       />
 
-      <div className="mb-4 grid gap-3 sm:grid-cols-3">
-        <StatCard label="Match rate" value="92%" note="+2%" icon="shuffle" tone="green" />
-        <StatCard label="Avg response" value="6 min" note="-1 min" icon="bell" tone="green" />
-        <StatCard label="Changed top pick" value="18%" icon="users" />
+      <div className="mb-4 max-w-md">
+        <SelectField
+          label="Job"
+          name="job"
+          placeholder="Choose a recent job"
+          options={options}
+          value={picked}
+          onChange={(e) => setPicked(e.target.value)}
+          error={error}
+        />
       </div>
 
-      <Card title="Examples" className="mb-4">
+      <div className="mb-4 grid gap-3 sm:grid-cols-3">
+        <StatCard label="Candidates" value={result ? String(rows.length) : "-"} icon="users" />
+        <StatCard label="Online now" value={result ? String(rows.filter((r) => r.is_online).length) : "-"} icon="bell" tone="green" />
+        <StatCard label="Top pick" value={top ? top.name : "-"} note={top?.score != null ? `Score ${Math.round(top.score)}` : undefined} icon="shuffle" tone="green" />
+      </div>
+
+      <Card title="Ranked professionals" className="mb-4">
         <DataTable
-          rows={simExamples}
-          rowKey={(r) => r.request}
+          rows={rows}
+          rowKey={(r) => r.id}
+          emptyTitle={result ? "No match" : "No simulation yet"}
+          empty={result ? "No professional covers this job's category and area." : "Choose a job and run the simulation."}
           columns={[
-            { label: "Request", cell: (r) => <span className="font-semibold text-ink">{r.request}</span> },
-            { label: "v7 pick", cell: (r) => r.v7 },
-            { label: "v8 pick", cell: (r) => r.v8 },
-            { label: "Why changed", cell: (r) => <Pill tone={r.v7 === r.v8 ? "blue" : "green"}>{r.why}</Pill> },
+            { label: "Professional", cell: (r) => <span className="font-semibold text-ink">{r.name}</span> },
+            { label: "Distance", cell: (r) => (r.distance_km == null ? "-" : `${r.distance_km} km`) },
+            { label: "Score", cell: (r) => (r.score == null ? "-" : Math.round(r.score)) },
+            { label: "Status", cell: (r) => <Pill tone={r.is_online ? "green" : "amber"}>{r.is_online ? "Online" : "Offline"}</Pill> },
           ]}
         />
       </Card>
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title="Recent activity">
-          <ActivityList items={matchingActivity} />
+          <ActivityList items={settingActivity(audit.data?.items)} />
         </Card>
         <Card title="Related records">
           <ActivityList items={matchingLinks} />

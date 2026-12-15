@@ -21,7 +21,6 @@ export const adminNav: { label: string; href: string; icon: IconName }[] = [
 ];
 
 // Signed-in staff member. Comes from the auth session once the backend is live.
-export const staffUser = { name: "Ayesha Bilal", role: "Operations admin", initials: "AB" };
 
 // Colours for status pills and small trend lines (text shades pass WCAG AA on their tint).
 export const tones = {
@@ -33,34 +32,36 @@ export const tones = {
 
 export type Tone = keyof typeof tones;
 
-// ---- dashboard (A-02). Demo figures until GET /api/v1/admin/dashboard exists ----
+// ---- dashboard (A-02), GET /api/v1/admin/dashboard ----
 
-export const kpis: { label: string; value: string; note: string; tone: Tone; icon: IconName; href: string }[] = [
-  { label: "Open requests", value: "128", note: "+12 vs yesterday", tone: "blue", icon: "bell", href: "/admin/ai" },
-  { label: "Active jobs", value: "46", note: "8 need attention", tone: "amber", icon: "wrench", href: "/admin/jobs" },
-  { label: "Pending verifications", value: "19", note: "5 over 24h", tone: "red", icon: "shield", href: "/admin/verification" },
-  { label: "Today's revenue", value: "Rs 412K", note: "+8.4%", tone: "green", icon: "wallet", href: "/admin/payments" },
-];
+export type Dashboard = {
+  requests_today: number;
+  pending_verification: number;
+  active_bookings: number;
+  unassigned_requests: number;
+  open_disputes: number;
+  revenue_week: number;
+  platform_fees_week: number;
+  category_usage: { category: string; jobs: number }[];
+  jobs_per_day: { date: string; jobs: number }[];
+};
 
-export const weeklyRequests = [
-  { day: "Mon", count: 82 },
-  { day: "Tue", count: 112 },
-  { day: "Wed", count: 101 },
-  { day: "Thu", count: 131 },
-  { day: "Fri", count: 150 },
-  { day: "Sat", count: 120 },
-  { day: "Sun", count: 95 },
-];
+// ---- platform settings (GET /api/v1/admin/settings) used by the matching screens ----
 
-export const jobsByStatus: { label: string; percent: number; tone: Tone }[] = [
-  { label: "Completed", percent: 54, tone: "green" },
-  { label: "In progress", percent: 28, tone: "blue" },
-  { label: "Awaiting quote", percent: 12, tone: "amber" },
-  { label: "Disputed", percent: 6, tone: "red" },
-];
+export type Setting = { key: string; value: unknown; default: unknown; updated_at: string | null };
 
-export const latestRequests: { id: string; customer: string; category: string; status: string; tone: Tone; updated: string }[] = [
-  { id: "REQ-2041", customer: "Sana M.", category: "Plumbing", status: "In progress", tone: "blue", updated: "2 min ago" },
-  { id: "REQ-2040", customer: "Ahmed K.", category: "Electrical", status: "Pending", tone: "amber", updated: "9 min ago" },
-  { id: "REQ-2039", customer: "Usman T.", category: "AC repair", status: "Resolved", tone: "green", updated: "20 min ago" },
+export type MatchingWeights = { distance: number; trust: number; response: number; category: number };
+
+export function settingValue<T>(items: Setting[] | undefined, key: string, fallback: T): T {
+  const row = items?.find((s) => s.key === key);
+  return row ? (row.value as T) : fallback;
+}
+
+export const matchingKeys = ["matching_weights", "matching_radius_km", "matching_max_offers"];
+
+export const matchingLinks = [
+  { title: "Live settings", text: "Current matching settings", href: "/admin/matching" },
+  { title: "Simulation", text: "Check who a job would go to", href: "/admin/matching/simulate" },
+  { title: "Service areas", text: "Where categories are live", href: "/admin/catalogue/areas" },
+  { title: "Audit trail", text: "See every change", href: "/admin/staff" },
 ];

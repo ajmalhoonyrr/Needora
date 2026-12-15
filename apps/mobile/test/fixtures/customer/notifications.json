@@ -1,0 +1,161 @@
+{
+ "items": [
+  {
+   "id": "59ebac71-586a-4c32-9c02-1614b50722b2",
+   "kind": "job",
+   "title": "Ali Raza accepted",
+   "body": "Ali Raza confirmed your visit for Fan not working.",
+   "data": {
+    "job_id": "19e3c705-d28d-4dfa-be65-90bd00d30b12"
+   },
+   "read": false,
+   "created_at": "2026-12-14T17:21:11.916420+00:00"
+  },
+  {
+   "id": "9546f4b5-a528-4afd-a595-2a773bfeb1f8",
+   "kind": "payment",
+   "title": "Payment confirmed",
+   "body": "Rs 1,500 cash received. Thank you.",
+   "data": {
+    "job_id": "7e423930-f0c4-4494-b482-5f90867e7652"
+   },
+   "read": true,
+   "created_at": "2026-12-14T17:03:40.256633+00:00"
+  },
+  {
+   "id": "363aaf96-f153-4a80-b326-2e907f45b0b9",
+   "kind": "job",
+   "title": "Work done",
+   "body": "Bilal Ahmed marked the job complete. Please confirm.",
+   "data": {
+    "job_id": "7e423930-f0c4-4494-b482-5f90867e7652"
+   },
+   "read": true,
+   "created_at": "2026-12-14T17:03:40.173195+00:00"
+  },
+  {
+   "id": "42aac3c9-ddc9-4014-a88e-3408be56ce17",
+   "kind": "job",
+   "title": "Work started",
+   "body": "Bilal Ahmed has started the work.",
+   "data": {
+    "job_id": "7e423930-f0c4-4494-b482-5f90867e7652"
+   },
+   "read": true,
+   "created_at": "2026-12-14T17:03:40.143483+00:00"
+  },
+  {
+   "id": "e8b830d1-7629-4dc8-8a23-855ea5db2ce3",
+   "kind": "quote",
+   "title": "Quote received",
+   "body": "Bilal Ahmed sent a quote of Rs 1,500.",
+   "data": {
+    "job_id": "7e423930-f0c4-4494-b482-5f90867e7652",
+    "quote_id": "3ea2bb02-0958-4fea-90b8-27319f778336"
+   },
+   "read": true,
+   "created_at": "2026-12-14T17:03:40.084571+00:00"
+  },
+  {
+   "id": "a14dd0de-393d-49cb-bf9b-8a4c7c3f8486",
+   "kind": "job",
+   "title": "Professional arrived",
+   "body": "Bilal Ahmed has reached your address.",
+   "data": {
+    "job_id": "7e423930-f0c4-4494-b482-5f90867e7652"
+   },
+   "read": true,
+   "created_at": "2026-12-14T17:03:40.043917+00:00"
+  },
+  {
+   "id": "d56fb85e-6aea-415d-a854-6dc93452ca32",
+   "kind": "job",
+   "title": "On the way",
+   "body": "Bilal Ahmed is heading to your address.",
+   "data": {
+    "job_id": "7e423930-f0c4-4494-b482-5f90867e7652"
+   },
+   "read": true,
+   "created_at": "2026-12-14T17:03:40.013700+00:00"
+  },
+  {
+   "id": "c9d84f29-1eac-4a50-9665-555333e79214",
+   "kind": "job",
+   "title": "Bilal Ahmed accepted",
+   "body": "Bilal Ahmed confirmed your visit for Test leak.",
+   "data": {
+    "job_id": "7e423930-f0c4-4494-b482-5f90867e7652"
+   },
+   "read": true,
+   "created_at": "2026-12-14T17:03:39.956483+00:00"
+  },
+  {
+   "id": "90cbbafb-0d25-4a4e-8d4c-d69764a029ca",
+   "kind": "job",
+   "title": "Work done",
+   "body": "Bilal Ahmed marked the job complete. Please confirm.",
+   "data": {
+    "job_id": "7ca57c88-dff1-4baf-9244-163c3187d029"
+   },
+   "read": true,
+   "created_at": "2026-12-14T13:34:06.959374+00:00"
+  },
+  {
+   "id": "a6a41810-8082-46cb-a014-41820cabd79a",
+   "kind": "job",
+   "title": "Work started",
+   "body": "Bilal Ahmed has started the work.",
+   "data": {
+    "job_id": "7ca57c88-dff1-4baf-9244-163c3187d029"
+   },
+   "read": true,
+   "created_at": "2026-12-14T13:34:06.578017+00:00"
+  },
+  {
+   "id": "8be5cc82-0b3c-4f39-ab79-dbda7af50782",
+   "kind": "quote",
+   "title": "Quote received",
+   "body": "Bilal Ahmed sent a quote of Rs 2,800.",
+   "data": {
+    "job_id": "7ca57c88-dff1-4baf-9244-163c3187d029",
+    "quote_id": "b96aa942-4e29-4ec4-a7da-74ff870ea8a3"
+   },
+   "read": true,
+   "created_at": "2026-12-14T13:33:59.664548+00:00"
+  },
+  {
+   "id": "739f7e03-a766-4613-9cc8-4d35f3b653be",
+   "kind": "job",
+   "title": "Professional arrived",
+   "body": "Bilal Ahmed has reached your address.",
+   "data": {
+    "job_id": "7ca57c88-dff1-4baf-9244-163c3187d029"
+   },
+   "read": true,
+   "created_at": "2026-12-14T13:33:59.519592+00:00"
+  },
+  {
+   "id": "132cd15a-435e-45b7-b67b-b13926ec7bea",
+   "kind": "job",
+   "title": "On the way",
+   "body": "Bilal Ahmed is heading to your address.",
+   "data": {
+    "job_id": "7ca57c88-dff1-4baf-9244-163c3187d029"
+   },
+   "read": true,
+   "created_at": "2026-12-14T13:33:53.282566+00:00"
+  },
+  {
+   "id": "dd94937a-aa32-43af-b803-a49247f45637",
+   "kind": "job",
+   "title": "Bilal Ahmed accepted",
+   "body": "Bilal Ahmed confirmed your visit for Kitchen tap leak.",
+   "data": {
+    "job_id": "7ca57c88-dff1-4baf-9244-163c3187d029"
+   },
+   "read": true,
+   "created_at": "2026-12-14T13:33:53.132372+00:00"
+  }
+ ],
+ "next_cursor": null
+}

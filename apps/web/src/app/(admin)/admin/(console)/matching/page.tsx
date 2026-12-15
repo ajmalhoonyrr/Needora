@@ -1,9 +1,23 @@
+"use client";
+
 import { PageHeader, ButtonLink, Card, KeyValues, ProgressRow, InfoNote, ActivityList } from "@/components/admin/ui";
-import { activeConfig, weightLabels, matchingActivity, matchingLinks } from "@/data/admin-money";
+import { useAdminData } from "@/lib/admin-api";
+import { weightLabels } from "@/data/admin-money";
+import { settingValue, matchingLinks, type Setting, type MatchingWeights } from "@/data/admin";
+import { settingActivity, type AuditRow } from "@/data/admin-jobs";
+import AdminLoading from "../loading";
 
 // A-15 Matching configuration
 export default function MatchingPage() {
-  const { weights } = activeConfig;
+  const { data, error, loading } = useAdminData<{ items: Setting[] }>("/admin/settings", ["settings."]);
+  const audit = useAdminData<{ items: AuditRow[] }>("/admin/audit?target_type=setting&limit=4", ["settings."]);
+
+  if (loading) return <AdminLoading />;
+  if (!data) return <InfoNote tone="red">{error?.message}</InfoNote>;
+
+  const weights = settingValue<MatchingWeights>(data.items, "matching_weights", { distance: 0, trust: 0, response: 0, category: 0 });
+  const radius = settingValue(data.items, "matching_radius_km", 0);
+  const offers = settingValue(data.items, "matching_max_offers", 0);
 
   return (
     <>
@@ -23,11 +37,12 @@ export default function MatchingPage() {
       />
 
       <div className="mb-4 grid items-start gap-4 lg:grid-cols-2">
-        <Card title={`Active version ${activeConfig.version}`}>
+        <Card title="Active settings">
           <KeyValues
             items={[
               ...weightLabels.map((w) => ({ label: w.long, value: `${weights[w.key]}%` })),
-              { label: "Max radius", value: `${activeConfig.maxRadius} km` },
+              { label: "Max radius", value: `${radius} km` },
+              { label: "Max offers per request", value: offers },
             ]}
           />
         </Card>
@@ -46,7 +61,7 @@ export default function MatchingPage() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title="Recent activity">
-          <ActivityList items={matchingActivity} />
+          <ActivityList items={settingActivity(audit.data?.items)} />
         </Card>
         <Card title="Related records">
           <ActivityList items={matchingLinks} />

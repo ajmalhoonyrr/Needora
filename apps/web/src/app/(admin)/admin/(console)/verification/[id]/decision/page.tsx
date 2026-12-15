@@ -1,37 +1,59 @@
-import { notFound } from "next/navigation";
-import { PageHeader, Card, Pill, KeyValues, ActivityList, Split } from "@/components/admin/ui";
+"use client";
+
+import { useParams } from "next/navigation";
+import { PageHeader, Card, Pill, KeyValues, ActivityList, Split, InfoNote } from "@/components/admin/ui";
 import { ConfirmAction } from "@/components/admin/interactive";
-import { verificationCases, getCase, proActivity, proRelated } from "@/data/admin-pros";
+import { proRelated, auditActivity, skillNames, proStatus, proStatusTone, type AdminProDetail } from "@/data/admin-pros";
+import { api, useAdminData, shortDate, label } from "@/lib/admin-api";
 
-// demo ids are known ahead of time
-export const instant = false;
+// A-23 Verification decision
+export default function DecisionPage() {
+  const { id } = useParams<{ id: string }>();
+  const { data: pro, error, reload } = useAdminData<AdminProDetail>(`/admin/professionals/${id}`, ["verification."]);
 
-export function generateStaticParams() {
-  return verificationCases.map((c) => ({ id: c.id }));
-}
+  if (!pro) {
+    return (
+      <>
+        <PageHeader title="Verification Decision" back={{ href: `/admin/verification/${id}`, label: "Evidence Viewer" }} />
+        <InfoNote tone={error ? "red" : "blue"}>{error ? error.message : "Loading application..."}</InfoNote>
+      </>
+    );
+  }
 
-// A-23 Verification decision & four-eyes approval
-export default async function DecisionPage(props: PageProps<"/admin/verification/[id]/decision">) {
-  const { id } = await props.params;
-  const item = getCase(id);
-  if (!item) notFound();
+  function decide(decision: "APPROVE" | "REJECT" | "NEEDS_INFO") {
+    return async (reason: string) => {
+      await api(`/admin/professionals/${id}/decision`, { body: { decision, reason } });
+      reload();
+    };
+  }
+
+  const started = pro.review_history.find((a) => a.action === "verification_started");
+  const decided = [...pro.review_history].reverse().find((a) => a.action.startsWith("verification_") && a.action !== "verification_started");
+  const flow = [
+    { step: "Submitted", when: pro.submitted_at ? shortDate(pro.submitted_at) : "Waiting", done: !!pro.submitted_at },
+    { step: "Review started", when: started ? shortDate(started.created_at) : "Waiting", done: !!started },
+    { step: decided ? label(decided.action.replace("verification_", "")) : "Decision", when: decided ? shortDate(decided.created_at) : "Waiting", done: !!decided },
+    { step: "Account live", when: pro.approved_at ? shortDate(pro.approved_at) : "Next", done: pro.verification_status === "APPROVED" },
+  ];
+  const status = proStatus(pro);
 
   return (
     <>
       <PageHeader
         title="Verification Decision"
-        text="Second reviewer must approve"
-        back={{ href: `/admin/verification/${item.id}`, label: "Evidence Viewer" }}
+        text={`${pro.name} · ${label(pro.verification_status)}`}
+        back={{ href: `/admin/verification/${pro.id}`, label: "Evidence Viewer" }}
         actions={
           <>
-            <ConfirmAction label="Request more info" title={`Ask ${item.applicant} for more info`} done="Info request sent" />
-            <ConfirmAction label="Reject" variant="danger" title={`Reject ${item.applicant}`} done="Application rejected" />
+            <ConfirmAction label="Request more info" title={`Ask ${pro.name} for more info`} done="Info request sent" onConfirm={decide("NEEDS_INFO")} />
+            <ConfirmAction label="Reject" variant="danger" title={`Reject ${pro.name}`} done="Application rejected" onConfirm={decide("REJECT")} />
             <ConfirmAction
               label="Approve"
               variant="primary"
-              title={`Approve ${item.applicant}`}
-              text="Your approval is the second review. The account goes live once you confirm. A reason is required."
+              title={`Approve ${pro.name}`}
+              text="The account goes live once you confirm. A reason is required."
               done="Application approved"
+              onConfirm={decide("APPROVE")}
             />
           </>
         }
@@ -40,9 +62,9 @@ export default async function DecisionPage(props: PageProps<"/admin/verification
       <div className="mb-4">
         <Split
           side={
-            <Card title="Four-eyes flow">
+            <Card title="Review steps">
               <ol className="flex flex-col">
-                {item.flow.map((s) => (
+                {flow.map((s) => (
                   <li key={s.step} className="flex items-center gap-3 border-b border-[#eef2f8] py-3 last:border-0">
                     <span className={`size-2.5 shrink-0 rounded-full ${s.done ? "bg-[#019762]" : "bg-[#cfd8e6]"}`} />
                     <span className="flex-1 text-[13.5px] font-medium text-ink">{s.step}</span>
@@ -56,18 +78,14 @@ export default async function DecisionPage(props: PageProps<"/admin/verification
           <Card title="Application">
             <KeyValues
               items={[
-                { label: "Applicant", value: item.applicant },
-                { label: "Category", value: item.category },
+                { label: "Applicant", value: pro.name },
+                { label: "Category", value: skillNames(pro) },
                 {
-                  label: "Reviewer 1",
-                  value: (
-                    <span className="inline-flex items-center gap-2">
-                      {item.reviewer1.name}
-                      <Pill tone={item.reviewer1.vote === "Approve" ? "green" : "blue"}>{item.reviewer1.vote}</Pill>
-                    </span>
-                  ),
+                  label: "Documents",
+                  value: `${pro.documents.filter((d) => d.review_status === "APPROVED").length} of ${pro.documents.length} verified`,
                 },
-                { label: "Reviewer 2", value: <Pill tone="amber">{item.reviewer2}</Pill> },
+                { label: "Status", value: <Pill tone={proStatusTone[status]}>{label(pro.verification_status)}</Pill> },
+                ...(pro.review_reason ? [{ label: "Last reason", value: pro.review_reason }] : []),
               ]}
             />
           </Card>
@@ -76,7 +94,7 @@ export default async function DecisionPage(props: PageProps<"/admin/verification
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title="Recent activity">
-          <ActivityList items={proActivity} />
+          <ActivityList items={auditActivity([...pro.review_history].reverse().slice(0, 4))} />
         </Card>
         <Card title="Related records">
           <ActivityList items={proRelated} />

@@ -5,17 +5,27 @@ import { PageHeader, Card, KeyValues, InfoNote, Split, buttonClass } from "@/com
 import { Modal } from "@/components/admin/interactive";
 import AdminIcon from "@/components/admin/AdminIcon";
 import { SelectField } from "@/components/ui/FormFields";
-import { periods, jobsByArea, exportFormats } from "@/data/admin-content";
+import { useAdminData, getToken } from "@/lib/admin-api";
+import { periods, jobsInPeriod, type AdminJob } from "@/data/admin-jobs";
 import SectionFooter from "../../content/_components/SectionFooter";
+import AdminLoading from "../../loading";
 
-const totalRows = jobsByArea.reduce((sum, a) => sum + a.jobs, 0);
+// only CSV is built by the backend for now
+const exportFormats = ["CSV"];
 
-function downloadCsv() {
-  const lines = ["Area,Jobs", ...jobsByArea.map((a) => `${a.area},${a.jobs}`)];
-  const url = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" }));
+// GET /admin/export/jobs.csv needs the staff token, so fetch it and save the blob ourselves
+async function downloadCsv() {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL ?? ""}/api/v1/admin/export/jobs.csv`, {
+    headers: { Authorization: `Bearer ${getToken()}` },
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => null);
+    throw new Error(data?.error?.message ?? "Export failed. Please try again.");
+  }
+  const url = URL.createObjectURL(await res.blob());
   const link = document.createElement("a");
   link.href = url;
-  link.download = "needora-jobs-by-area.csv";
+  link.download = "needora-jobs.csv";
   link.click();
   URL.revokeObjectURL(url);
 }
@@ -26,13 +36,32 @@ export default function ReportDrilldownPage() {
   const [format, setFormat] = useState(exportFormats[0]);
   const [open, setOpen] = useState(false);
   const [done, setDone] = useState("");
-  const max = Math.max(...jobsByArea.map((a) => a.jobs));
+  const [failed, setFailed] = useState("");
+  const { data, error, loading } = useAdminData<{ items: AdminJob[] }>("/admin/jobs?limit=200", ["job."]);
 
-  function exportData(e: React.FormEvent) {
+  if (loading) return <AdminLoading />;
+  if (!data) return <InfoNote tone="red">{error?.message}</InfoNote>;
+
+  // jobs per area inside the chosen range
+  const inRange = jobsInPeriod(data.items, range);
+  const counts: Record<string, number> = {};
+  inRange.forEach((j) => (counts[j.area ?? "Unknown"] = (counts[j.area ?? "Unknown"] ?? 0) + 1));
+  const jobsByArea = Object.entries(counts)
+    .map(([area, jobs]) => ({ area, jobs }))
+    .sort((a, b) => b.jobs - a.jobs);
+  const max = Math.max(1, ...jobsByArea.map((a) => a.jobs));
+
+  async function exportData(e: React.FormEvent) {
     e.preventDefault();
     setOpen(false);
-    if (format === "CSV") downloadCsv();
-    setDone(format === "CSV" ? "CSV downloaded. The export was added to the audit log." : "PDF export started. The export was added to the audit log.");
+    setDone("");
+    setFailed("");
+    try {
+      await downloadCsv();
+      setDone("CSV downloaded with every job (no phone numbers or addresses). The export was added to the audit log.");
+    } catch (err) {
+      setFailed(err instanceof Error ? err.message : "Export failed. Please try again.");
+    }
   }
 
   return (
@@ -54,6 +83,11 @@ export default function ReportDrilldownPage() {
           <InfoNote tone="green">{done}</InfoNote>
         </div>
       )}
+      {failed && (
+        <div className="mb-4">
+          <InfoNote tone="red">{failed}</InfoNote>
+        </div>
+      )}
 
       <Split
         side={
@@ -62,13 +96,14 @@ export default function ReportDrilldownPage() {
               items={[
                 { label: "Format", value: format },
                 { label: "Range", value: range },
-                { label: "Rows", value: totalRows.toLocaleString("en-US") },
+                { label: "Jobs in range", value: inRange.length.toLocaleString("en-US") },
               ]}
             />
           </Card>
         }
       >
         <Card title="Jobs by area" action={<span className="text-[12px] font-medium text-brand-ink">{range}</span>}>
+          {jobsByArea.length === 0 && <p className="text-[13px] text-muted">No jobs in this range.</p>}
           <ul className="flex flex-col gap-3.5">
             {jobsByArea.map((a) => (
               <li key={a.area}>

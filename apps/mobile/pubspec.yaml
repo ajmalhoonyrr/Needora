@@ -1,0 +1,62 @@
+name: needora_mobile
+description: "Needora mobile app - Customer and Professional (Needora Pro) in one Flutter codebase."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+
+dependencies:
+  audioplayers: ^6.8.1
+  camera: ^0.12.2
+  flutter:
+    sdk: flutter
+  gal: ^3.0.1
+  geocoding: ^5.1.0
+  geolocator: ^14.2.0
+  get: ^4.7.2
+  http: ^1.7.0
+  image_picker: ^1.2.4
+  intl: ^0.20.2
+  open_filex: ^5.0.0
+  path_provider: ^2.1.6
+  pdf: ^3.13.1
+  permission_handler: ^13.1.1
+  record: ^7.2.0
+  share_plus: ^13.3.1
+  shared_preferences: ^2.3.2
+  url_launcher: ^6.3.3
+  web_socket_channel: ^3.0.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-500.ttf
+          weight: 500
+        - asset: assets/fonts/Poppins-600.ttf
+          weight: 600
+        - asset: assets/fonts/Poppins-700.ttf
+          weight: 700
+        - asset: assets/fonts/Poppins-800.ttf
+          weight: 800
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-400.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-500.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-600.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-700.ttf
+          weight: 700

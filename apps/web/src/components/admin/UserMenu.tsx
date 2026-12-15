@@ -3,11 +3,26 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import AdminIcon from "./AdminIcon";
-import { staffUser } from "@/data/admin";
+import { useRouter } from "next/navigation";
+import { api, clearSession, useStaffUser } from "@/lib/admin-api";
 
 export default function UserMenu() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+  const user = useStaffUser();
+  const name = user?.full_name || user?.phone || "Staff";
+  const staffUser = {
+    name,
+    initials: name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase(),
+    role: user?.roles.includes("super_admin") ? "Super admin" : user?.roles.includes("admin") ? "Admin" : "Support",
+  };
+
+  async function signOut() {
+    await api("/auth/logout", { body: {} }).catch(() => null);
+    clearSession();
+    router.push("/admin/login");
+  }
 
   // close when clicking outside or pressing Escape
   useEffect(() => {
@@ -44,10 +59,14 @@ export default function UserMenu() {
             <AdminIcon name="settings" className="size-4 text-muted" />
             Settings
           </Link>
-          <Link href="/admin/login" className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13.5px] text-[#b42318] hover:bg-[#fdecec]">
+          <button
+            type="button"
+            onClick={signOut}
+            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-[13.5px] text-[#b42318] hover:bg-[#fdecec]"
+          >
             <AdminIcon name="logout" className="size-4" />
             Sign out
-          </Link>
+          </button>
         </div>
       )}
     </div>

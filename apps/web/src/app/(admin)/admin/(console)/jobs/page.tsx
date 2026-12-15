@@ -1,39 +1,42 @@
 "use client";
 
 import Link from "next/link";
-import { PageHeader, ButtonLink, Card, DataTable, Pill, RowLink } from "@/components/admin/ui";
-import { ConfirmAction, FilterBar, useListFilter } from "@/components/admin/interactive";
-import { jobs, jobStatusTone, jobActivity } from "@/data/admin-jobs";
+import { PageHeader, Card, DataTable, Pill, RowLink, InfoNote } from "@/components/admin/ui";
+import { FilterBar, useListFilter } from "@/components/admin/interactive";
+import { useAdminData, rupees, label, timeAgo } from "@/lib/admin-api";
+import { jobGroup, jobTone, uniqueTitles, type AdminJob, type AuditRow } from "@/data/admin-jobs";
 import RecordsRow from "./_components/RecordsRow";
+import AdminLoading from "../loading";
 
 // A-10 Jobs
 export default function JobsPage() {
+  const { data, error, loading } = useAdminData<{ items: AdminJob[]; total: number }>("/admin/jobs?limit=200", ["job.", "payment."]);
+  const audit = useAdminData<{ items: AuditRow[] }>("/admin/audit?target_type=job&limit=4", ["job."]);
+
   const list = useListFilter(
-    jobs,
-    (j) => `${j.id} ${j.customer} ${j.pro} ${j.category}`,
-    (j) => j.status,
+    data?.items ?? [],
+    (j) => `${j.code} ${j.customer.name ?? ""} ${j.professional?.name ?? ""} ${j.category.name}`,
+    (j) => jobGroup(j.status),
   );
+
+  if (loading) return <AdminLoading />;
+  if (!data) return <InfoNote tone="red">{error?.message}</InfoNote>;
+
+  const activity = uniqueTitles((audit.data?.items ?? []).map((a) => ({
+    title: label(a.action),
+    text: a.reason ?? `By ${a.admin ?? "staff"}`,
+    meta: timeAgo(a.created_at),
+  })));
 
   return (
     <>
-      <PageHeader
-        title="Jobs"
-        text="All jobs across Needora"
-        actions={
-          <>
-            <ButtonLink href="/admin/jobs/JOB-1182/dispatch" icon="shuffle">
-              Reassign
-            </ButtonLink>
-            <ConfirmAction label="Cancel with reason" variant="danger" title="Cancel a job" done="Job cancelled and both parties notified" />
-          </>
-        }
-      />
+      <PageHeader title="Jobs" text={`All jobs across Needora (${data.total})`} />
 
       <FilterBar
         query={list.query}
         onQuery={list.setQuery}
         placeholder="Search job ID, customer or professional"
-        filters={["All", "In progress", "Disputed", "Completed"]}
+        filters={["All", "Open", "In progress", "Disputed", "Completed"]}
         active={list.filter}
         onFilter={list.setFilter}
       />
@@ -44,25 +47,25 @@ export default function JobsPage() {
           rowKey={(j) => j.id}
           empty="No job matches this search. Try another ID or name."
           columns={[
-            { label: "Job", cell: (j) => <RowLink href={`/admin/jobs/${j.id}`}>{j.id}</RowLink> },
+            { label: "Job", cell: (j) => <RowLink href={`/admin/jobs/${j.id}`}>{j.code}</RowLink> },
             {
               label: "Customer",
               cell: (j) => (
-                <Link href={`/admin/customers/${j.customerId}`} className="hover:text-brand-ink hover:underline">
-                  {j.customer}
+                <Link href={`/admin/customers/${j.customer.id}`} className="hover:text-brand-ink hover:underline">
+                  {j.customer.name ?? "Customer"}
                 </Link>
               ),
             },
-            { label: "Professional", cell: (j) => j.pro },
-            { label: "Category", cell: (j) => j.category },
-            { label: "Amount", cell: (j) => j.amount, className: "whitespace-nowrap" },
-            { label: "Status", cell: (j) => <Pill tone={jobStatusTone[j.status]}>{j.status}</Pill> },
+            { label: "Professional", cell: (j) => j.professional?.name ?? "Not assigned" },
+            { label: "Category", cell: (j) => j.category.name },
+            { label: "Amount", cell: (j) => rupees(j.amount ?? j.visit_fee), className: "whitespace-nowrap" },
+            { label: "Status", cell: (j) => <Pill tone={jobTone(j.status)}>{label(j.status)}</Pill> },
           ]}
         />
       </Card>
 
       <RecordsRow
-        activity={jobActivity}
+        activity={activity.length ? activity : [{ title: "No staff actions yet", text: "Dispatches, notes and cancellations show here" }]}
         related={[
           { title: "Customer", text: "Open the customer profile", meta: "View", href: "/admin/customers" },
           { title: "Professional", text: "Open the professional profile", meta: "View", href: "/admin/professionals" },

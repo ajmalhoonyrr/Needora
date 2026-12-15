@@ -1,0 +1,351 @@
+{
+ "id": "72a821ff-0e2f-4606-a5d7-09ac4e96399c",
+ "code": "JOB-661533",
+ "title": "Kitchen tap is leaking under the sink",
+ "category": {
+  "id": "5fa03fad-3088-4702-ace8-015124b70e35",
+  "name": "Plumbing",
+  "icon_key": "water_drop"
+ },
+ "status": "CLOSED",
+ "urgency": "NORMAL",
+ "area": "Madhalii Road, Sahiwal",
+ "visit_fee": 500,
+ "preferred_from": "2026-12-14T11:00:00+00:00",
+ "created_at": "2026-12-14T17:32:23.323248+00:00",
+ "updated_at": "2026-12-15T01:20:17.239988+00:00",
+ "description": "Kitchen tap is leaking under the sink",
+ "answers": {
+  "Where is the leak?": "Under the sink",
+  "How long has it been happening?": "Today"
+ },
+ "language": "en",
+ "address": {
+  "label": "Home",
+  "address_text": "Madhalii Road, Sahiwal",
+  "area": "Madhalii Road, Sahiwal",
+  "city": "Sahiwal",
+  "latitude": null,
+  "longitude": null,
+  "landmark": null
+ },
+ "latitude": null,
+ "longitude": null,
+ "preferred_to": null,
+ "cancel_reason": null,
+ "media": [],
+ "events": [
+  {
+   "id": "a860bced-1af7-4c6f-8073-feddf2259006",
+   "event_type": "created",
+   "from_status": "DRAFT",
+   "to_status": "SUBMITTED",
+   "note": null,
+   "data": {},
+   "created_at": "2026-12-14T17:32:23.325199+00:00"
+  },
+  {
+   "id": "a7991527-9856-45af-86f0-c8b3108286be",
+   "event_type": "matching_started",
+   "from_status": "SUBMITTED",
+   "to_status": "PENDING_MATCH",
+   "note": null,
+   "data": {},
+   "created_at": "2026-12-14T17:32:23.325208+00:00"
+  },
+  {
+   "id": "12e92210-f0bb-4dab-b964-798c8dfc2f53",
+   "event_type": "lead_sent",
+   "from_status": null,
+   "to_status": null,
+   "note": null,
+   "data": {
+    "professional_id": "3043a850-efb1-4c38-ac13-0c776ecf941b",
+    "direct": true
+   },
+   "created_at": "2026-12-14T17:33:00.958814+00:00"
+  },
+  {
+   "id": "d9f9588b-ea22-4c83-b2a9-8d67e91331df",
+   "event_type": "pro_accepted",
+   "from_status": "PENDING_MATCH",
+   "to_status": "QUOTE_ACCEPTED",
+   "note": null,
+   "data": {
+    "professional_id": "3043a850-efb1-4c38-ac13-0c776ecf941b"
+   },
+   "created_at": "2026-12-14T17:35:36.161872+00:00"
+  },
+  {
+   "id": "b752d688-182c-4503-a51c-ae071fe8314c",
+   "event_type": "visit_booked",
+   "from_status": "QUOTE_ACCEPTED",
+   "to_status": "BOOKED",
+   "note": null,
+   "data": {},
+   "created_at": "2026-12-14T17:35:36.161884+00:00"
+  },
+  {
+   "id": "9a995039-13f9-48cb-9bae-c941b7025fb2",
+   "event_type": "pro_on_the_way",
+   "from_status": null,
+   "to_status": null,
+   "note": null,
+   "data": {},
+   "created_at": "2026-12-15T01:08:58.026059+00:00"
+  },
+  {
+   "id": "74dda6e0-ce16-40e6-91ce-462ef1b156d7",
+   "event_type": "pro_arrived",
+   "from_status": null,
+   "to_status": null,
+   "note": null,
+   "data": {
+    "verified": true
+   },
+   "created_at": "2026-12-15T01:09:13.468977+00:00"
+  },
+  {
+   "id": "1e54620e-ce4d-4c12-a37c-dca295927bee",
+   "event_type": "quote_sent",
+   "from_status": null,
+   "to_status": null,
+   "note": null,
+   "data": {
+    "quote_id": "dee7a691-7ff8-4ecb-9add-380e6e389ebe",
+    "total": 1650,
+    "version": 2
+   },
+   "created_at": "2026-12-15T01:09:13.898377+00:00"
+  },
+  {
+   "id": "1c453cc0-f5e9-429f-9be8-3214236d74e9",
+   "event_type": "quote_approved",
+   "from_status": null,
+   "to_status": null,
+   "note": null,
+   "data": {
+    "quote_id": "dee7a691-7ff8-4ecb-9add-380e6e389ebe",
+    "total": 1650
+   },
+   "created_at": "2026-12-15T01:09:41.233791+00:00"
+  },
+  {
+   "id": "a37525d0-7763-45f4-8904-40207054047b",
+   "event_type": "work_started",
+   "from_status": "BOOKED",
+   "to_status": "IN_PROGRESS",
+   "note": null,
+   "data": {},
+   "created_at": "2026-12-15T01:09:46.170059+00:00"
+  },
+  {
+   "id": "72bd9aea-4154-4e19-a0aa-26a5c23c2da5",
+   "event_type": "completion_requested",
+   "from_status": "IN_PROGRESS",
+   "to_status": "COMPLETION_REQUESTED",
+   "note": "Washer replaced, no more leak",
+   "data": {},
+   "created_at": "2026-12-15T01:09:46.421120+00:00"
+  },
+  {
+   "id": "4adf0d51-2ec8-46ce-9edb-0286c27b310a",
+   "event_type": "completion_confirmed",
+   "from_status": "COMPLETION_REQUESTED",
+   "to_status": "COMPLETED",
+   "note": null,
+   "data": {},
+   "created_at": "2026-12-15T01:10:29.236885+00:00"
+  },
+  {
+   "id": "21bf9354-24da-49b1-a3a5-5af2b1d01c95",
+   "event_type": "cash_marked_paid",
+   "from_status": null,
+   "to_status": null,
+   "note": null,
+   "data": {
+    "by": "customer"
+   },
+   "created_at": "2026-12-15T01:10:56.108846+00:00"
+  },
+  {
+   "id": "2ed7958d-a974-47b9-8a22-b381520fa1b7",
+   "event_type": "reviewed",
+   "from_status": null,
+   "to_status": null,
+   "note": null,
+   "data": {
+    "rating": 5
+   },
+   "created_at": "2026-12-15T01:11:25.947763+00:00"
+  },
+  {
+   "id": "dfb0c1a4-3134-405f-aba7-11de21fe82cc",
+   "event_type": "payment_settled",
+   "from_status": "COMPLETED",
+   "to_status": "CLOSED",
+   "note": null,
+   "data": {
+    "amount": 1650
+   },
+   "created_at": "2026-12-15T01:20:17.236779+00:00"
+  }
+ ],
+ "my_side": "pro",
+ "allowed_actions": [
+  "confirm_cash"
+ ],
+ "professional": {
+  "id": "3043a850-efb1-4c38-ac13-0c776ecf941b",
+  "name": "Bilal Ahmed",
+  "avatar_url": null,
+  "city": "Sahiwal",
+  "experience_years": 8,
+  "vehicle": "Honda CD70",
+  "rating": 4.9,
+  "rating_count": 128,
+  "jobs_completed": 215,
+  "verified": true,
+  "is_online": true,
+  "distance_km": null,
+  "score": null,
+  "top_rated": true
+ },
+ "booking": {
+  "id": "0292e658-2f29-4965-91ea-432f10b6388d",
+  "status": "COMPLETED",
+  "start_at": "2026-12-14T11:00:00+00:00",
+  "end_at": null,
+  "departed_at": "2026-12-15T01:08:58.023360+00:00",
+  "arrived_at": "2026-12-15T01:09:13.467968+00:00",
+  "started_at": "2026-12-15T01:09:46.169022+00:00",
+  "completion_requested_at": "2026-12-15T01:09:46.420289+00:00",
+  "completed_at": "2026-12-15T01:10:29.233949+00:00",
+  "completion_note": "Washer replaced, no more leak",
+  "quote_id": "dee7a691-7ff8-4ecb-9add-380e6e389ebe"
+ },
+ "quotes": [
+  {
+   "id": "2104da61-562b-4918-a17d-3f6962830c9a",
+   "job_id": "72a821ff-0e2f-4606-a5d7-09ac4e96399c",
+   "professional": {
+    "id": "3043a850-efb1-4c38-ac13-0c776ecf941b",
+    "name": "Bilal Ahmed",
+    "avatar_url": null,
+    "city": "Sahiwal",
+    "experience_years": 8,
+    "vehicle": "Honda CD70",
+    "rating": 4.9,
+    "rating_count": 128,
+    "jobs_completed": 215,
+    "verified": true,
+    "is_online": true,
+    "distance_km": null,
+    "score": null,
+    "top_rated": true
+   },
+   "version": 1,
+   "visit_fee": 500,
+   "labour_amount": 0,
+   "parts_amount": 0,
+   "total": 500,
+   "items": [
+    {
+     "label": "Visit fee",
+     "amount": 500
+    }
+   ],
+   "scope": "Inspection visit",
+   "exclusions": "",
+   "note": null,
+   "estimated_minutes": null,
+   "valid_until": null,
+   "status": "REVISED",
+   "created_at": "2026-12-14T17:35:36.159194+00:00"
+  },
+  {
+   "id": "dee7a691-7ff8-4ecb-9add-380e6e389ebe",
+   "job_id": "72a821ff-0e2f-4606-a5d7-09ac4e96399c",
+   "professional": {
+    "id": "3043a850-efb1-4c38-ac13-0c776ecf941b",
+    "name": "Bilal Ahmed",
+    "avatar_url": null,
+    "city": "Sahiwal",
+    "experience_years": 8,
+    "vehicle": "Honda CD70",
+    "rating": 4.9,
+    "rating_count": 128,
+    "jobs_completed": 215,
+    "verified": true,
+    "is_online": true,
+    "distance_km": null,
+    "score": null,
+    "top_rated": true
+   },
+   "version": 2,
+   "visit_fee": 500,
+   "labour_amount": 800,
+   "parts_amount": 350,
+   "total": 1650,
+   "items": [
+    {
+     "label": "Replace sink washer and seal",
+     "kind": "labour",
+     "amount": 800
+    },
+    {
+     "label": "Washer and PTFE tape",
+     "kind": "parts",
+     "amount": 350
+    }
+   ],
+   "scope": "Replace the worn washer and reseal the joint",
+   "exclusions": "",
+   "note": null,
+   "estimated_minutes": 45,
+   "valid_until": "2026-12-16T01:09:13.894243+00:00",
+   "status": "ACCEPTED",
+   "created_at": "2026-12-15T01:09:13.896339+00:00"
+  }
+ ],
+ "payment": {
+  "id": "0cf5ae20-868a-416e-9c9f-8365d00bf238",
+  "code": "TX-775841",
+  "job_id": "72a821ff-0e2f-4606-a5d7-09ac4e96399c",
+  "job_title": "Kitchen tap is leaking under the sink",
+  "job_code": "JOB-661533",
+  "method": "CASH",
+  "amount": 1650,
+  "currency": "PKR",
+  "status": "CASH_CONFIRMED",
+  "customer_confirmed_at": "2026-12-15T01:10:56.105147+00:00",
+  "pro_confirmed_at": "2026-12-15T01:20:17.231550+00:00",
+  "settled_at": "2026-12-15T01:20:17.231576+00:00",
+  "refunded_amount": 0,
+  "created_at": "2026-12-15T01:10:29.242936+00:00",
+  "platform_fee": 165,
+  "pro_earning": 1485
+ },
+ "review": {
+  "id": "45552412-2eac-4ca2-85c2-e8d532cdd919",
+  "job_id": "72a821ff-0e2f-4606-a5d7-09ac4e96399c",
+  "rating": 5,
+  "text": "",
+  "tags": [
+   "On time",
+   "Clean work"
+  ],
+  "reply_text": null,
+  "moderation_state": "PUBLISHED",
+  "customer_name": "Ahmed",
+  "job_title": "Kitchen tap is leaking under the sink",
+  "created_at": "2026-12-15T01:11:25.949920+00:00"
+ },
+ "dispute": null,
+ "unread_messages": 0,
+ "customer": {
+  "id": "0fb5db32-84b7-4e00-8a75-5b0800819a63",
+  "name": "Ahmed",
+  "avatar_url": null
+ }
+}

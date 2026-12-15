@@ -5,36 +5,39 @@ import { TextField, SelectField } from "@/components/ui/FormFields";
 import { Modal } from "@/components/admin/interactive";
 import { buttonClass } from "@/components/admin/ui";
 import AdminIcon from "@/components/admin/AdminIcon";
-import { inviteRoles } from "@/data/admin-staff";
+import { InfoNote } from "@/components/admin/ui";
+import { api, ApiError } from "@/lib/admin-api";
+import { inviteRoles, roleCodes } from "@/data/admin-staff";
 
-type Errors = { fullName?: string; email?: string; role?: string };
+type Errors = { fullName?: string; phone?: string; role?: string };
 
-// Shared by AM-02 (modal on A-18) and the A-51 page. The page also asks for a full name.
+// Shared by AM-02 (modal on A-18) and the A-51 page. Staff sign in with their phone + OTP,
+// so the backend needs phone, full name and role.
 export function InviteForm({
   id,
-  withName = false,
   defaultRole,
   onSent,
   children,
 }: {
   id: string;
-  withName?: boolean;
   defaultRole?: string;
-  onSent: (email: string) => void;
+  onSent: (name: string) => void;
   children?: React.ReactNode;
 }) {
   const [errors, setErrors] = useState<Errors>({});
+  const [serverError, setServerError] = useState("");
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
 
     const newErrors: Errors = {};
-    if (withName && data.fullName.trim().length < 3) newErrors.fullName = "Enter the person's full name.";
-    if (!/^\S+@\S+\.\S+$/.test(data.email.trim())) newErrors.email = "Enter a valid email address.";
+    if (data.fullName.trim().length < 3) newErrors.fullName = "Enter the person's full name.";
+    if (data.phone.replace(/\D/g, "").length < 10) newErrors.phone = "Enter a valid mobile number.";
     if (!data.role) newErrors.role = "Choose a role.";
     setErrors(newErrors);
+    setServerError("");
 
     const firstError = Object.keys(newErrors)[0];
     if (firstError) {
@@ -42,9 +45,13 @@ export function InviteForm({
       return;
     }
 
-    // TODO: POST /api/v1/admin/staff/invitations once the backend is ready
-    form.reset();
-    onSent(data.email.trim());
+    try {
+      await api("/admin/staff", { body: { phone: data.phone.trim(), full_name: data.fullName.trim(), role: roleCodes[data.role] } });
+      form.reset();
+      onSent(data.fullName.trim());
+    } catch (err) {
+      setServerError(err instanceof ApiError ? err.message : "Could not add the staff member.");
+    }
   }
 
   return (
@@ -58,8 +65,9 @@ export function InviteForm({
       }}
       className="flex flex-col gap-4"
     >
-      {withName && <TextField label="Full name" name="fullName" autoComplete="off" error={errors.fullName} />}
-      <TextField label="Email" name="email" type="email" autoComplete="off" placeholder="name@company.com" error={errors.email} />
+      {serverError && <InfoNote tone="red">{serverError}</InfoNote>}
+      <TextField label="Full name" name="fullName" autoComplete="off" error={errors.fullName} />
+      <TextField label="Phone" name="phone" type="tel" inputMode="tel" autoComplete="off" placeholder="03XX XXXXXXX" error={errors.phone} />
       <SelectField label="Role" name="role" placeholder="Select role" options={inviteRoles} defaultValue={defaultRole} error={errors.role} />
       {children}
     </form>
@@ -80,7 +88,7 @@ function SentToast({ message, onDone }: { message: string; onDone: () => void })
 }
 
 // AM-02 Invite staff modal
-export function InviteStaffButton() {
+export function InviteStaffButton({ onAdded }: { onAdded?: () => void }) {
   const [open, setOpen] = useState(false);
   const [toast, setToast] = useState("");
 
@@ -90,13 +98,14 @@ export function InviteStaffButton() {
         <AdminIcon name="users" className="size-4" />
         Invite staff
       </button>
-      <Modal open={open} onClose={() => setOpen(false)} title="Invite staff member" text="They will receive an email invitation to set up their account.">
+      <Modal open={open} onClose={() => setOpen(false)} title="Invite staff member" text="They sign in to the portal with this phone number and a one-time code.">
         {open && (
           <InviteForm
             id="invite-modal-form"
-            onSent={(email) => {
+            onSent={(name) => {
               setOpen(false);
-              setToast(`Invitation sent to ${email}`);
+              setToast(`${name} added to staff`);
+              onAdded?.();
             }}
           >
             <div className="mt-1 flex justify-end gap-2.5">

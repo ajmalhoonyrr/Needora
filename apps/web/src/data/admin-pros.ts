@@ -1,130 +1,125 @@
 import type { Tone } from "./admin";
+import { label, timeAgo } from "@/lib/admin-api";
 
-// Professionals and verification cases. Demo records until the admin API is live
-// (GET /api/v1/admin/professionals, GET /api/v1/admin/verifications).
+// Professionals, verification and the audit trail, as the admin API sends them
+// (GET /admin/professionals, /admin/professionals/{id}, /admin/verification, /admin/audit).
 
 export type ProStatus = "Active" | "Pending" | "Restricted";
 
-export type Professional = {
-  id: string;
-  name: string;
-  category: string;
-  skills: string;
-  area: string;
-  trust: string;
-  trustNote: string;
-  jobs: number;
-  earnings: string;
-  disputes: number;
-  status: ProStatus;
-  caseId?: string;
-  performance: { category: string; jobs: number; rating: string; cancelRate: string; status: ProStatus }[];
-  documents: { name: string; status: "Verified" | "Pending" }[];
-};
-
 export const proStatusTone: Record<ProStatus, Tone> = { Active: "green", Pending: "amber", Restricted: "red" };
 
-export const professionals: Professional[] = [
-  {
-    id: "PRO-0087",
-    name: "Ali Raza",
-    category: "Plumbing",
-    skills: "Plumbing, geyser fitting",
-    area: "Model Town",
-    trust: "92",
-    trustNote: "Excellent",
-    jobs: 124,
-    earnings: "Rs 188K",
-    disputes: 0,
-    status: "Active",
-    performance: [
-      { category: "Plumbing", jobs: 98, rating: "4.9", cancelRate: "1%", status: "Active" },
-      { category: "Geyser fitting", jobs: 26, rating: "4.7", cancelRate: "3%", status: "Active" },
-    ],
-    documents: [
-      { name: "CNIC", status: "Verified" },
-      { name: "Trade certificate", status: "Verified" },
-      { name: "Police clearance", status: "Pending" },
-    ],
-  },
-  {
-    id: "PRO-0094",
-    name: "Imran Shah",
-    category: "Electrical",
-    skills: "Wiring, UPS setup",
-    area: "Satellite Town",
-    trust: "88",
-    trustNote: "Good",
-    jobs: 96,
-    earnings: "Rs 142K",
-    disputes: 1,
-    status: "Active",
-    performance: [
-      { category: "Electrical", jobs: 81, rating: "4.7", cancelRate: "2%", status: "Active" },
-      { category: "UPS setup", jobs: 15, rating: "4.5", cancelRate: "4%", status: "Active" },
-    ],
-    documents: [
-      { name: "CNIC", status: "Verified" },
-      { name: "Trade certificate", status: "Verified" },
-      { name: "Police clearance", status: "Verified" },
-    ],
-  },
-  {
-    id: "PRO-0207",
-    name: "Zeeshan Ali",
-    category: "AC Repair",
-    skills: "AC service, gas refill",
-    area: "Farid Town",
-    trust: "71",
-    trustNote: "Needs attention",
-    jobs: 40,
-    earnings: "Rs 58K",
-    disputes: 2,
-    status: "Restricted",
-    performance: [
-      { category: "AC service", jobs: 31, rating: "4.1", cancelRate: "6%", status: "Active" },
-      { category: "Gas refill", jobs: 9, rating: "3.6", cancelRate: "11%", status: "Restricted" },
-    ],
-    documents: [
-      { name: "CNIC", status: "Verified" },
-      { name: "Trade certificate", status: "Verified" },
-      { name: "Police clearance", status: "Pending" },
-    ],
-  },
-  {
-    id: "PRO-0112",
-    name: "Kamran Yusuf",
-    category: "Carpentry",
-    skills: "Furniture repair, door fitting",
-    area: "City Center",
-    trust: "—",
-    trustNote: "No jobs yet",
-    jobs: 0,
-    earnings: "Rs 0",
-    disputes: 0,
-    status: "Pending",
-    caseId: "VER-3301",
-    performance: [{ category: "Carpentry", jobs: 0, rating: "—", cancelRate: "—", status: "Pending" }],
-    documents: [
-      { name: "CNIC", status: "Verified" },
-      { name: "Trade certificate", status: "Pending" },
-      { name: "Police clearance", status: "Pending" },
-    ],
-  },
-];
+export type ProSkill = { category_id: string; category: string | null; status: string };
 
-export function getPro(id: string) {
-  return professionals.find((p) => p.id === id);
+export type AdminPro = {
+  id: string;
+  user_id: string;
+  name: string;
+  phone: string;
+  city: string | null;
+  rating: number;
+  rating_count: number;
+  jobs_completed: number;
+  jobs_cancelled: number;
+  leads_received: number;
+  leads_answered: number;
+  trust_score: number;
+  verification_status: string;
+  account_status: string;
+  review_reason: string | null;
+  submitted_at: string | null;
+  approved_at: string | null;
+  skills: ProSkill[];
+  areas: { id: string; city: string; area_name: string }[];
+};
+
+export type ProDocument = {
+  id: string;
+  document_type: string;
+  review_status: string;
+  review_note: string | null;
+  url: string | null;
+  created_at: string | null;
+};
+
+export type ProJob = {
+  id: string;
+  code: string;
+  title: string;
+  category: { id: string; name: string };
+  status: string;
+  created_at: string | null;
+  updated_at: string | null;
+};
+
+export type AdminProDetail = AdminPro & {
+  documents: ProDocument[];
+  earnings_total: number;
+  disputes: number;
+  review_history: { action: string; reason: string | null; meta: Record<string, unknown> | null; created_at: string | null }[];
+  jobs: ProJob[];
+};
+
+export type QueueItem = AdminPro & { waiting_hours: number; over_sla: boolean; reviewer_id: string | null };
+
+export type AuditItem = { id: string; admin: string | null; action: string; reason: string | null; created_at: string | null };
+
+// one status for the tables: live, waiting on review, or blocked
+export function proStatus(p: { verification_status: string; account_status?: string }): ProStatus {
+  if (p.account_status && p.account_status !== "ACTIVE") return "Restricted";
+  if (p.verification_status === "APPROVED") return "Active";
+  if (["SUSPENDED", "REJECTED", "EXPIRED"].includes(p.verification_status)) return "Restricted";
+  return "Pending";
 }
 
-// the same two cards close every People screen in Figma
-export const proActivity = [
-  { title: "Documents uploaded", text: "CNIC and certificate", meta: "2 min ago" },
-  { title: "Verification reviewed", text: "By verification officer", meta: "18 min ago" },
-  { title: "Trust score updated", text: "After the latest job", meta: "1 h ago" },
-  { title: "Note added", text: "Internal comment saved", meta: "3 h ago" },
-];
+export function skillStatus(status: string): ProStatus {
+  if (status === "APPROVED") return "Active";
+  if (status === "REJECTED") return "Restricted";
+  return "Pending";
+}
 
+export function trustNote(p: { trust_score: number; jobs_completed: number }) {
+  if (p.jobs_completed === 0) return "No jobs yet";
+  if (p.trust_score >= 85) return "Excellent";
+  if (p.trust_score >= 70) return "Good";
+  return "Needs attention";
+}
+
+const docNames: Record<string, string> = {
+  CNIC_FRONT: "CNIC front",
+  CNIC_BACK: "CNIC back",
+  SELFIE: "Selfie",
+  CERTIFICATE: "Trade certificate",
+  POLICE_CERTIFICATE: "Police clearance",
+  OTHER: "Other document",
+};
+
+export function docName(type: string) {
+  return docNames[type] ?? label(type);
+}
+
+export const docStatus: Record<string, { text: string; tone: Tone }> = {
+  APPROVED: { text: "Verified", tone: "green" },
+  REJECTED: { text: "Rejected", tone: "red" },
+  PENDING: { text: "Pending", tone: "amber" },
+};
+
+// audit rows -> items for the "Recent activity" card
+export function auditActivity(items: { action: string; reason: string | null; admin?: string | null; created_at: string | null }[]) {
+  if (items.length === 0) return [{ title: "No activity yet", text: "Changes made by staff show up here" }];
+  const seen: Record<string, number> = {};
+  return items.map((a) => {
+    const name = label(a.action.replace(/^verification_/, ""));
+    // ActivityList uses the title as key, so repeated actions get a number
+    seen[name] = (seen[name] ?? 0) + 1;
+    return {
+      title: seen[name] > 1 ? `${name} (${seen[name]})` : name,
+      text: a.reason ?? (a.admin ? `By ${a.admin}` : "By staff"),
+      meta: timeAgo(a.created_at),
+    };
+  });
+}
+
+// the same links close every People screen in Figma
 export const proRelated = [
   { title: "Verification file", text: "Open submitted documents", meta: "View", href: "/admin/verification" },
   { title: "Completed jobs", text: "Open job history", meta: "View", href: "/admin/jobs" },
@@ -136,101 +131,61 @@ export const suspendReasons = ["Safety complaint", "Fraud or payment abuse", "Re
 
 // ---- verification (A-05, A-22, A-23) ----
 
-export type CaseStatus = "Pending" | "In review";
+export type CaseStatus = "Pending" | "In review" | "Needs info";
 
-export type VerificationCase = {
+export const caseStatusTone: Record<CaseStatus, Tone> = { Pending: "amber", "In review": "blue", "Needs info": "red" };
+
+export function caseStatus(status: string): CaseStatus {
+  if (status === "UNDER_REVIEW") return "In review";
+  if (status === "NEEDS_INFO") return "Needs info";
+  return "Pending";
+}
+
+export function skillNames(p: { skills: ProSkill[] }) {
+  return p.skills.map((s) => s.category).filter(Boolean).join(", ") || "-";
+}
+
+// ---- ratings (A-13, A-40, A-41) ----
+
+export type AdminReview = {
   id: string;
-  proId?: string;
-  applicant: string;
-  category: string;
-  submitted: string;
-  overSla: boolean;
-  documents: string;
-  reviewer: string;
-  status: CaseStatus;
-  // A-22 checklist, one row per document
-  checklist: { document: string; note: string; ok: boolean }[];
-  // A-23 four-eyes
-  reviewer1: { name: string; vote: string };
-  reviewer2: string;
-  flow: { step: string; when: string; done: boolean }[];
+  job_id: string;
+  rating: number;
+  text: string | null;
+  moderation_state: string;
+  customer_name: string;
+  job_title: string;
+  professional: string;
+  professional_id: string;
+  reported_reason: string | null;
+  created_at: string | null;
 };
 
-export const caseStatusTone: Record<CaseStatus, Tone> = { Pending: "amber", "In review": "blue" };
+export type ReviewStatus = "Published" | "Review" | "Removed";
 
-export const verificationCases: VerificationCase[] = [
-  {
-    id: "VER-3301",
-    proId: "PRO-0112",
-    applicant: "Kamran Yusuf",
-    category: "Carpentry",
-    submitted: "2 h ago",
-    overSla: false,
-    documents: "4 of 5",
-    reviewer: "Unassigned",
-    status: "Pending",
-    checklist: [
-      { document: "CNIC front", note: "Readable · matches name", ok: true },
-      { document: "CNIC back", note: "Readable", ok: true },
-      { document: "Trade certificate", note: "Expiry unclear", ok: false },
-    ],
-    reviewer1: { name: "Ayesha K.", vote: "Approve" },
-    reviewer2: "Waiting",
-    flow: [
-      { step: "Submitted", when: "2 h ago", done: true },
-      { step: "Reviewer 1 approved", when: "Today 11:20", done: true },
-      { step: "Second approval", when: "Waiting", done: false },
-      { step: "Account live", when: "Next", done: false },
-    ],
-  },
-  {
-    id: "VER-3302",
-    applicant: "Nadia Iqbal",
-    category: "Cleaning",
-    submitted: "5 h ago",
-    overSla: false,
-    documents: "5 of 5",
-    reviewer: "Ayesha",
-    status: "In review",
-    checklist: [
-      { document: "CNIC front", note: "Readable · matches name", ok: true },
-      { document: "CNIC back", note: "Readable", ok: true },
-      { document: "Work photos", note: "Clear, recent", ok: true },
-    ],
-    reviewer1: { name: "Ayesha K.", vote: "In review" },
-    reviewer2: "Not started",
-    flow: [
-      { step: "Submitted", when: "5 h ago", done: true },
-      { step: "Reviewer 1 approved", when: "In review", done: false },
-      { step: "Second approval", when: "Waiting", done: false },
-      { step: "Account live", when: "Next", done: false },
-    ],
-  },
-  {
-    id: "VER-3303",
-    applicant: "Faisal Mehmood",
-    category: "Plumbing",
-    submitted: "1 d ago",
-    overSla: true,
-    documents: "3 of 5",
-    reviewer: "Unassigned",
-    status: "Pending",
-    checklist: [
-      { document: "CNIC front", note: "Readable · matches name", ok: true },
-      { document: "CNIC back", note: "Blurry photo", ok: false },
-      { document: "Trade certificate", note: "Not uploaded", ok: false },
-    ],
-    reviewer1: { name: "Unassigned", vote: "Not started" },
-    reviewer2: "Not started",
-    flow: [
-      { step: "Submitted", when: "1 d ago", done: true },
-      { step: "Reviewer 1 approved", when: "Waiting", done: false },
-      { step: "Second approval", when: "Waiting", done: false },
-      { step: "Account live", when: "Next", done: false },
-    ],
-  },
-];
+export const reviewStatusTone: Record<ReviewStatus, Tone> = { Published: "green", Review: "amber", Removed: "red" };
 
-export function getCase(id: string) {
-  return verificationCases.find((c) => c.id === id);
+export function reviewStatus(state: string): ReviewStatus {
+  if (state === "REMOVED") return "Removed";
+  if (state === "FLAGGED") return "Review";
+  return "Published";
+}
+
+// same formula the backend uses (services/work.py update_trust)
+export function trustFactors(p: AdminPro) {
+  const done = p.jobs_completed;
+  const completion = 1 - p.jobs_cancelled / Math.max(done + p.jobs_cancelled, 1);
+  const response = p.leads_received ? p.leads_answered / p.leads_received : 0.6;
+  const rating = p.rating_count ? p.rating / 5 : 0.7;
+  const experience = Math.min(done / 20, 1);
+  const score = Math.round(40 * rating + 25 * completion + 20 * response + 15 * experience);
+  return {
+    score,
+    factors: [
+      { label: "Customer rating (40%)", percent: Math.round(rating * 100) },
+      { label: "Completed without cancelling (25%)", percent: Math.round(completion * 100) },
+      { label: "Lead response (20%)", percent: Math.round(response * 100) },
+      { label: "Experience on Needora (15%)", percent: Math.round(experience * 100) },
+    ],
+  };
 }

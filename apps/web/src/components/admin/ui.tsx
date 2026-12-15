@@ -281,6 +281,22 @@ export function InfoNote({ tone = "blue", children }: { tone?: Tone; children: R
   );
 }
 
+// shown on modules that are planned but not built yet, instead of sample data
+export function ComingSoon({ title, text }: { title: string; text: string }) {
+  return (
+    <Card>
+      <div className="flex flex-col items-center px-4 py-14 text-center">
+        <span className="flex size-14 items-center justify-center rounded-2xl bg-brand-soft text-brand">
+          <AdminIcon name="spark" className="size-6" />
+        </span>
+        <span className="mt-4 rounded-full bg-brand-soft px-3 py-1 text-[12px] font-semibold text-brand">Coming soon</span>
+        <p className="mt-3 font-display text-base font-semibold text-ink">{title}</p>
+        <p className="mt-1 max-w-md text-[13.5px] text-muted">{text}</p>
+      </div>
+    </Card>
+  );
+}
+
 export function EmptyState({ title, text, action }: { title: string; text: string; action?: React.ReactNode }) {
   return (
     <div className="flex flex-col items-center px-4 py-12 text-center">

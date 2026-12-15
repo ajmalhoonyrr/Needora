@@ -1,18 +1,13 @@
-import { notFound } from "next/navigation";
-import { adminCategories, getAdminCategory, pricingRules } from "@/data/admin-catalogue";
+"use client";
+
 import PricingEditor from "../../_components/PricingEditor";
-
-export const instant = false;
-
-export function generateStaticParams() {
-  return adminCategories.map((c) => ({ slug: c.slug }));
-}
+import CategoryLoading from "../../_components/CategoryLoading";
+import { useCategory } from "../../_components/useCategory";
 
 // A-26 Service type & pricing rule editor
-export default async function ServicesEditorPage(props: PageProps<"/admin/catalogue/[slug]/services">) {
-  const { slug } = await props.params;
-  const category = getAdminCategory(slug);
-  if (!category) notFound();
+export default function ServicesEditorPage() {
+  const { category, loading, error, reload } = useCategory();
+  if (!category) return <CategoryLoading loading={loading} error={error} />;
 
-  return <PricingEditor slug={slug} rule={pricingRules[slug]} />;
+  return <PricingEditor key={category.id} category={category} onSaved={reload} />;
 }

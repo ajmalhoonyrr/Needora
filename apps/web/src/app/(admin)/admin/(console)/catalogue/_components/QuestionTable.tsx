@@ -4,20 +4,27 @@ import { useState } from "react";
 import { PageHeader, ButtonLink, Card, DataTable, Pill, buttonClass } from "@/components/admin/ui";
 import { Modal } from "@/components/admin/interactive";
 import { TextField, SelectField } from "@/components/ui/FormFields";
-import { questionTypes, stateTone, type QuestionRow } from "@/data/admin-catalogue";
+import { api, useAdminData, ApiError } from "@/lib/admin-api";
+import { questionTypes, stateTone, type ApiCategory, type QuestionRow } from "@/data/admin-catalogue";
+import LoadNote from "../../staff/_components/LoadNote";
 import EditorNav from "./EditorNav";
 import SavedNote from "./SavedNote";
 import CatalogueFooter from "./CatalogueFooter";
 
-// A-29 question templates of one category, with an "Add question" dialog
-export default function QuestionTable({ slug, categoryName, initial }: { slug: string; categoryName: string; initial: QuestionRow[] }) {
-  const [rows, setRows] = useState(initial);
+// A-29 question templates of one category, with an "Add question" dialog.
+// The backend has no intake question table yet (see backend-gaps.md).
+export default function QuestionTable({ category }: { category: ApiCategory }) {
+  const slug = category.slug;
+  const categoryName = category.name;
+  const path = `/admin/categories/${category.id}/questions`;
+  const { data, loading, error, reload } = useAdminData<{ items: QuestionRow[] }>(path, ["catalogue."]);
+  const rows = data?.items ?? [];
   const [open, setOpen] = useState(false);
   const [errors, setErrors] = useState<{ question?: string; type?: string }>({});
   const [added, setAdded] = useState("");
   const [formKey, setFormKey] = useState(0); // new key = empty form
 
-  function handleAdd(e: React.FormEvent<HTMLFormElement>) {
+  async function handleAdd(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const question = String(data.get("question")).trim();
@@ -30,9 +37,14 @@ export default function QuestionTable({ slug, categoryName, initial }: { slug: s
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
-    setRows([...rows, { question, type, required: data.get("required") === "on", usedIn: categoryName, status: "Draft" }]);
-    setAdded(`"${question}" added as a draft.`);
-    setOpen(false);
+    try {
+      await api(path, { body: { question, type, required: data.get("required") === "on" } });
+      setAdded(`"${question}" added as a draft.`);
+      setOpen(false);
+      reload();
+    } catch (err) {
+      setErrors({ question: err instanceof ApiError ? err.message : "Could not add the question." });
+    }
   }
 
   return (
@@ -68,6 +80,7 @@ export default function QuestionTable({ slug, categoryName, initial }: { slug: s
             <SavedNote>{added}</SavedNote>
           </div>
         )}
+        {!data && <LoadNote loading={loading} error={error} />}
         <DataTable
           rows={rows}
           rowKey={(q) => q.question}

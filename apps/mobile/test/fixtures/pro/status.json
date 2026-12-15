@@ -1,0 +1,11 @@
+{
+ "verification_status": "APPROVED",
+ "review_reason": null,
+ "submitted_at": null,
+ "missing_documents": [
+  "CNIC_FRONT",
+  "CNIC_BACK",
+  "SELFIE"
+ ],
+ "can_accept_jobs": true
+}

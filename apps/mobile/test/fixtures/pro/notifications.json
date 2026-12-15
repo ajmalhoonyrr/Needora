@@ -1,0 +1,174 @@
+{
+ "items": [
+  {
+   "id": "54852a0c-4acd-48e4-a3ad-dd19ee8da130",
+   "kind": "lead",
+   "title": "A customer requested you",
+   "body": "Bathroom shower is dripping in Farid Town. Visit fee Rs 500.",
+   "data": {
+    "job_id": "a262ce9b-126c-4144-8fef-1cfe90968ad3",
+    "lead_id": "dce804a0-dae7-4536-bd94-a391ce927693"
+   },
+   "read": false,
+   "created_at": "2026-12-15T01:39:17.076575+00:00"
+  },
+  {
+   "id": "e6013bec-0794-43ed-b300-f924eb9b27d3",
+   "kind": "review",
+   "title": "New review",
+   "body": "You received 5 stars for Kitchen tap is leaking under the sink.",
+   "data": {
+    "job_id": "72a821ff-0e2f-4606-a5d7-09ac4e96399c"
+   },
+   "read": false,
+   "created_at": "2026-12-15T01:11:25.950998+00:00"
+  },
+  {
+   "id": "05dbda32-df02-4994-91ea-5977eb8a2d54",
+   "kind": "payment",
+   "title": "Job completed",
+   "body": "Collect Rs 1,650 in cash and confirm in the app.",
+   "data": {
+    "job_id": "72a821ff-0e2f-4606-a5d7-09ac4e96399c"
+   },
+   "read": false,
+   "created_at": "2026-12-15T01:10:29.238599+00:00"
+  },
+  {
+   "id": "6e7c755b-e291-4ef8-8b05-3e3ad9d13ebc",
+   "kind": "quote",
+   "title": "Quote approved",
+   "body": "The customer approved Rs 1,650. You can start the work.",
+   "data": {
+    "job_id": "72a821ff-0e2f-4606-a5d7-09ac4e96399c"
+   },
+   "read": false,
+   "created_at": "2026-12-15T01:09:41.234926+00:00"
+  },
+  {
+   "id": "0ff65ccd-5337-465d-b9fa-77b1335e48e1",
+   "kind": "chat",
+   "title": "Ahmed Raza",
+   "body": "Assalam Bilal, kab tak aayenge",
+   "data": {
+    "job_id": "72a821ff-0e2f-4606-a5d7-09ac4e96399c"
+   },
+   "read": false,
+   "created_at": "2026-12-15T01:08:41.149874+00:00"
+  },
+  {
+   "id": "b5096fcd-5f64-4be9-9285-3f8c739b2a73",
+   "kind": "lead",
+   "title": "A customer requested you",
+   "body": "Kitchen tap is leaking under the sink in Madhalii Road, Sahiwal. Visit fee Rs 500.",
+   "data": {
+    "job_id": "72a821ff-0e2f-4606-a5d7-09ac4e96399c",
+    "lead_id": "ad59fd04-c8c5-47b0-bdc3-92f5641ee395"
+   },
+   "read": false,
+   "created_at": "2026-12-14T17:33:00.959078+00:00"
+  },
+  {
+   "id": "eaf912be-c95b-498b-bcdd-68c0e3595a4d",
+   "kind": "dispute",
+   "title": "Dispute opened",
+   "body": "A dispute was opened for Kitchen tap leak. Needora support will review it.",
+   "data": {
+    "job_id": "7ca57c88-dff1-4baf-9244-163c3187d029"
+   },
+   "read": false,
+   "created_at": "2026-12-14T17:05:19.457952+00:00"
+  },
+  {
+   "id": "0c6a9d55-007d-4b7b-802b-75572b5e05bc",
+   "kind": "review",
+   "title": "New review",
+   "body": "You received 5 stars for Kitchen tap leak.",
+   "data": {
+    "job_id": "7ca57c88-dff1-4baf-9244-163c3187d029"
+   },
+   "read": false,
+   "created_at": "2026-12-14T17:05:19.329903+00:00"
+  },
+  {
+   "id": "7dcc1252-8f6f-405c-be03-5e651273ce4d",
+   "kind": "payment",
+   "title": "Job completed",
+   "body": "Collect Rs 1,500 in cash and confirm in the app.",
+   "data": {
+    "job_id": "7e423930-f0c4-4494-b482-5f90867e7652"
+   },
+   "read": false,
+   "created_at": "2026-12-14T17:03:40.200993+00:00"
+  },
+  {
+   "id": "ca6d20c2-3a93-49b3-a9f2-171c933e92d2",
+   "kind": "quote",
+   "title": "Quote approved",
+   "body": "The customer approved Rs 1,500. You can start the work.",
+   "data": {
+    "job_id": "7e423930-f0c4-4494-b482-5f90867e7652"
+   },
+   "read": false,
+   "created_at": "2026-12-14T17:03:40.115345+00:00"
+  },
+  {
+   "id": "4bdc7e68-cff5-4a25-8f53-80cce93fd2c3",
+   "kind": "lead",
+   "title": "A customer requested you",
+   "body": "Test leak in Farid Town. Visit fee Rs 500.",
+   "data": {
+    "job_id": "7e423930-f0c4-4494-b482-5f90867e7652",
+    "lead_id": "45b5491e-cc89-4b89-8dfc-98e7f416d78c"
+   },
+   "read": false,
+   "created_at": "2026-12-14T17:03:39.884584+00:00"
+  },
+  {
+   "id": "95442264-8ba0-4cda-8507-d191675ad8b0",
+   "kind": "payment",
+   "title": "Job completed",
+   "body": "Collect Rs 2,800 in cash and confirm in the app.",
+   "data": {
+    "job_id": "7ca57c88-dff1-4baf-9244-163c3187d029"
+   },
+   "read": false,
+   "created_at": "2026-12-14T13:34:07.148727+00:00"
+  },
+  {
+   "id": "1f5d6069-efa2-48bd-a886-50844eb34bb1",
+   "kind": "chat",
+   "title": "Ajmal Khan",
+   "body": "Hello",
+   "data": {
+    "job_id": "7ca57c88-dff1-4baf-9244-163c3187d029"
+   },
+   "read": false,
+   "created_at": "2026-12-14T13:34:06.734839+00:00"
+  },
+  {
+   "id": "4302d66f-e455-48be-9431-6e949a56bfc5",
+   "kind": "quote",
+   "title": "Quote approved",
+   "body": "The customer approved Rs 2,800. You can start the work.",
+   "data": {
+    "job_id": "7ca57c88-dff1-4baf-9244-163c3187d029"
+   },
+   "read": false,
+   "created_at": "2026-12-14T13:34:06.432516+00:00"
+  },
+  {
+   "id": "f74477fb-e455-4ced-abc1-e1d3860154a3",
+   "kind": "lead",
+   "title": "A customer requested you",
+   "body": "Kitchen tap leak in Model Town. Visit fee Rs 500.",
+   "data": {
+    "job_id": "7ca57c88-dff1-4baf-9244-163c3187d029",
+    "lead_id": "454c72db-365c-4d6e-a53f-305596932d2f"
+   },
+   "read": false,
+   "created_at": "2026-12-14T13:33:52.179156+00:00"
+  }
+ ],
+ "next_cursor": null
+}

@@ -1,0 +1,124 @@
+{
+ "items": [
+  {
+   "id": "a262ce9b-126c-4144-8fef-1cfe90968ad3",
+   "code": "JOB-708304",
+   "title": "Bathroom shower is dripping",
+   "category": {
+    "id": "5fa03fad-3088-4702-ace8-015124b70e35",
+    "name": "Plumbing",
+    "icon_key": "water_drop"
+   },
+   "status": "PENDING_MATCH",
+   "urgency": "NORMAL",
+   "area": "Farid Town",
+   "visit_fee": 500,
+   "preferred_from": null,
+   "created_at": "2026-12-15T01:39:12.922736+00:00",
+   "updated_at": "2026-12-15T01:39:12.925408+00:00",
+   "amount": null
+  },
+  {
+   "id": "19e3c705-d28d-4dfa-be65-90bd00d30b12",
+   "code": "JOB-251325",
+   "title": "Fan not working",
+   "category": {
+    "id": "6931d4d6-3815-4e61-bf4b-86da7865071a",
+    "name": "Electrical",
+    "icon_key": "bolt"
+   },
+   "status": "BOOKED",
+   "urgency": "NORMAL",
+   "area": "Model Town",
+   "visit_fee": 500,
+   "preferred_from": null,
+   "created_at": "2026-12-14T17:18:00.774438+00:00",
+   "updated_at": "2026-12-14T17:21:11.917135+00:00",
+   "professional": {
+    "id": "69a7e8ff-5b81-4c11-a605-433eaf2b0f00",
+    "name": "Ali Raza",
+    "avatar_url": null,
+    "city": "Sahiwal",
+    "experience_years": 4,
+    "vehicle": "Honda CD70",
+    "rating": 4.8,
+    "rating_count": 40,
+    "jobs_completed": 60,
+    "verified": true,
+    "is_online": true,
+    "distance_km": null,
+    "score": null,
+    "top_rated": true
+   },
+   "amount": null
+  },
+  {
+   "id": "7e423930-f0c4-4494-b482-5f90867e7652",
+   "code": "JOB-341216",
+   "title": "Test leak",
+   "category": {
+    "id": "5fa03fad-3088-4702-ace8-015124b70e35",
+    "name": "Plumbing",
+    "icon_key": "water_drop"
+   },
+   "status": "CLOSED",
+   "urgency": "NORMAL",
+   "area": "Farid Town",
+   "visit_fee": 500,
+   "preferred_from": null,
+   "created_at": "2026-12-14T17:03:39.742339+00:00",
+   "updated_at": "2026-12-14T17:03:40.257200+00:00",
+   "professional": {
+    "id": "3043a850-efb1-4c38-ac13-0c776ecf941b",
+    "name": "Bilal Ahmed",
+    "avatar_url": null,
+    "city": "Sahiwal",
+    "experience_years": 8,
+    "vehicle": "Honda CD70",
+    "rating": 4.9,
+    "rating_count": 128,
+    "jobs_completed": 215,
+    "verified": true,
+    "is_online": true,
+    "distance_km": null,
+    "score": null,
+    "top_rated": true
+   },
+   "amount": 1500
+  },
+  {
+   "id": "7ca57c88-dff1-4baf-9244-163c3187d029",
+   "code": "JOB-834578",
+   "title": "Kitchen tap leak",
+   "category": {
+    "id": "5fa03fad-3088-4702-ace8-015124b70e35",
+    "name": "Plumbing",
+    "icon_key": "water_drop"
+   },
+   "status": "DISPUTED",
+   "urgency": "NORMAL",
+   "area": "Model Town",
+   "visit_fee": 500,
+   "preferred_from": null,
+   "created_at": "2026-12-14T13:33:39.697531+00:00",
+   "updated_at": "2026-12-14T17:05:19.458189+00:00",
+   "professional": {
+    "id": "3043a850-efb1-4c38-ac13-0c776ecf941b",
+    "name": "Bilal Ahmed",
+    "avatar_url": null,
+    "city": "Sahiwal",
+    "experience_years": 8,
+    "vehicle": "Honda CD70",
+    "rating": 4.9,
+    "rating_count": 128,
+    "jobs_completed": 215,
+    "verified": true,
+    "is_online": true,
+    "distance_km": null,
+    "score": null,
+    "top_rated": true
+   },
+   "amount": 2800
+  }
+ ]
+}

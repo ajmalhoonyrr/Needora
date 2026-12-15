@@ -1,0 +1,34 @@
+{
+ "items": [
+  {
+   "id": "dce804a0-dae7-4536-bd94-a391ce927693",
+   "status": "SENT",
+   "is_direct": true,
+   "distance_km": 0.4,
+   "expires_at": "2026-12-15T01:49:17.072371+00:00",
+   "created_at": "2026-12-15T01:39:17.073594+00:00",
+   "job": {
+    "id": "a262ce9b-126c-4144-8fef-1cfe90968ad3",
+    "code": "JOB-708304",
+    "title": "Bathroom shower is dripping",
+    "category": {
+     "id": "5fa03fad-3088-4702-ace8-015124b70e35",
+     "name": "Plumbing",
+     "icon_key": "water_drop"
+    },
+    "status": "PENDING_MATCH",
+    "urgency": "NORMAL",
+    "area": "Farid Town",
+    "visit_fee": 500,
+    "preferred_from": null,
+    "created_at": "2026-12-15T01:39:12.922736+00:00",
+    "updated_at": "2026-12-15T01:39:12.925408+00:00",
+    "description": "The shower keeps dripping after it is closed",
+    "address": {
+     "area": "Farid Town",
+     "city": "Sahiwal"
+    }
+   }
+  }
+ ]
+}

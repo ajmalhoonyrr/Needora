@@ -1,0 +1,17 @@
+{
+ "items": [
+  {
+   "id": "b0d68d22-f162-4b46-b8f7-355c66e5103b",
+   "label": "Home",
+   "address_text": "House 12, Street 4, Model Town",
+   "area": "Model Town",
+   "city": "Sahiwal",
+   "latitude": 30.6615,
+   "longitude": 73.109,
+   "landmark": null,
+   "contact_name": null,
+   "contact_phone": null,
+   "is_default": true
+  }
+ ]
+}
