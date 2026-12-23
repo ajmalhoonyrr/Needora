@@ -28,7 +28,7 @@ class ReviewsView extends GetView<ReviewsController> {
           if (controller.reviews.isEmpty) {
             return const EmptyState(
               icon: Icons.star_border_rounded,
-              title: 'No reviews yet',
+              title: 'No written reviews yet',
               message: 'Reviews from your customers will appear here.',
             );
           }

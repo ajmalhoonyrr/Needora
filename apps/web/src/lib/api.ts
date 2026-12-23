@@ -20,3 +20,15 @@ export async function submitForm(path: string, data: Record<string, string>) {
     throw new Error("Request failed");
   }
 }
+
+// Reads public content (help answers, policy text). Null when the backend can't be reached,
+// the page then simply keeps its built-in text.
+export async function getPublic<T>(path: string): Promise<T | null> {
+  if (!API_BASE) return null;
+  try {
+    const res = await fetch(`${API_BASE}/api/v1${path}`);
+    return res.ok ? ((await res.json()) as T) : null;
+  } catch {
+    return null;
+  }
+}

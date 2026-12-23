@@ -36,7 +36,7 @@ class JobRecordController extends GetxController {
 
   /// Photos saved with the job on the backend.
   List<(String, String)> get photos => [
-        for (var i = 0; i < job.photos.length && i < 2; i++) (job.photos[i], i == 0 ? 'Before' : 'After'),
+        for (var i = 0; i < job.photos.length && i < 2; i++) (job.photos[i], 'Photo ${i + 1}'),
       ];
 
   @override

@@ -40,7 +40,8 @@ def create_ticket(body: TicketIn, user: Profile = Depends(current_user), db: Ses
     for m in body.media:
         if not m.path.startswith(f"{user.id}/"):
             raise forbidden("One of the files does not belong to you.")
-    t = SupportTicket(code=new_code("TCK"), user_id=user.id, job_id=body.job_id, topic=body.topic, subject=body.subject)
+    t = SupportTicket(code=new_code("TCK"), user_id=user.id, job_id=body.job_id, topic=body.topic, subject=body.subject,
+                      priority="HIGH" if "safety" in body.topic.lower() else "NORMAL")
     db.add(t)
     db.flush()
     db.add(TicketMessage(ticket_id=t.id, author_id=user.id, body=body.body, attachments=[m.path for m in body.media]))

@@ -17,7 +17,7 @@ class QuoteReviewView extends GetView<QuoteReviewController> {
         const SizedBox(height: 14),
         DetailRows(rows: controller.rows, emphasizeLast: true),
         const SizedBox(height: 14),
-        const InfoBanner(text: 'Final amounts depend on admin-confirmed fee rules.'),
+        const InfoBanner(text: 'The total can only change if you approve a new quote.'),
       ],
       bottom: ButtonPair(
         primary: Obx(

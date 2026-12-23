@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
 import '../../../../custom_widgets/dialogs.dart';
+import '../../../../repository/customer_repository.dart';
 
 /// C-54 Legal: terms, privacy, refunds and safety policy.
 class LegalController extends GetxController {
@@ -13,7 +14,7 @@ class LegalController extends GetxController {
         '2. Accounts. You must provide accurate details.\n'
         '3. Payments. Amounts are shown before you confirm.\n'
         '4. Safety. Meet professionals only through the app.\n'
-        '5. Disputes. Raise an issue within 48 hours of completion.',
+        '5. Disputes. Raise an issue within 72 hours of completion.',
     '1. What we collect. Your name, phone number, addresses, job details and photos you share.\n'
         '2. Why. To match you with professionals, process payments and keep jobs safe.\n'
         '3. Sharing. Professionals only see what they need for your job.\n'
@@ -29,7 +30,20 @@ class LegalController extends GetxController {
         '4. Reporting. Report unsafe behaviour from the job screen. We act on every report.',
   ];
 
+  /// Pages of the admin portal behind each tab.
+  static const _pages = [
+    ['terms'],
+    ['privacy'],
+    ['cancellation', 'disputes'],
+    ['safety'],
+  ];
+
   final tab = 0.obs;
+
+  /// Text the team published itself, by tab. The built-in text stays until then.
+  final published = <int, String>{}.obs;
+
+  String textOf(int i) => published[i] ?? texts[i];
 
   @override
   void onInit() {
@@ -37,6 +51,15 @@ class LegalController extends GetxController {
     final args = Get.arguments is Map ? Get.arguments as Map : const {};
     final i = tabs.indexOf(args['tab'] as String? ?? '');
     if (i >= 0) tab.value = i;
+    _loadPublished();
+  }
+
+  Future<void> _loadPublished() async {
+    final repo = Get.find<CustomerRepository>();
+    for (final (i, slugs) in _pages.indexed) {
+      final found = [for (final s in slugs) await repo.publishedPage(s)].nonNulls;
+      if (found.isNotEmpty) published[i] = found.join('\n\n');
+    }
   }
 
   void markRead() {

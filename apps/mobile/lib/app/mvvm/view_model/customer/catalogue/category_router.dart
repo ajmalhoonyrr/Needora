@@ -1,6 +1,8 @@
 import 'package:get/get.dart';
 
 import '../../../../config/app_routes.dart';
+import '../../../../config/material.dart';
+import '../../../../custom_widgets/dialogs.dart';
 import '../../../../repository/customer_repository.dart';
 import '../../../model/models.dart';
 
@@ -25,8 +27,24 @@ class CategoryRouter {
   }
 
   /// New report, optionally already tagged with a category.
-  static void startReport([ServiceCategory? category]) {
+  static Future<void> startReport([ServiceCategory? category]) async {
     final repo = Get.find<CustomerRepository>();
+    final saved = category == null ? await repo.savedDraft() : null;
+    if (saved != null) {
+      final go = await AppDialogs.confirm(
+        title: 'Continue your saved request?',
+        message: saved.description.isEmpty ? saved.category : saved.description,
+        confirmText: 'Continue',
+        cancelText: 'Start new',
+        kind: DialogKind.info,
+        icon: Icons.edit_note_rounded,
+      );
+      if (go) {
+        repo.draft = saved;
+        Get.toNamed(AppRoutes.cBrief);
+        return;
+      }
+    }
     repo.startDraft();
     if (category != null) useCategory(repo.draft, category);
     Get.toNamed(AppRoutes.cComposer);
@@ -37,6 +55,10 @@ class CategoryRouter {
     draft.category = category.name;
     draft.risky = riskyIds.contains(category.id);
   }
+
+  /// Drops the times of today that are already over.
+  static List<String> upcoming(List<String> slots) =>
+      [for (final s in slots) if (timeFor(s)?.isAfter(DateTime.now()) ?? true) s];
 
   /// "Tomorrow, 10 AM" -> the real date and time, sent as preferred_from.
   static DateTime? timeFor(String slot) {

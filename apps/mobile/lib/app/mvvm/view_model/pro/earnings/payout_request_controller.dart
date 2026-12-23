@@ -21,6 +21,7 @@ class PayoutRequestController extends GetxController {
   /// "To bank account PK00 ••••" or "To JazzCash •••• 4567".
   String get destination {
     final number = _repo.iban.value.replaceAll(' ', '');
+    if (number.isEmpty) return 'No bank or wallet added yet';
     if (_repo.payoutMethod.value == 'Bank account') {
       final start = number.length > 4 ? number.substring(0, 4) : number;
       return 'To bank account $start ••••';
@@ -58,6 +59,11 @@ class PayoutRequestController extends GetxController {
   Future<void> request() async {
     if (balance.value < _repo.minPayout.value) {
       AppToast.show('Minimum payout is ${Fmt.rs(_repo.minPayout.value)}. Cash jobs are already paid to you on site.', error: true);
+      return;
+    }
+    if (_repo.iban.value.isEmpty) {
+      AppToast.show('Add your bank or wallet first, then request the payout.');
+      await Get.toNamed(AppRoutes.pPayoutMethod);
       return;
     }
     final ok = await AppDialogs.confirm(

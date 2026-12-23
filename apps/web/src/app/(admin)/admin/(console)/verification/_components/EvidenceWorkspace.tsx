@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { PageHeader, Card, CardLink, Pill, buttonClass, Split, EmptyState } from "@/components/admin/ui";
+import { PageHeader, Card, CardLink, KeyValues, Pill, buttonClass, Split, EmptyState } from "@/components/admin/ui";
 import { ConfirmAction } from "@/components/admin/interactive";
 import { docName, skillNames, type AdminProDetail } from "@/data/admin-pros";
 import { api, getStaffUser, shortDate } from "@/lib/admin-api";
@@ -51,6 +51,18 @@ export default function EvidenceWorkspace({ pro, onChange }: { pro: AdminProDeta
       <div className="mb-4">
         <Split
           side={
+            <>
+            <Card title="From the application" className="mb-4">
+              <KeyValues
+                items={[
+                  { label: "Name", value: pro.name },
+                  { label: "CNIC number", value: pro.cnic_number ?? "Not given" },
+                  { label: "Date of birth", value: pro.date_of_birth ? shortDate(pro.date_of_birth) : "Not given" },
+                  { label: "Visit fee asked", value: pro.asked_visit_fee ? `Rs ${pro.asked_visit_fee}` : "Not given" },
+                  { label: "Hourly rate asked", value: pro.hourly_rate ? `Rs ${pro.hourly_rate}` : "Not given" },
+                ]}
+              />
+            </Card>
             <Card title="Checklist" action={<CardLink href={`/admin/verification/${pro.id}/decision`}>Decision</CardLink>}>
               {pro.documents.length === 0 && <p className="py-2 text-[13.5px] text-muted">No documents uploaded yet.</p>}
               <ul className="flex flex-col gap-1">
@@ -76,6 +88,7 @@ export default function EvidenceWorkspace({ pro, onChange }: { pro: AdminProDeta
                 ))}
               </ul>
             </Card>
+            </>
           }
         >
           {doc ? (

@@ -29,12 +29,15 @@ class PersonalDetailsController extends GetxController {
   final selfiePath = ''.obs;
   final capturing = false.obs;
   final saving = false.obs;
+  DateTime? _born;
 
   @override
   void onInit() {
     super.onInit();
     nameCtrl.text = _pro.name.value;
     cityCtrl.text = _pro.city.value;
+    cnicCtrl.text = _pro.cnic;
+    if (_pro.birthDate != null) _showDob(_pro.birthDate!);
     // A selfie sent earlier is already on the server.
     selfieTaken.value = _pro.selfieUploaded.value;
     nameValid.value = nameCtrl.text.trim().isNotEmpty;
@@ -61,18 +64,24 @@ class PersonalDetailsController extends GetxController {
   }
 
   Future<void> pickDob() async {
+    final now = DateTime.now();
     final picked = await showDatePicker(
       context: Get.context!,
-      initialDate: DateTime(1994, 3, 14),
+      initialDate: _born ?? DateTime(1994, 3, 14),
       firstDate: DateTime(1950),
-      lastDate: DateTime.now().subtract(const Duration(days: 365 * 18)),
+      lastDate: DateTime(now.year - 18, now.month, now.day),
       helpText: 'Date of birth',
     );
     if (picked == null) return;
-    final d = picked.day.toString().padLeft(2, '0');
-    final m = picked.month.toString().padLeft(2, '0');
-    dobCtrl.text = '$d / $m / ${picked.year}';
+    _showDob(picked);
     dobError.value = null;
+  }
+
+  void _showDob(DateTime date) {
+    _born = date;
+    final d = date.day.toString().padLeft(2, '0');
+    final m = date.month.toString().padLeft(2, '0');
+    dobCtrl.text = '$d / $m / ${date.year}';
   }
 
   Future<void> captureSelfie() async {
@@ -97,21 +106,24 @@ class PersonalDetailsController extends GetxController {
       AppToast.show('Take a live selfie to continue', error: true);
       return;
     }
-    // The selfie goes to the verification team as a document.
-    if (selfiePath.value.isNotEmpty && !_pro.selfieUploaded.value) {
-      saving.value = true;
-      try {
+    final name = nameCtrl.text.trim();
+    final city = cityCtrl.text.trim();
+    saving.value = true;
+    try {
+      await _pro.saveIdentity(cnicCtrl.text.trim(), _born!);
+      // The selfie goes to the verification team as a document.
+      if (selfiePath.value.isNotEmpty && !_pro.selfieUploaded.value) {
         await _pro.uploadDocument('SELFIE', selfiePath.value);
         _pro.selfieUploaded.value = true;
-      } on ApiException catch (e) {
-        saving.value = false;
-        AppToast.show(e.message, error: true);
-        return;
       }
+    } on ApiException catch (e) {
+      AppToast.show(e.message, error: true);
+      return;
+    } finally {
       saving.value = false;
     }
-    _pro.name.value = nameCtrl.text.trim();
-    _pro.city.value = cityCtrl.text.trim();
+    _pro.name.value = name;
+    _pro.city.value = city;
     Get.toNamed(AppRoutes.pSkills);
   }
 

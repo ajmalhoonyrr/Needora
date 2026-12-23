@@ -49,7 +49,7 @@ class CompletionView extends GetView<CompletionController> {
         ]),
         const SizedBox(height: 14),
         const InfoBanner(
-          text: 'Confirm only when you are satisfied. You can raise a dispute for 48 hours.',
+          text: 'Confirm only when you are satisfied. You can raise a dispute for 72 hours.',
           tone: Tone.orange,
         ),
       ],

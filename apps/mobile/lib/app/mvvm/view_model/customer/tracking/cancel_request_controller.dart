@@ -52,7 +52,7 @@ class CancelRequestController extends GetxController {
   Future<void> cancelRequest() async {
     final ok = await AppDialogs.confirm(
       title: 'Cancel this job?',
-      message: 'Proposed: free cancellation before a professional sets off. After that the visit fee may apply.',
+      message: 'Free cancellation before a professional sets off. After that the visit fee may apply.',
       confirmText: 'Yes, cancel job',
       cancelText: 'Keep job',
       kind: DialogKind.danger,

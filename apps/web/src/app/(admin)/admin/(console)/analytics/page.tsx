@@ -5,7 +5,6 @@ import { PageHeader, ButtonLink, Card, ProgressRow, InfoNote } from "@/component
 import { useAdminData } from "@/lib/admin-api";
 import type { Tone } from "@/data/admin";
 import { periods, jobBars, jobsInPeriod, type AdminJob } from "@/data/admin-jobs";
-import SectionFooter from "../content/_components/SectionFooter";
 import AdminLoading from "../loading";
 
 const shareTones: Tone[] = ["blue", "green", "amber", "red"];
@@ -114,7 +113,6 @@ export default function AnalyticsPage() {
         </Card>
       </div>
 
-      <SectionFooter />
     </>
   );
 }

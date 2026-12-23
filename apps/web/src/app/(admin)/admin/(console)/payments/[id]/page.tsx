@@ -27,9 +27,14 @@ export default function TransactionPage() {
   // ledger steps in order; the first one without a time is the current one
   const steps = [
     { title: "Payment created", time: when(txn.created_at) },
-    { title: "Customer confirmed", time: when(txn.customer_confirmed_at) },
-    { title: cash ? "Cash received by professional" : "Payment received", time: when(txn.pro_confirmed_at) },
-    { title: "Settled", time: when(txn.settled_at) },
+    // online money comes through the gateway, nobody has to confirm it by hand
+    ...(cash
+      ? [
+          { title: "Customer confirmed", time: when(txn.customer_confirmed_at) },
+          { title: "Cash received by professional", time: when(txn.pro_confirmed_at) },
+        ]
+      : []),
+    { title: cash ? "Settled" : "Paid online", time: when(txn.settled_at) },
   ];
   const current = steps.findIndex((s) => !s.time);
   const pendingRefund = txn.refunds.find((r) => r.status === "PENDING" || r.status === "APPROVED");
@@ -64,7 +69,7 @@ export default function TransactionPage() {
               ]}
             />
           </Card>
-          {!cash && <InfoNote tone="amber">Online payments are not live yet. Only cash payments are collected for now.</InfoNote>}
+          {txn.test_mode && <InfoNote tone="amber">This was paid on the practice page. No real money moved.</InfoNote>}
         </div>
 
         <div id="ledger" className="scroll-mt-6">

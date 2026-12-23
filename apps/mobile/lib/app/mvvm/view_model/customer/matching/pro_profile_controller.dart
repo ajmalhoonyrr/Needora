@@ -7,7 +7,7 @@ import '../../../../services/api_client.dart';
 import '../../../model/models.dart';
 
 /// C-17 Professional profile. Opened from the matches list (with a
-/// "Match 1 of 3" pill) or from saved professionals (no pill).
+/// "Match 1 of 2" pill) or from saved professionals (no pill).
 class ProProfileController extends GetxController {
   ProProfileController({CustomerRepository? repo}) : _repo = repo ?? Get.find<CustomerRepository>();
 
@@ -19,6 +19,9 @@ class ProProfileController extends GetxController {
 
   final selectedSkill = 0.obs;
   final requesting = false.obs;
+  final reviews = <PublicReview>[].obs;
+
+  int get matchCount => _repo.matches.length;
 
   @override
   void onInit() {
@@ -27,6 +30,15 @@ class ProProfileController extends GetxController {
     pro = _repo.pro(args['proId'] as String?);
     matchIndex = args['index'] as int?;
     jobId = args['jobId'] as String?;
+    _loadReviews();
+  }
+
+  // the profile is still useful without reviews, so an error stays quiet
+  Future<void> _loadReviews() async {
+    if (pro.id.isEmpty) return;
+    try {
+      reviews.assignAll(await _repo.loadReviews(pro.id));
+    } on ApiException catch (_) {}
   }
 
   Future<void> requestPro() async {

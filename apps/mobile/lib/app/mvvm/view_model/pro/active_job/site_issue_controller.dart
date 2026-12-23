@@ -6,6 +6,7 @@ import '../../../../custom_widgets/choices.dart';
 import '../../../../custom_widgets/dialogs.dart';
 import '../../../../config/app_contacts.dart';
 import '../../../../repository/pro_repository.dart';
+import '../../../../services/api_client.dart';
 import '../../../../services/device_service.dart';
 import 'job_flow.dart';
 
@@ -16,40 +17,49 @@ class SiteIssueController extends GetxController {
   final ProRepository _pro;
 
   final notesCtrl = TextEditingController();
-  final attempts = <String>[].obs;
-  late final String arrivedAt;
-  late final String calledAt;
+  final saving = false.obs;
 
-  List<TimelineStep> get steps => [
-        TimelineStep('Arrived $arrivedAt', 'Location verified', StepStatus.done),
-        TimelineStep('Called customer', 'No answer · $calledAt', StepStatus.done),
-        for (final a in attempts) TimelineStep('Called again', 'No answer · $a', StepStatus.done),
-        const TimelineStep('Waiting', 'Wait up to 15 min', StepStatus.current),
-      ];
-
-  @override
-  void onInit() {
-    super.onInit();
-    final now = DateTime.now();
-    arrivedAt = Fmt.time(now.subtract(const Duration(minutes: 5)));
-    calledAt = Fmt.time(now);
+  List<TimelineStep> get steps {
+    final arrived = ProRepository.date(_pro.booking?['arrived_at']);
+    return [
+      if (arrived != null) TimelineStep('Arrived', Fmt.time(arrived), StepStatus.done),
+      for (final a in _pro.accessAttempts) TimelineStep('No answer', _line(a), StepStatus.done),
+      const TimelineStep('Waiting', 'Wait up to 15 min', StepStatus.current),
+    ];
   }
 
-  void recordAttempt() {
-    attempts.add(Fmt.time(DateTime.now()));
-    AppToast.show('Attempt recorded at ${attempts.last}');
+  String _line(Map event) {
+    final at = ProRepository.date(event['created_at']);
+    final note = (event['note'] as String?) ?? '';
+    return [if (at != null) Fmt.time(at), if (note.isNotEmpty) note].join(' · ');
+  }
+
+  Future<void> recordAttempt() async {
+    saving.value = true;
+    try {
+      await _pro.recordAttempt(notesCtrl.text.trim());
+      notesCtrl.clear();
+      AppToast.show('Attempt recorded. The customer has been told you are there.');
+    } on ApiException catch (e) {
+      AppToast.show(e.message, error: true);
+    } finally {
+      saving.value = false;
+    }
   }
 
   Future<void> callOrChat() async {
     final picked = await AppSheets.choose(
       title: 'Contact customer',
-      subtitle: 'Calls go through a Needora relay number so both numbers stay private.',
       options: const ['Call customer', 'Chat with customer'],
       actionText: 'Continue',
     );
     if (picked == 0) {
-      final ok = await DeviceService.call(AppContacts.callRelay);
-      if (ok) recordAttempt();
+      if (AppContacts.canCall) {
+        await DeviceService.call(AppContacts.callRelay);
+      } else {
+        AppToast.show('Calling is not available yet. Send a message instead.');
+        JobFlow.openChat(_pro);
+      }
     } else if (picked == 1) {
       JobFlow.openChat(_pro);
     }

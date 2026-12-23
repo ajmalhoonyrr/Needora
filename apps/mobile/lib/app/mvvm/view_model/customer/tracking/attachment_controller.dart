@@ -19,8 +19,8 @@ class AttachmentController extends GetxController {
     super.onInit();
     final args = Get.arguments is Map ? Get.arguments as Map : const {};
     image = args['image'] as String? ?? AppImages.pipes;
-    sender = args['sender'] as String? ?? 'Bilal Ahmed';
-    time = args['time'] as String? ?? 'Today, 3:47 PM';
+    sender = args['sender'] as String? ?? '';
+    time = args['time'] as String? ?? '';
     fileName = args['name'] as String? ?? (image == AppImages.pipes ? 'pipe-joint.jpg' : image.split('/').last);
   }
 

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
+import 'package:http/io_client.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Talks to the Needora FastAPI backend.
@@ -10,10 +11,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// phone on USB after `adb reverse tcp:8000 tcp:8000`, and for the emulator use
 /// `http://10.0.2.2:8000`.
 class ApiClient {
-  ApiClient(this._prefs, {http.Client? client}) : _http = client ?? http.Client();
+  ApiClient(this._prefs, {http.Client? client}) : _http = client ?? _newClient();
 
   static const baseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: 'http://localhost:8000');
   static const _tokenKey = 'access_token';
+
+  // The server closes a quiet connection after 5 seconds. Dart keeps it for
+  // 15, so the next tap used a dead connection and showed "No connection".
+  static http.Client _newClient() => IOClient(HttpClient()..idleTimeout = const Duration(seconds: 3));
 
   final SharedPreferences? _prefs;
 

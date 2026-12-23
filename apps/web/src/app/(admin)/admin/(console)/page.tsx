@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { PageHeader, ButtonLink, StatCard, StatGrid, Card, CardLink, ProgressRow, DataTable, Pill, RowLink, InfoNote } from "@/components/admin/ui";
 import { useAdminData, rupees, timeAgo, label } from "@/lib/admin-api";
 import type { Dashboard, Tone } from "@/data/admin";
@@ -11,6 +12,7 @@ const statusRows: { label: string; tone: Tone }[] = [
   { label: "In progress", tone: "blue" },
   { label: "Open", tone: "amber" },
   { label: "Disputed", tone: "red" },
+  { label: "Cancelled", tone: "red" },
 ];
 
 // A-02 Operations dashboard
@@ -26,7 +28,7 @@ export default function DashboardPage() {
 
   const kpis = [
     { label: "Open requests", value: String(d.unassigned_requests), note: `${d.requests_today} new today`, tone: "blue" as Tone, icon: "bell" as const, href: "/admin/jobs" },
-    { label: "Active jobs", value: String(d.active_bookings), note: `${d.open_disputes} open disputes`, tone: "amber" as Tone, icon: "wrench" as const, href: "/admin/jobs" },
+    { label: "Active jobs", value: String(d.active_bookings), note: `${d.open_disputes} open ${d.open_disputes === 1 ? "dispute" : "disputes"}`, tone: "amber" as Tone, icon: "wrench" as const, href: "/admin/jobs" },
     { label: "Pending verifications", value: String(d.pending_verification), note: "Waiting for review", tone: "red" as Tone, icon: "shield" as const, href: "/admin/verification" },
     { label: "Revenue this week", value: rupees(d.revenue_week), note: `Fees ${rupees(d.platform_fees_week)}`, tone: "green" as Tone, icon: "wallet" as const, href: "/admin/payments" },
   ];
@@ -57,6 +59,12 @@ export default function DashboardPage() {
           </>
         }
       />
+
+      {(d.open_tickets > 0 || d.new_website_leads > 0) && (
+        <Link href="/admin/support" className="mb-4 block rounded-xl bg-brand-soft px-4 py-3 text-[13.5px] font-medium text-brand-ink hover:underline">
+          Waiting in Support: {d.open_tickets} open {d.open_tickets === 1 ? "ticket" : "tickets"} and {d.new_website_leads} new website {d.new_website_leads === 1 ? "message" : "messages"}
+        </Link>
+      )}
 
       <StatGrid>
         {kpis.map((kpi) => (

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLegalDoc, legalDocs } from "@/data/legal";
+import PolicyText from "@/components/sections/PolicyText";
 import ContactBox from "@/components/ui/ContactBox";
 
 // all slugs are built ahead of time, so waiting for params is fine here
@@ -23,7 +24,7 @@ export default async function LegalPage(props: PageProps<"/legal/[slug]">) {
   if (!doc) notFound();
 
   return (
-    <>
+    <PolicyText slug={slug === "cancellation-policy" ? "cancellation" : slug}>
       <section className="py-14">
         <div className="wrap flex flex-col gap-10 lg:flex-row lg:gap-16">
           <article className="max-w-[768px] flex-1">
@@ -88,6 +89,6 @@ export default async function LegalPage(props: PageProps<"/legal/[slug]">) {
           </aside>
         </div>
       </section>
-    </>
+    </PolicyText>
   );
 }

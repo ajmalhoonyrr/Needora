@@ -1,9 +1,10 @@
 "use client";
 
 import { PageHeader, Card, DataTable, Pill, RowLink, ActivityList, InfoNote } from "@/components/admin/ui";
-import { FilterBar, ToastButton, useListFilter } from "@/components/admin/interactive";
+import { FilterBar, useListFilter } from "@/components/admin/interactive";
 import { proStatus, proStatusTone, proRelated, auditActivity, skillNames, type AdminPro, type AuditItem } from "@/data/admin-pros";
 import { useAdminData } from "@/lib/admin-api";
+import InvitePro from "./_components/InvitePro";
 
 // A-04 Professionals
 export default function ProfessionalsPage() {
@@ -25,7 +26,7 @@ export default function ProfessionalsPage() {
       <PageHeader
         title="Professionals"
         text="Approve, restrict or revoke professionals"
-        actions={<ToastButton label="Invite professional" variant="primary" message="Invite link sent" />}
+        actions={<InvitePro />}
       />
 
       <FilterBar

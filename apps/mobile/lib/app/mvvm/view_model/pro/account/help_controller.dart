@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import '../../../../config/material.dart';
 import '../../../../config/app_colors.dart';
 import '../../../../config/app_routes.dart';
+import '../../../../repository/customer_repository.dart';
 
 class HelpTopic {
   const HelpTopic(this.title, this.subtitle, this.icon, this.tone, this.faqs);
@@ -40,6 +41,8 @@ class HelpController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    // tickets work the same for both roles, so they live in one place
+    Get.find<CustomerRepository>().loadTickets().catchError((_) {});
     search.addListener(() => query.value = search.text.trim().toLowerCase());
   }
 

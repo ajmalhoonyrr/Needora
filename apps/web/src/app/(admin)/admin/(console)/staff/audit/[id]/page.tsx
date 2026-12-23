@@ -1,8 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { PageHeader, Card, KeyValues, Split, EmptyState } from "@/components/admin/ui";
-import { ToastButton } from "@/components/admin/interactive";
+import { PageHeader, Card, KeyValues, Split, EmptyState, buttonClass } from "@/components/admin/ui";
 import { label, shortDate, useAdminData } from "@/lib/admin-api";
 import type { AuditEntry } from "@/data/admin-staff";
 import BottomCards from "../../_components/BottomCards";
@@ -51,6 +50,14 @@ function diffLines(event: AuditEntry) {
   return lines;
 }
 
+// saves the event as a small JSON file
+function download(event: AuditEntry, code: string) {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(event, null, 2)], { type: "application/json" }));
+  link.download = `needora-audit-${code}.json`;
+  link.click();
+}
+
 // A-53 Audit Log Event Detail & Diff
 // There is no GET /admin/audit/{id}, so the event is picked from the latest 500 rows.
 export default function AuditEventPage() {
@@ -75,7 +82,11 @@ export default function AuditEventPage() {
         title={`Audit Event ${code}`}
         text={label(event.action)}
         back={{ href: "/admin/staff", label: "Audit log" }}
-        actions={<ToastButton label="Export" icon="download" message={`${code} exported`} />}
+        actions={
+          <button type="button" onClick={() => download(event, code)} className={buttonClass()}>
+            Export
+          </button>
+        }
       />
 
       <Split

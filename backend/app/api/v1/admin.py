@@ -99,7 +99,7 @@ from app.services import accounts, matching, work
 from app.services import jobs as job_service
 from app.services.events import queue_event
 from app.services.notify import notify
-from app.services.platform import DEFAULT_SETTINGS, all_settings, audit, get_setting, new_code
+from app.services.platform import DEFAULT_SETTINGS, all_settings, audit, get_setting, new_code, setting_problem
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 staff = require_staff
@@ -244,6 +244,8 @@ def set_account_status(user_id: str, body: AccountStatusIn, user: Profile = Depe
 
 def _pro_admin(db: Session, pro: ProfessionalProfile) -> dict:
     data = pro_view(pro, db)
+    data["cnic_number"] = pro.cnic_number
+    data["date_of_birth"] = pro.date_of_birth.isoformat() if pro.date_of_birth else None
     docs = db.scalars(select(ProfessionalDocument).where(ProfessionalDocument.professional_id == pro.id)).all()
     data["documents"] = [{"id": str(d.id), "document_type": d.document_type, "review_status": d.review_status,
                           "review_note": d.review_note, "url": signed_url("professional-docs", d.storage_path, 5),
@@ -796,7 +798,7 @@ def tickets(status: str | None = None, user: Profile = Depends(staff), db: Sessi
     if status:
         q = q.where(SupportTicket.status == status)
     rows = db.scalars(q.order_by(SupportTicket.updated_at.desc())).all()
-    return {"items": [{"id": str(t.id), "code": t.code, "topic": t.topic, "subject": t.subject, "status": t.status,
+    return {"items": [{"id": str(t.id), "code": t.code, "topic": t.topic, "subject": t.subject, "status": t.status, "priority": t.priority,
                        "user": db.get(Profile, t.user_id).full_name, "user_id": str(t.user_id), "created_at": iso(t.created_at)} for t in rows]}
 
 
@@ -947,7 +949,9 @@ def website_lead_status(lead_id: str, body: LeadStatusIn, user: Profile = Depend
     l = db.get(WebsiteLead, _id(lead_id))
     if l is None:
         raise not_found("Lead")
-    l.status = body.status
+    old, l.status = l.status, body.status
+    audit(db, user.id, "website_lead_status", "website_lead", l.id, None, old=old, new=l.status)
+    queue_event(db, [], "website_lead.updated")
     db.commit()
     return {"id": str(l.id), "status": l.status}
 
@@ -969,6 +973,9 @@ def change_setting(key: str, body: SettingIn, user: Profile = Depends(admin_only
     default = DEFAULT_SETTINGS[key]
     if default is not None and not isinstance(body.value, type(default)) and not (isinstance(default, (int, float)) and isinstance(body.value, (int, float))):
         raise ApiError(400, "BAD_VALUE", f"{key} needs a value of type {type(default).__name__}.")
+    problem = setting_problem(key, body.value)
+    if problem:
+        raise ApiError(400, "BAD_VALUE", problem)
     if key in ("ai_suggest_confidence", "ai_review_confidence"):
         other = get_setting(db, "ai_review_confidence" if key == "ai_suggest_confidence" else "ai_suggest_confidence")
         low, high = (other, body.value) if key == "ai_suggest_confidence" else (body.value, other)

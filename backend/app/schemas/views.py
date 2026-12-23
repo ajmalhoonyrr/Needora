@@ -106,6 +106,8 @@ def pro_view(p: ProfessionalProfile, db: Session) -> dict:
         "payout_method": p.payout_method,
         "sub_skills": p.sub_skills,
         "equipment": p.equipment,
+        "asked_visit_fee": p.asked_visit_fee,
+        "hourly_rate": p.hourly_rate,
         "trust_score": p.trust_score,
         "jobs_cancelled": p.jobs_cancelled,
         "leads_received": p.leads_received,

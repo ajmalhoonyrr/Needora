@@ -87,7 +87,7 @@ export default function DispatchBoard({ job }: { job: JobDetail }) {
             { label: "Professional", cell: (c) => <span className="font-semibold text-ink">{c.name}</span> },
             { label: "Distance", cell: (c) => (c.distance_km == null ? "-" : `${c.distance_km} km`) },
             { label: "Match score", cell: (c) => (c.score == null ? "-" : Math.round(c.score)) },
-            { label: "Rating", cell: (c) => c.rating.toFixed(1) },
+            { label: "Rating", cell: (c) => (c.rating ? c.rating.toFixed(1) : "New") },
             { label: "Availability", cell: (c) => <Pill tone={c.is_online ? "green" : "amber"}>{c.is_online ? "Online" : "Offline"}</Pill> },
           ]}
         />

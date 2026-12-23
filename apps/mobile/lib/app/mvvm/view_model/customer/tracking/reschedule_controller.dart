@@ -12,10 +12,10 @@ class RescheduleController extends GetxController {
 
   final CustomerRepository _repo;
 
-  static const slots = ['Today, 6 PM', 'Tomorrow, 10 AM', 'Tomorrow, 2 PM', 'Sat, 11 AM'];
+  final slots = CategoryRouter.upcoming(['Today, 6 PM', 'Tomorrow, 10 AM', 'Tomorrow, 2 PM', 'Sat, 11 AM']);
 
   late final String jobId;
-  final slot = 1.obs;
+  late final slot = slots.indexOf('Tomorrow, 10 AM').obs;
   final saving = false.obs;
 
   CustomerJob get job => _repo.job(jobId);
@@ -43,7 +43,7 @@ class RescheduleController extends GetxController {
     }
     saving.value = false;
     Get.back();
-    AppToast.show('New time sent. ${proName.split(' ').first} will confirm it.');
+    AppToast.show(job.proId == null ? 'Visit time changed' : 'Visit time changed. ${proName.split(' ').first} has been told.');
   }
 
   void keepCurrent() => Get.back();

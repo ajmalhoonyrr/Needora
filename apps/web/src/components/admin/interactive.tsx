@@ -177,32 +177,6 @@ export function ConfirmAction({
   );
 }
 
-// simple button that just confirms with a toast (save draft, export, send test...)
-export function ToastButton({
-  label,
-  message,
-  variant = "ghost",
-  icon,
-  small,
-}: {
-  label: string;
-  message: string;
-  variant?: "primary" | "ghost" | "danger";
-  icon?: IconName;
-  small?: boolean;
-}) {
-  const [toast, setToast] = useState("");
-  return (
-    <>
-      <button type="button" onClick={() => setToast(message)} className={buttonClass(variant, small)}>
-        {icon && <AdminIcon name={icon} className="size-4" />}
-        {label}
-      </button>
-      {toast && <Toast message={toast} onDone={() => setToast("")} />}
-    </>
-  );
-}
-
 export function Toggle({
   label,
   text,

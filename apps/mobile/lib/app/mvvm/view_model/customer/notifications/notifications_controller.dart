@@ -28,7 +28,12 @@ class NotificationsController extends GetxController {
     var route = notice.route;
     if (route == null) return;
     final jobId = notice.jobId;
-    if (route == AppRoutes.cHelp || route == AppRoutes.cPayments) {
+    if (route == AppRoutes.cTicket) {
+      final id = notice.ticketId;
+      Get.toNamed(id == null ? AppRoutes.cHelp : route, arguments: {'ticketId': id});
+      return;
+    }
+    if (route == AppRoutes.cPayments) {
       Get.toNamed(route);
       return;
     }

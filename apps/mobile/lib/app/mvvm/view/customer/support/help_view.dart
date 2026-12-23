@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import '../../../../custom_widgets/widgets.dart';
 import '../../../view_model/customer/support/help_controller.dart';
 import '../profile/widgets/menu_card.dart';
+import 'widgets/my_tickets.dart';
 
 /// C-31 Help and support.
 class HelpView extends GetView<HelpController> {
@@ -29,6 +30,7 @@ class HelpView extends GetView<HelpController> {
           MenuItem('Report a problem', Icons.flag_outlined, Tone.red, () => c.openTopic('Problems')),
         ]),
         const SizedBox(height: 16),
+        const MyTickets(),
         InfoBanner(
           text: 'Still stuck? Create a support ticket and our team will reply in the app.',
           icon: Icons.chat_bubble_outline_rounded,

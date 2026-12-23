@@ -116,7 +116,7 @@ class TrackingController extends GetxController {
   /// Early statuses show the three arrival steps from Figma; once the pro
   /// has arrived the quote and completion steps are added.
   List<TimelineStep> get steps {
-    final titles = ['Accepted', 'On the way', 'Arrived and verified', 'Quote approved', 'Work complete'];
+    final titles = ['Accepted', 'On the way', 'Arrived', 'Quote approved', 'Work complete'];
     final moving = status.value == JobStatus.onTheWay && !job.arrived;
     final subs = [
       _at('pro_accepted', 'Waiting for $first to reply'),
@@ -153,6 +153,11 @@ class TrackingController extends GetxController {
   }
 
   Future<void> call() async {
+    if (!AppContacts.canCall) {
+      AppToast.show('Calling is not available yet. Send a message instead.');
+      if (job.proId != null && status.value != JobStatus.requested) chat();
+      return;
+    }
     final ok = await AppDialogs.confirm(
       title: 'Call $first?',
       message: 'Calls go through a Needora relay number so your personal number stays private.',
@@ -193,7 +198,7 @@ class TrackingController extends GetxController {
     }
     final share = await AppDialogs.confirm(
       title: 'Your arrival code: $code',
-      message: 'Share this code with $first only after he arrives and you have checked his photo.',
+      message: 'Share this code with $first only at the door, after you have checked the profile photo.',
       confirmText: 'Share code',
       cancelText: 'Close',
       kind: DialogKind.info,

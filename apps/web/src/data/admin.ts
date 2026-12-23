@@ -10,6 +10,7 @@ export const adminNav: { label: string; href: string; icon: IconName }[] = [
   { label: "AI Operations", href: "/admin/ai", icon: "spark" },
   { label: "Jobs", href: "/admin/jobs", icon: "briefcase" },
   { label: "Live Map", href: "/admin/live-map", icon: "map" },
+  { label: "Support", href: "/admin/support", icon: "chat" },
   { label: "Disputes", href: "/admin/disputes", icon: "alert" },
   { label: "Ratings & Trust", href: "/admin/ratings", icon: "star" },
   { label: "Payments", href: "/admin/payments", icon: "wallet" },
@@ -38,6 +39,8 @@ export type Dashboard = {
   requests_today: number;
   pending_verification: number;
   active_bookings: number;
+  open_tickets: number;
+  new_website_leads: number;
   unassigned_requests: number;
   open_disputes: number;
   revenue_week: number;

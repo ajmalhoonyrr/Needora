@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 
 import '../../../../custom_widgets/widgets.dart';
 import '../../../view_model/pro/account/help_controller.dart';
+import '../../customer/support/widgets/my_tickets.dart';
 import 'widgets/pro_tiles.dart';
 
 /// P-39 Professional Help Centre & Support Ticket.
@@ -34,6 +35,8 @@ class HelpView extends GetView<HelpController> {
           }
           return Column(children: [for (final i in list) _topic(i)]);
         }),
+        const SizedBox(height: 4),
+        const MyTickets(),
       ],
     );
   }

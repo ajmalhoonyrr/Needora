@@ -7,7 +7,6 @@ import AdminIcon from "@/components/admin/AdminIcon";
 import { SelectField } from "@/components/ui/FormFields";
 import { useAdminData, getToken } from "@/lib/admin-api";
 import { periods, jobsInPeriod, type AdminJob } from "@/data/admin-jobs";
-import SectionFooter from "../../content/_components/SectionFooter";
 import AdminLoading from "../../loading";
 
 // only CSV is built by the backend for now
@@ -120,7 +119,6 @@ export default function ReportDrilldownPage() {
         </Card>
       </Split>
 
-      <SectionFooter />
 
       {/* AM-03 Export data */}
       <Modal open={open} onClose={() => setOpen(false)} title="Export data" text="Choose the range and format. Exports are logged.">

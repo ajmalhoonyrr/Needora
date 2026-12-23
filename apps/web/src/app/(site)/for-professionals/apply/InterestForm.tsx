@@ -81,7 +81,7 @@ export default function InterestForm() {
 
   return (
     <>
-      <form
+      <form method="post"
         onSubmit={handleSubmit}
         onChange={(e) => {
           // hide a field's error as soon as they start fixing it

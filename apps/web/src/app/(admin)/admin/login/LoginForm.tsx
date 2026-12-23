@@ -57,7 +57,7 @@ export default function LoginForm() {
   }
 
   return (
-    <form
+    <form method="post"
       noValidate
       onSubmit={handleSubmit}
       onChange={(e) => {
@@ -95,6 +95,7 @@ export default function LoginForm() {
         <TextField
           label="Sign-in code"
           name="code"
+          autoFocus
           inputMode="numeric"
           autoComplete="one-time-code"
           maxLength={6}

@@ -1,4 +1,4 @@
-// Sample help content. Later this comes from GET /api/v1/faqs (shared with the apps).
+// Built-in help articles. Questions added in the admin portal show under them (MoreQuestions).
 
 export type HelpTopic = {
   slug: string;

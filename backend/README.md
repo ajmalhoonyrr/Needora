@@ -23,7 +23,7 @@ copy .env.example .env
 .venv\Scripts\uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Tests: `.venv\Scripts\python -m pytest -q`
+Tests: `.venv\Scripts\python -m pytest -q`. Full journeys of the app on a real server: `apps/mobile/test/e2e/README.md`. Last QA report: `docs/qa`.
 
 ### Demo accounts (development only, OTP code is 1234)
 

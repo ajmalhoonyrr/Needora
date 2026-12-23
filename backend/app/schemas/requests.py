@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field, field_validator
@@ -229,6 +229,10 @@ class ProUpdate(BaseModel):
     payout_method: dict | None = None
     sub_skills: list[ShortText] | None = Field(default=None, max_length=40)
     equipment: list[ShortText] | None = Field(default=None, max_length=40)
+    cnic_number: str | None = Field(default=None, pattern=r"^\d{5}-\d{7}-\d$")
+    date_of_birth: date | None = None
+    asked_visit_fee: int | None = Field(default=None, ge=0, le=100000)
+    hourly_rate: int | None = Field(default=None, ge=0, le=100000)
     code: str | None = Field(default=None, max_length=8)  # needed to change where the money goes
     base_latitude: float | None = None
     base_longitude: float | None = None
@@ -307,7 +311,7 @@ class CategoryIn(BaseModel):
     synonyms: list[str] | None = None
     risk_tags: list[str] | None = None
     safety_note: str | None = None
-    visit_fee: int | None = Field(default=None, ge=0)
+    visit_fee: int | None = Field(default=None, ge=0, le=100000)
     is_active: bool | None = None
     sort_order: int | None = None
     reason: str = Field(default="", max_length=300)
@@ -419,13 +423,13 @@ class NewCategoryIn(BaseModel):
     name: str = Field(min_length=2, max_length=80)
     name_ur: str | None = None
     icon_key: str = ""
-    visit_fee: int = Field(default=500, ge=0)
+    visit_fee: int = Field(default=500, ge=0, le=100000)
     note: str = ""
 
 
 class PricingIn(BaseModel):
-    min_price: int | None = Field(default=None, ge=0)
-    max_price: int | None = Field(default=None, ge=0)
+    min_price: int | None = Field(default=None, ge=0, le=1000000)
+    max_price: int | None = Field(default=None, ge=0, le=1000000)
     unit: str | None = Field(default=None, max_length=30)
 
 

@@ -1,6 +1,8 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../config/material.dart';
 import '../config/app_colors.dart';
@@ -137,6 +139,7 @@ class CustomerRepository {
     savedProIds.clear();
     loaded.value = false;
     draft = RequestDraft();
+    forgetDraft();
     currentJobId.value = '';
   }
 
@@ -171,7 +174,11 @@ class CustomerRepository {
   Future<void> loadJobs() async {
     final res = await _api.get('/jobs', query: {'limit': 100}) as Map;
     final list = [for (final j in res['items'] as List) _jobFrom(j as Map)];
-    jobs.assignAll(list);
+    // the list has no payment or photos, so a job that was opened already stays
+    final opened = {for (final j in jobs.where((j) => j.detailed)) j.id: j};
+    jobs.assignAll([
+      for (final j in list) opened[j.id]?.apiStatus == j.apiStatus ? opened[j.id]! : j,
+    ]);
     await Future.wait([for (final j in list.where((j) => j.isActive)) loadJob(j.id)]);
   }
 
@@ -182,7 +189,7 @@ class CustomerRepository {
   }
 
   CustomerJob _keepJob(Map data) {
-    final fresh = _jobFrom(data);
+    final fresh = _jobFrom(data)..detailed = true;
     final i = jobs.indexWhere((j) => j.id == fresh.id);
     if (i == -1) {
       jobs.insert(0, fresh);
@@ -206,6 +213,25 @@ class CustomerRepository {
   // Request flow
 
   void startDraft() => draft = RequestDraft();
+
+  static const _draftKey = 'request_draft';
+
+  /// "Save as draft" on C-14, stays on this phone until it is sent.
+  Future<void> saveDraft() async =>
+      (await SharedPreferences.getInstance()).setString(_draftKey, jsonEncode(draft.toJson()));
+
+  Future<void> forgetDraft() async => (await SharedPreferences.getInstance()).remove(_draftKey);
+
+  Future<RequestDraft?> savedDraft() async {
+    final text = (await SharedPreferences.getInstance()).getString(_draftKey);
+    if (text == null) return null;
+    final saved = RequestDraft.fromJson(jsonDecode(text) as Map<String, dynamic>);
+    // the phone may have cleaned up old camera files
+    saved.photos.removeWhere((p) => !File(p).existsSync());
+    saved.voiceNotes.removeWhere((p) => !File(p).existsSync());
+    if (saved.video != null && !File(saved.video!).existsSync()) saved.video = null;
+    return saved;
+  }
 
   /// POST /ai/intake: danger check, service guess and follow-up questions.
   /// If AI is off, over its daily limit or offline the customer simply picks
@@ -301,6 +327,20 @@ class CustomerRepository {
     final res = await _api.get('/jobs/$jobId/matches') as Map;
     final trade = job(jobId).categoryId.isEmpty ? '' : category(job(jobId).categoryId).name;
     matches.assignAll([for (final p in res['items'] as List) _keepPro(p as Map, trade)]);
+  }
+
+  /// GET /professionals/{id}/public, the latest published reviews.
+  Future<List<PublicReview>> loadReviews(String proId) async {
+    final res = await _api.get('/professionals/$proId/public') as Map;
+    return [
+      for (final r in (res['reviews'] as List? ?? const []))
+        PublicReview(
+          (r['customer_name'] as String?) ?? 'Customer',
+          (r['rating'] as num).toInt(),
+          (r['text'] as String?) ?? '',
+          _time(r['created_at']) == null ? '' : Fmt.shortDate(_time(r['created_at'])!),
+        ),
+    ];
   }
 
   /// POST /jobs/{id}/request-pro, the pro then sees it in his leads.
@@ -472,7 +512,7 @@ class CustomerRepository {
       'quote' => (Icons.account_balance_wallet_outlined, Tone.blue, AppRoutes.cQuote),
       'payment' => (Icons.receipt_long_outlined, Tone.green, AppRoutes.cPayments),
       'chat' => (Icons.chat_bubble_outline_rounded, Tone.blue, AppRoutes.chat),
-      'support' => (Icons.support_agent_rounded, Tone.teal, AppRoutes.cHelp),
+      'support' => (Icons.support_agent_rounded, Tone.teal, AppRoutes.cTicket),
       'dispute' => (Icons.gavel_rounded, Tone.red, AppRoutes.cJobRecord),
       _ => (Icons.verified_user_outlined, Tone.teal, null),
     };
@@ -487,6 +527,7 @@ class CustomerRepository {
       kind: kind == 'payment' ? 'payments' : (kind == 'job' || kind == 'quote' ? 'jobs' : 'system'),
       route: route,
       jobId: data['job_id'] as String?,
+      ticketId: data['ticket_id'] as String?,
     );
   }
 
@@ -558,6 +599,16 @@ class CustomerRepository {
 
   // Support
 
+  /// Policy text from the admin portal, null while nobody has published one (version 1).
+  Future<String?> publishedPage(String slug) async {
+    try {
+      final page = await _api.get('/pages/$slug') as Map;
+      return (page['version'] as int? ?? 1) > 1 ? page['body'] as String? : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> loadTickets() async {
     final res = await _api.get('/support/tickets') as Map;
     tickets.assignAll([for (final t in res['items'] as List) _ticketFrom(t as Map)]);
@@ -618,6 +669,7 @@ class CustomerRepository {
 
   String _ticketStatus(String? s) => switch (s) {
         'OPEN' => 'Open',
+        'ANSWERED' => 'Answered',
         'PENDING_USER' || 'WAITING' => 'Waiting for you',
         'RESOLVED' => 'Resolved',
         'CLOSED' => 'Closed',

@@ -152,6 +152,15 @@ def arrive(db: Session, job: Job, pro: ProfessionalProfile, code: str | None):
     notify(db, job.customer_id, "job", "Professional arrived", f"{pro.public_name} has reached your address.", job_id=job.id)
 
 
+def access_attempt(db: Session, job: Job, pro: ProfessionalProfile, note: str):
+    _own_booking(db, job, pro)
+    if job.status != JobStatus.BOOKED:
+        raise conflict("JOB_NOT_BOOKED", "This job is not waiting for a visit.")
+    add_event(db, job, pro.user_id, "access_attempt", note or None)
+    notify(db, job.customer_id, "job", "Your professional is at the door",
+           f"{pro.public_name} is at your address but could not reach you. Please answer or send a message.", job_id=job.id)
+
+
 def send_quote(db: Session, job: Job, pro: ProfessionalProfile, data) -> Quote:
     booking = _own_booking(db, job, pro)
     if job.status not in (JobStatus.BOOKED, JobStatus.IN_PROGRESS):

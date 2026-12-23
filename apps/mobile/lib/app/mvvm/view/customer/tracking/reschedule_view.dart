@@ -31,13 +31,13 @@ class RescheduleView extends GetView<RescheduleController> {
         const SectionTitle('New time'),
         Obx(
           () => ChipGroup(
-            options: RescheduleController.slots,
+            options: controller.slots,
             selected: {controller.slot.value},
             onTap: (i) => controller.slot.value = i,
           ),
         ),
         const SizedBox(height: 16),
-        const InfoBanner(text: 'The professional will be asked to confirm the new time.'),
+        const InfoBanner(text: 'The professional is told about the new time right away.'),
       ],
     );
   }

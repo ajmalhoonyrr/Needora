@@ -34,7 +34,7 @@ class LegalView extends GetView<LegalController> {
                   children: [
                     Text(LegalController.headings[i].toUpperCase(), style: AppTextStyles.label),
                     const SizedBox(height: 10),
-                    Text(LegalController.texts[i], style: AppTextStyles.body.copyWith(color: AppColors.navy)),
+                    Text(controller.textOf(i), style: AppTextStyles.body.copyWith(color: AppColors.navy)),
                   ],
                 ),
               ),

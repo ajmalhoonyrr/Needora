@@ -19,6 +19,7 @@ class PaymentController extends GetxController {
   /// 0 card, 1 mobile wallet, 2 cash.
   final method = 2.obs;
   final paying = false.obs;
+  Worker? _worker;
 
   CustomerJob get job => _repo.job(jobId);
 
@@ -38,6 +39,22 @@ class PaymentController extends GetxController {
     _repo.loadPaymentOptions().then((_) {
       if (!online.value) method.value = 2;
     });
+    _worker = ever(_repo.jobs, (_) => _openReceiptIfPaid());
+  }
+
+  /// The professional can confirm the cash while this screen is open.
+  void _openReceiptIfPaid() {
+    if (paying.value || job.paid == null || Get.currentRoute != AppRoutes.cPayment) return;
+    _worker?.dispose();
+    AppToast.show('$proFirst confirmed your payment');
+    Get.offAllNamed(AppRoutes.cShell, arguments: {'tab': 2});
+    Get.toNamed(AppRoutes.cJobRecord, arguments: {'jobId': jobId});
+  }
+
+  @override
+  void onClose() {
+    _worker?.dispose();
+    super.onClose();
   }
 
   Future<void> pay() async {
@@ -47,7 +64,7 @@ class PaymentController extends GetxController {
     }
     final ok = await AppDialogs.confirm(
       title: 'Pay in cash?',
-      message: 'Hand ${Fmt.rs(amountDue)} to $proFirst after the work. He will confirm the payment in his app.',
+      message: 'Hand ${Fmt.rs(amountDue)} to $proFirst after the work. The payment is confirmed in the professional\'s app.',
       confirmText: 'I will pay cash',
       kind: DialogKind.info,
     );

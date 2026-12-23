@@ -50,6 +50,9 @@ function ArticleForm({ faq, page, topics, onSaved }: { faq?: ApiFaq; page?: ApiP
   const [question, setQuestion] = useState(page?.title ?? faq?.question ?? "");
   const [category, setCategory] = useState(faq?.topic ?? "");
   const [answer, setAnswer] = useState(page?.body ?? faq?.answer ?? "");
+  // policies that have their own page on the website
+  const sitePages: Record<string, string> = { terms: "/legal/terms", privacy: "/legal/privacy", cancellation: "/legal/cancellation-policy" };
+  const preview = page ? sitePages[page.slug] : "/help";
   const published = page ? true : (faq?.is_published ?? false);
 
   async function publish(reason: string) {
@@ -91,16 +94,18 @@ function ArticleForm({ faq, page, topics, onSaved }: { faq?: ApiFaq; page?: ApiP
         back={{ href: "/admin/content", label: "Notifications & Content" }}
         actions={
           <>
-            <a href={page ? `/legal/${page.slug}` : "/help"} target="_blank" rel="noreferrer" className={buttonClass("ghost")}>
-              Preview
-            </a>
+            {preview && (
+              <a href={preview} target="_blank" rel="noreferrer" className={buttonClass("ghost")}>
+                Preview
+              </a>
+            )}
             {faq?.is_published && <ConfirmAction label="Unpublish" variant="danger" title="Hide this article" done="Article hidden" confirmLabel="Unpublish" onConfirm={unpublish} />}
             <ConfirmAction label="Publish" variant="primary" title="Publish this article" done="Article published" confirmLabel="Publish" onConfirm={publish} />
           </>
         }
       />
 
-      <Split side={<InfoNote>Changes appear on the website after publish.</InfoNote>}>
+      <Split side={<InfoNote>{!page ? "Published articles show on the website help page." : preview ? "The website and the app show this text after you publish it." : "The app shows this text after you publish it."}</InfoNote>}>
         <Card title="Article">
           <div className="flex flex-col gap-4">
             <TextField label={page ? "Title" : "Question"} name="question" value={question} onChange={(e) => setQuestion(e.target.value)} />

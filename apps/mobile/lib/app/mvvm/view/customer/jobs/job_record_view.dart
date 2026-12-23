@@ -30,16 +30,21 @@ class JobRecordView extends GetView<JobRecordController> {
         const SizedBox(height: 16),
         // rows change when the fresh job arrives from the server
         Obx(() => DetailRows(rows: controller.rows, emphasizeLast: true)),
-        if (controller.photos.isNotEmpty) ...[
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              Expanded(child: PhotoTile(image: controller.photos[0].$1, caption: controller.photos[0].$2, height: 100)),
-              const SizedBox(width: 12),
-              Expanded(child: PhotoTile(image: controller.photos[1].$1, caption: controller.photos[1].$2, height: 100)),
-            ],
-          ),
-        ],
+        Obx(() {
+          final photos = controller.photos;
+          if (photos.isEmpty) return const SizedBox();
+          return Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: Row(
+              children: [
+                for (final (i, p) in photos.indexed) ...[
+                  if (i > 0) const SizedBox(width: 12),
+                  Expanded(child: PhotoTile(image: p.$1, caption: p.$2, height: 100)),
+                ],
+              ],
+            ),
+          );
+        }),
       ],
     );
   }

@@ -63,6 +63,8 @@ class ProRepository {
   final weekend = false.obs;
   final visitFee = 500.obs;
   final hourlyRate = 800.obs;
+  String cnic = '';
+  DateTime? birthDate;
   final timeOff = <TimeOff>[].obs;
 
   // Payout (P-07, P-33, P-34)
@@ -228,6 +230,11 @@ class ProRepository {
     if (subSkills.isNotEmpty) skills.assignAll(subSkills);
     final tools = List<String>.from(data['equipment'] as List? ?? const []);
     if (tools.isNotEmpty) equipment.assignAll(tools);
+
+    visitFee.value = (data['asked_visit_fee'] as int?) ?? visitFee.value;
+    hourlyRate.value = (data['hourly_rate'] as int?) ?? hourlyRate.value;
+    cnic = (data['cnic_number'] as String?) ?? cnic;
+    birthDate = DateTime.tryParse('${data['date_of_birth']}') ?? birthDate;
 
     final areaList = List<Map>.from(data['areas'] as List? ?? const []);
     if (areaList.isNotEmpty) {
@@ -420,9 +427,10 @@ class ProRepository {
       changeOrderSent.value = false;
     }
     quoteVersions.assignAll([
-      for (final q in workQuotes)
+      // numbered from 1, the visit fee quote the server starts with is not shown
+      for (final (i, q) in workQuotes.indexed)
         QuoteVersion(
-          version: q['version'] as int,
+          version: workQuotes.length - i,
           amount: q['total'] as int,
           note: 'Sent ${when(q['created_at'])}',
           status: switch (q['status']) {
@@ -577,6 +585,8 @@ class ProRepository {
         _quiet(loadLeads);
       case 'lead.closed':
         _quiet(loadLeads);
+      case 'payout.updated':
+        _quiet(loadEarnings);
       case 'payment.updated':
         _quiet(loadEarnings);
         _quiet(loadJobs);
@@ -596,6 +606,12 @@ class ProRepository {
   }
 
   // ---------- application ----------
+
+  /// CNIC number and date of birth, the team checks them with the CNIC photo.
+  Future<void> saveIdentity(String cnicNumber, DateTime born) => updateMe({
+        'cnic_number': cnicNumber,
+        'date_of_birth': born.toIso8601String().substring(0, 10),
+      });
 
   /// Uploads a photo and saves it as a verification document.
   Future<void> uploadDocument(String type, String path) async {
@@ -629,6 +645,8 @@ class ProRepository {
   Future<void> saveSetup({required String method, required String title, required String account}) => updateMe({
         'payout_method': {'method': method, 'title': title, 'account': account},
         'working_hours': _hoursBody,
+        'asked_visit_fee': visitFee.value,
+        'hourly_rate': hourlyRate.value,
         'sub_skills': skills.toList(),
         'equipment': equipment.toList(),
       });
@@ -769,6 +787,14 @@ class ProRepository {
   }
 
   Future<void> arrive({String? code}) => _jobAction('arrive', {'code': code});
+
+  /// Nobody opened the door. Saved on the job and the customer is told.
+  Future<void> recordAttempt(String note) => _jobAction('access-attempt', {'reason': note});
+
+  List<Map> get accessAttempts => [
+        for (final e in (current.value?['events'] as List? ?? const []))
+          if (e['event_type'] == 'access_attempt') e as Map,
+      ];
 
   Future<void> sendQuote({String? note}) async {
     await _api.post('/pro/jobs/$currentJobId/quotes', {

@@ -31,6 +31,8 @@ export type AdminPro = {
   skills: ProSkill[];
   sub_skills: string[];
   equipment: string[];
+  asked_visit_fee: number | null;
+  hourly_rate: number | null;
   areas: { id: string; city: string; area_name: string }[];
 };
 
@@ -54,6 +56,8 @@ export type ProJob = {
 };
 
 export type AdminProDetail = AdminPro & {
+  cnic_number: string | null;
+  date_of_birth: string | null;
   documents: ProDocument[];
   earnings_total: number;
   disputes: number;

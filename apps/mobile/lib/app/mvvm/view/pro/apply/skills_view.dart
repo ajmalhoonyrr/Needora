@@ -28,11 +28,13 @@ class SkillsView extends GetView<SkillsController> {
         ),
         const SectionTitle('Skills', top: 16),
         Obx(
-          () => ChipGroup(
-            options: SkillsController.allSkills,
-            selected: controller.selectedSkills,
-            onTap: controller.toggleSkill,
-          ),
+          () => controller.allSkills.isEmpty
+              ? const Text('Pick a category first', style: AppTextStyles.small)
+              : ChipGroup(
+                  options: controller.allSkills,
+                  selected: controller.selectedSkills,
+                  onTap: controller.toggleSkill,
+                ),
         ),
         const SectionTitle('Years of experience', top: 16),
         Obx(

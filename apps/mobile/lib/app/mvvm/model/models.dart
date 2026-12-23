@@ -63,6 +63,9 @@ class Professional {
   final String name;
   final String trade;
   final double rating;
+
+  /// New professionals have no reviews, 0.0 would look like a bad score.
+  String get ratingText => rating == 0 ? 'New' : rating.toStringAsFixed(1);
   final int reviews;
   final int jobs;
   final double? km;
@@ -79,6 +82,16 @@ class Professional {
   String get firstName => name.split(' ').first;
 
   String get distance => km == null ? 'Nearby' : '${km!.toStringAsFixed(1)} km';
+}
+
+/// A review other customers left, shown on the professional's profile.
+class PublicReview {
+  const PublicReview(this.name, this.stars, this.text, this.when);
+
+  final String name;
+  final int stars;
+  final String text;
+  final String when;
 }
 
 class QuoteLine {
@@ -110,7 +123,11 @@ class AppNotice {
     this.route,
     this.id,
     this.jobId,
+    this.ticketId,
   });
+
+  /// Set when support answered a ticket.
+  final String? ticketId;
 
   final String title;
   final String body;
@@ -196,6 +213,9 @@ class CustomerJob {
   String? quoteId;
   int? quoteTotalFromApi;
   String? arrivalCode;
+
+  /// True once GET /jobs/{id} filled this in, the list only has the basics.
+  bool detailed = false;
   bool arrived = false;
   List<String> actions = [];
   double? proLat;
@@ -361,6 +381,40 @@ class RequestDraft {
 
   /// Job created on the backend for this draft (the C-16 matches belong to it).
   String? jobId;
+
+  /// What "Save as draft" keeps on the phone.
+  Map<String, dynamic> toJson() => {
+        'description': description,
+        'language': language,
+        'photos': photos,
+        'voice': voiceNotes,
+        'video': video,
+        'answers': answers,
+        'note': note,
+        'category_id': categoryId,
+        'category': category,
+        'risky': risky,
+        'emergency': emergency,
+        'urgent': urgent,
+        'ai_result': aiResultId,
+        'slot': slot,
+      };
+
+  static RequestDraft fromJson(Map<String, dynamic> d) => RequestDraft()
+    ..description = d['description'] as String
+    ..language = d['language'] as String
+    ..photos.addAll(List<String>.from(d['photos'] as List))
+    ..voiceNotes.addAll(List<String>.from(d['voice'] as List))
+    ..video = d['video'] as String?
+    ..answers.addAll(Map<String, String>.from(d['answers'] as Map))
+    ..note = d['note'] as String
+    ..categoryId = d['category_id'] as String?
+    ..category = d['category'] as String
+    ..risky = d['risky'] as bool
+    ..emergency = d['emergency'] as bool
+    ..urgent = d['urgent'] as bool
+    ..aiResultId = d['ai_result'] as String?
+    ..slot = d['slot'] as String;
 }
 
 // Professional

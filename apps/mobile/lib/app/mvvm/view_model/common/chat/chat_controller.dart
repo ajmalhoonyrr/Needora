@@ -107,7 +107,7 @@ class ChatController extends GetxController {
 
   void openAttachment(ChatMessage m) {
     if (m.image == null) return;
-    Get.toNamed(AppRoutes.cAttachment, arguments: {'image': m.image, 'sender': m.mine ? 'You' : name, 'time': 'Today, ${m.time}'});
+    Get.toNamed(AppRoutes.cAttachment, arguments: {'image': m.image, 'sender': m.mine ? 'You' : name, 'time': m.time});
   }
 
   @override

@@ -6,6 +6,7 @@ import Chip from "@/components/ui/Chip";
 import CenterHero from "@/components/sections/CenterHero";
 import IconCards from "@/components/sections/IconCards";
 import FaqSection from "@/components/sections/FaqSection";
+import MoreQuestions from "@/components/sections/MoreQuestions";
 import CtaBanner from "@/components/sections/CtaBanner";
 import { articles, popularSlugs, topics } from "@/data/help";
 
@@ -66,7 +67,7 @@ function HelpSearch({ q, topic }: { q: string; topic: string }) {
         ) : (
           <section className="bg-canvas py-[72px] text-center">
             <div className="wrap">
-              <h2 className="font-display text-[28px] font-bold text-ink">No results for &quot;{q}&quot;</h2>
+              <h2 className="font-display text-[28px] font-bold text-ink">No help article for &quot;{q}&quot;</h2>
               <p className="mt-3 text-[15px] text-muted">
                 Try a different word, or{" "}
                 <Link href="/contact" className="font-semibold text-brand hover:underline">
@@ -77,6 +78,7 @@ function HelpSearch({ q, topic }: { q: string; topic: string }) {
             </div>
           </section>
         )}
+        {!activeTopic && <MoreQuestions q={q} />}
         {(q || activeTopic) && list.length > 0 && (
           <p className="bg-canvas pb-10 text-center text-sm">
             <Link href="/help#questions" className="font-semibold text-brand hover:underline">

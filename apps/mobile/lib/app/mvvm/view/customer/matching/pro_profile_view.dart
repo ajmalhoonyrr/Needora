@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
 import '../../../../custom_widgets/widgets.dart';
+import '../../../model/models.dart';
 import '../../../view_model/customer/matching/pro_profile_controller.dart';
 import 'widgets/pro_header.dart';
 
@@ -15,7 +16,7 @@ class ProProfileView extends GetView<ProProfileController> {
     return NPage(
       title: 'Professional profile',
       subtitle: 'Verified by Needora',
-      trailing: index == null ? null : HeaderPill('Match ${index + 1} of 3'),
+      trailing: index == null ? null : HeaderPill('Match ${index + 1} of ${controller.matchCount}'),
       bottom: ButtonPair(
         primary: Obx(
           () => PrimaryButton(
@@ -48,7 +49,7 @@ class ProProfileView extends GetView<ProProfileController> {
         const SizedBox(height: 6),
         Row(
           children: [
-            Expanded(child: _stat('${pro.rating}', 'Rating')),
+            Expanded(child: _stat(pro.ratingText, 'Rating')),
             const SizedBox(width: 12),
             Expanded(child: _stat('${pro.jobs}', 'Jobs done')),
             const SizedBox(width: 12),
@@ -64,7 +65,11 @@ class ProProfileView extends GetView<ProProfileController> {
           ),
         ),
         const SizedBox(height: 18),
-        _reviewCard(),
+        Obx(
+          () => controller.reviews.isEmpty
+              ? Text('No written reviews yet.', style: AppTextStyles.small)
+              : Column(children: [for (final r in controller.reviews.take(5)) _reviewCard(r)]),
+        ),
       ],
     );
   }
@@ -83,32 +88,31 @@ class ProProfileView extends GetView<ProProfileController> {
     );
   }
 
-  Widget _reviewCard() {
+  Widget _reviewCard(PublicReview review) {
     return NCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Avatar(image: AppImages.sana, size: 44, circle: true),
+              Avatar(name: review.name, size: 44, circle: true),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Sana R.', style: AppTextStyles.bodyStrong),
-                    Text('2 weeks ago', style: AppTextStyles.caption),
+                    Text(review.name, style: AppTextStyles.bodyStrong),
+                    Text(review.when, style: AppTextStyles.caption),
                   ],
                 ),
               ),
-              const StarRow(count: 5),
+              StarRow(count: review.stars),
             ],
           ),
-          const SizedBox(height: 12),
-          Text(
-            'Arrived on time, fixed the kitchen leak in under an hour and cleaned up properly. Would book again.',
-            style: AppTextStyles.small.copyWith(fontSize: 14),
-          ),
+          if (review.text.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text(review.text, style: AppTextStyles.small.copyWith(fontSize: 14)),
+          ],
         ],
       ),
     );

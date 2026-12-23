@@ -17,7 +17,7 @@ class ArrivalView extends GetView<ArrivalController> {
       body: [
         const StepTimeline(
           steps: [
-            TimelineStep('Arrived on site', 'Location verified', StepStatus.done),
+            TimelineStep('Arrived on site', 'Confirmed', StepStatus.done),
             TimelineStep('Inspection', 'In progress', StepStatus.current),
             TimelineStep('Quote', 'Next', StepStatus.pending),
           ],

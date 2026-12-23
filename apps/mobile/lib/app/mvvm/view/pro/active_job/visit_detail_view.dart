@@ -28,7 +28,7 @@ class VisitDetailView extends GetView<VisitDetailController> {
         Obx(() => StepTimeline(steps: controller.steps)),
         const SizedBox(height: 14),
         InfoBanner(
-          text: 'Proposed: ${Fmt.rs(controller.fee)} inspection fee, recorded once per visit.',
+          text: '${Fmt.rs(controller.fee)} inspection fee, recorded once per visit.',
           tone: Tone.orange,
           icon: Icons.info_outline_rounded,
         ),

@@ -51,7 +51,10 @@ class ProDashboardController extends GetxController {
   int get pendingCount => (_dash['pending_payments'] ?? 0) as int;
   int get activeCount => (_dash['active_jobs'] ?? 0) as int;
   bool get hasActiveJob => activeCount > 0;
-  String get ratingText => 'Rating ${(_dash['rating'] ?? 0)}';
+  String get ratingText {
+    final rating = (_dash['rating'] ?? 0) as num;
+    return rating == 0 ? 'No ratings yet' : 'Rating ${rating.toStringAsFixed(1)}';
+  }
 
   /// Small line under the Active job count, follows the job stage.
   String get activeCaption {

@@ -14,9 +14,9 @@ class BriefController extends GetxController {
 
   final CustomerRepository _repo;
 
-  static const quickSlots = ['Today, 4 PM', 'Tomorrow, 10 AM', 'Tomorrow, 2 PM'];
+  final quickSlots = CategoryRouter.upcoming(['Today, 4 PM', 'Tomorrow, 10 AM', 'Tomorrow, 2 PM']);
   // other times than the three chips, otherwise the sheet just repeats them
-  static const moreSlots = ['Today, 6 PM', 'Tomorrow, 5 PM', 'Day after, 11 AM', 'Day after, 3 PM'];
+  final moreSlots = CategoryRouter.upcoming(['Today, 6 PM', 'Tomorrow, 5 PM', 'Day after, 11 AM', 'Day after, 3 PM']);
 
   final slot = 0.obs;
   final creating = false.obs;
@@ -96,6 +96,7 @@ class BriefController extends GetxController {
           aiResultId: draft.aiResultId,
         );
         draft.jobId = job.id;
+        _repo.forgetDraft();
       } on ApiException catch (e) {
         creating.value = false;
         AppToast.show(e.message, error: true);
@@ -106,9 +107,10 @@ class BriefController extends GetxController {
     Get.toNamed(AppRoutes.cMatches, arguments: {'jobId': draft.jobId});
   }
 
-  void saveDraft() {
+  Future<void> saveDraft() async {
     draft.slot = selectedSlot;
-    AppToast.show('Request saved as draft');
+    await _repo.saveDraft();
+    AppToast.show('Draft saved. Tap Start a report to continue it.');
     Get.offAllNamed(AppRoutes.cShell);
   }
 }

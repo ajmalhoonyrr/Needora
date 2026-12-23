@@ -1,212 +1,3 @@
-/c/home  (36 targets)
-  NOTHING [icon:f7f5 / Home]
-  NOTHING [icon:f7f5 / Home]
-/p/home  (26 targets)
-/chat  (6 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/onboarding  (11 targets)
-  NOTHING [English]
-  NOTHING [English]
-/c/phone  (5 targets)
-/c/otp  (6 targets)
-/c/profile-setup  (9 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [icon:f006c / FULL NAME]
-/c/location  (8 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [icon:f107 / SAVED AS]
-/c/consent  (16 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/report  (14 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [icon:f120]
-  NOTHING [English]
-  NOTHING [English]
-/c/camera  (13 targets)
-  NOTHING [icon:f647]
-  NOTHING [icon:f647]
-  NOTHING [Choose from gallery]
-  NOTHING [Photo]
-  NOTHING [icon:f29d]
-/c/ai-processing  (3 targets)
-/c/questions  (17 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/assessment  (7 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [icon:e0b7 / Edit details]
-  NOTHING [icon:e0b7 / Edit details]
-  NOTHING [icon:e0b7 / Edit details]
-/c/safety-alert  (13 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/brief  (15 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [Today, 4 PM]
-  NOTHING [Today, 4 PM]
-/c/catalogue  (6 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/service  (9 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/project-scope  (16 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/inspection  (12 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [Tomorrow, 10 AM]
-  NOTHING [Tomorrow, 10 AM]
-/c/waitlist  (11 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [Browse other services]
-  NOTHING [Browse other services]
-  NOTHING [Browse other services]
-/c/quote  (7 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/matches  (2 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/pro-profile  (7 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/request-sent  (7 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/tracking  (9 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/attachment  (7 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [icon:f62f / Back to chat]
-  NOTHING [icon:f62f / Back to chat]
-/c/reschedule  (15 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [Tomorrow, 10 AM]
-  NOTHING [Tomorrow, 10 AM]
-  NOTHING [Keep current time]
-  NOTHING [Keep current time]
-  NOTHING [Keep current time]
-/c/cancel  (15 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [Found another solution]
-  NOTHING [Found another solution]
-  NOTHING [Keep request]
-  NOTHING [Keep request]
-  NOTHING [Keep request]
-/c/emergency  (12 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/quote-changes  (12 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/completion  (7 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/payment  (10 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [icon:f266 / Cash on completion / Pay the professional directly]
-  NOTHING [icon:f266 / Cash on completion / Pay the professional directly]
-/c/gateway  (12 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [icon:f67c / Debit or credit card / Coming soon]
-  NOTHING [icon:f67c / Debit or credit card / Coming soon]
-  NOTHING [icon:f888 / Continue to secure gateway]
-  NOTHING [icon:f888 / Continue to secure gateway]
-/c/receipt  (7 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/payments  (6 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/rating  (35 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/dispute  (17 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [Quality below expectation]
-  NOTHING [Quality below expectation]
-  NOTHING [Cancel]
-  NOTHING [Cancel]
-  NOTHING [Cancel]
-/c/job-record  (7 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/visit-history  (8 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [All]
-  NOTHING [All]
-/c/saved-pros  (4 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/addresses  (4 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/address-edit  (11 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/notification-prefs  (14 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/edit-profile  (11 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [icon:ef1a / MOBILE]
-/c/privacy  (12 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [Switch]
-  NOTHING [GestureDetector]
-/c/leave  (11 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [icon:f888 / Deactivate temporarily / Hide your account. Reactivate anytime.]
-  NOTHING [icon:f888 / Deactivate temporarily / Hide your account. Reactivate anytime.]
-  NOTHING [Keep my account]
-  NOTHING [Keep my account]
-  NOTHING [Keep my account]
-/c/help  (16 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/help-centre  (26 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/new-ticket  (17 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [Booking]
-  NOTHING [Booking]
-  NOTHING [icon:ee48 / Attach screenshot / Optional, up to 3 files]
-/c/ticket  (4 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/c/legal  (12 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [Terms]
-  NOTHING [Terms]
-/p/welcome  (11 targets)
-  NOTHING [English]
-  NOTHING [English]
 /p/apply/personal  (18 targets)
   NOTHING [icon:f63a]
   NOTHING [icon:f63a]
@@ -222,7 +13,7 @@
   NOTHING [5 Pricing]
   NOTHING [6 Payout]
   NOTHING [6 Payout]
-/p/apply/skills  (66 targets)
+/p/apply/skills  (56 targets)
   NOTHING [icon:f63a]
   NOTHING [icon:f63a]
   NOTHING [2 Skills]
@@ -260,14 +51,14 @@
   NOTHING [6 Payout]
   NOTHING [Bike]
   NOTHING [Bike]
-/p/apply/pricing  (22 targets)
+/p/apply/pricing  (25 targets)
   NOTHING [icon:f63a]
   NOTHING [icon:f63a]
   NOTHING [5 Pricing]
   NOTHING [5 Pricing]
   NOTHING [6 Payout]
   NOTHING [6 Payout]
-/p/apply/payout  (20 targets)
+/p/apply/payout  (21 targets)
   NOTHING [icon:f63a]
   NOTHING [icon:f63a]
   NOTHING [6 Payout]
@@ -308,69 +99,5 @@
   NOTHING [icon:f63a]
   NOTHING [icon:f63a]
 /p/change-order  (6 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/p/completion  (8 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [icon:f266 / Cash received / Collect from customer]
-  NOTHING [icon:f266 / Cash received / Collect from customer]
-/p/cancel-job  (13 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [icon:f05f4 / Emergency / Personal emergency]
-  NOTHING [icon:f05f4 / Emergency / Personal emergency]
-/p/site-issue  (7 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/p/safety  (15 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [icon:f02a0 / If anyone is in danger, call emergency services first. Tap to call Rescue 1122.]
-  NOTHING [icon:f02a0 / Unsafe site / Hazard on site]
-/p/dispute  (9 targets)
-/p/trust  (7 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/p/availability  (12 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/p/reviews  (6 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/p/messages  (11 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [Chats]
-  NOTHING [Chats]
-/p/payout-method  (10 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [icon:f67c / Bank account / IBAN transfer]
-  NOTHING [icon:f67c / Bank account / IBAN transfer]
-/p/payout-request  (8 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/p/transaction  (2 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/p/inbox  (39 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-  NOTHING [All]
-  NOTHING [All]
-/p/notification-prefs  (10 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/p/security  (15 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/p/help  (10 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/p/reverify  (9 targets)
-  NOTHING [icon:f63a]
-  NOTHING [icon:f63a]
-/p/coverage  (20 targets)
   NOTHING [icon:f63a]
   NOTHING [icon:f63a]

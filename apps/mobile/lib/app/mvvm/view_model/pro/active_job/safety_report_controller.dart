@@ -43,11 +43,20 @@ class SafetyReportController extends GetxController {
   Future<void> stopWork() async {
     final ok = await AppDialogs.confirm(
       title: 'Confirm this action?',
-      message: 'This will update the job and notify the other party. You can review it later in job history.',
+      message: 'Needora operations will be told that you stopped work on this job for safety.',
       confirmText: 'Confirm',
       cancelText: 'Not now',
     );
     if (!ok) return;
+    final pro = Get.find<ProRepository>();
+    final details = detailsCtrl.text.trim();
+    try {
+      await pro.sendTicket('Safety', 'Work stopped for safety',
+          details.isEmpty ? 'The professional stopped work because the site is not safe.' : details, jobId: pro.currentJobId);
+    } on ApiException catch (e) {
+      AppToast.show(e.message, error: true);
+      return;
+    }
     Get.offAllNamed(AppRoutes.pShell, arguments: {'tab': 0});
     AppToast.show('Work stopped. Needora operations have been told.');
   }

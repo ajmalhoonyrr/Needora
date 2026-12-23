@@ -23,7 +23,7 @@ class DocumentsView extends GetView<DocumentsController> {
             icon: Icons.credit_card_outlined,
             tone: Tone.green,
             done: controller.cnicUploaded.value,
-            doneText: 'Uploaded · clear',
+            doneText: 'Uploaded',
             pendingText: 'Front and back photo',
             action: 'Upload',
             actionColor: AppColors.blue,

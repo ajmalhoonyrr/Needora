@@ -25,7 +25,7 @@ class EmergencyView extends GetView<EmergencyController> {
       body: [
         _row('Call Rescue 1122', 'National emergency service', Icons.call_outlined, Tone.red, controller.callRescue),
         _row('Call Police 15', 'Report a safety threat', Icons.shield_outlined, Tone.red, controller.callPolice),
-        _row('Alert Needora support', 'Our team responds immediately', Icons.support_agent_rounded, Tone.orange,
+        _row('Alert Needora support', 'Sends a safety ticket to our team', Icons.support_agent_rounded, Tone.orange,
             controller.alertSupport),
         _row('Share live location', 'Send to a trusted contact', Icons.location_on_outlined, Tone.blue,
             controller.shareLocation),

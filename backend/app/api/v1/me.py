@@ -157,7 +157,7 @@ def join_waitlist(body: WaitlistIn, user: Profile = Depends(current_user), db: S
         raise not_found("Service")
     if body.category_slug not in my_waitlist(user, db)["items"]:
         db.add(WebsiteLead(kind="waitlist", name=user.full_name or "Customer", phone=user.phone, city=user.city, category=body.category_slug))
-        queue_event(db, [], "lead.new", kind="waitlist")
+        queue_event(db, [], "website_lead.new", kind="waitlist")
         db.commit()
     return {"ok": True}
 

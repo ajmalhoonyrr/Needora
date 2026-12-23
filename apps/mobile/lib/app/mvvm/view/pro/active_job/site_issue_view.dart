@@ -13,7 +13,7 @@ class SiteIssueView extends GetView<SiteIssueController> {
       title: 'Site Access Issue',
       subtitle: 'Customer not available at the location',
       bottom: ButtonPair(
-        primary: PrimaryButton(label: 'Record attempt', onTap: controller.recordAttempt),
+        primary: Obx(() => PrimaryButton(label: 'Record attempt', loading: controller.saving.value, onTap: controller.recordAttempt)),
         secondary: SecondaryButton(label: 'Call or chat', onTap: controller.callOrChat),
       ),
       body: [
@@ -27,7 +27,7 @@ class SiteIssueView extends GetView<SiteIssueController> {
         ),
         const SizedBox(height: 14),
         const InfoBanner(
-          text: 'Proposed: wait up to 15 minutes for the customer.',
+          text: 'Wait up to 15 minutes for the customer.',
           tone: Tone.orange,
           icon: Icons.info_outline_rounded,
         ),

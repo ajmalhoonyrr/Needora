@@ -130,6 +130,11 @@ class ActiveJobController extends GetxController {
   }
 
   Future<void> callCustomer() async {
+    if (!AppContacts.canCall) {
+      AppToast.show('Calling is not available yet. Send a message instead.');
+      openChat();
+      return;
+    }
     final ok = await AppDialogs.confirm(
       title: 'Call customer?',
       message: 'Calls go through a Needora relay number so both numbers stay private.',

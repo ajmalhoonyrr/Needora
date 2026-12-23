@@ -43,7 +43,7 @@ class PricingView extends GetView<PricingController> {
         ),
         const SizedBox(height: 16),
         const InfoBanner(
-          text: 'Proposed rates. Final fee rules are confirmed by Needora.',
+          text: 'Our team checks these rates with your application.',
           tone: Tone.orange,
           icon: Icons.info_outline_rounded,
         ),

@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { PageHeader, ButtonLink, Card, DataTable, Pill, KeyValues, InfoNote, Split } from "@/components/admin/ui";
-import { ConfirmAction } from "@/components/admin/interactive";
 import { api, rupees, shortDate, useAdminData, ApiError } from "@/lib/admin-api";
 import { stateTone, categoryState, type ApiCategory } from "@/data/admin-catalogue";
 import type { AuditEntry } from "@/data/admin-staff";
+import AddCategory from "./_components/AddCategory";
 import CatalogueFooter from "./_components/CatalogueFooter";
 import LoadNote from "../staff/_components/LoadNote";
 import { useCategories } from "./_components/useCategory";
@@ -63,17 +63,7 @@ export default function CataloguePage() {
       <PageHeader
         title="Service Catalogue"
         text="Categories, subcategories and services"
-        actions={
-          <ConfirmAction
-            label="Add category"
-            variant="primary"
-            title="Request a new category"
-            text="New top-level categories need Super Admin approval. Describe the category and why it is needed."
-            confirmLabel="Send request"
-            done="Request sent to Super Admin"
-            onConfirm={(reason) => api("/admin/categories/requests", { body: { note: reason } })}
-          />
-        }
+        actions={<AddCategory />}
       />
 
       <Split

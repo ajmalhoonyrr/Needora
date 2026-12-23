@@ -198,13 +198,18 @@ class ToggleRow extends StatelessWidget {
       padding: padding,
       child: Row(
         children: [
+          // the text works like the switch, it is the bigger target
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: AppTextStyles.bodyStrong),
-                if (subtitle != null) ...[const SizedBox(height: 2), Text(subtitle!, style: AppTextStyles.small)],
-              ],
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onChanged == null ? null : () => onChanged!(!value),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: AppTextStyles.bodyStrong),
+                  if (subtitle != null) ...[const SizedBox(height: 2), Text(subtitle!, style: AppTextStyles.small)],
+                ],
+              ),
             ),
           ),
           const SizedBox(width: 12),

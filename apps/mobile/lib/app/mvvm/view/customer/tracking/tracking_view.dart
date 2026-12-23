@@ -10,22 +10,21 @@ class TrackingView extends GetView<TrackingController> {
 
   @override
   Widget build(BuildContext context) {
-    final first = controller.first;
     return Obx(
       () => NPage(
         title: controller.title,
         subtitle: controller.subtitle,
         trailing: controller.job.isActive ? HeaderPill('Options', onTap: controller.openOptions) : null,
         bottom: ButtonPair(
-          primary: PrimaryButton(label: 'Chat with $first', icon: Icons.chat_bubble_outline_rounded, onTap: controller.chat),
-          secondary: SecondaryButton(label: 'Call $first', icon: Icons.call_outlined, onTap: controller.call),
+          primary: PrimaryButton(label: 'Chat with ${controller.first}', icon: Icons.chat_bubble_outline_rounded, onTap: controller.chat),
+          secondary: SecondaryButton(label: 'Call ${controller.first}', icon: Icons.call_outlined, onTap: controller.call),
         ),
         body: [
           MapPreview(mode: MapMode.route, chip: controller.mapChip, chipIcon: Icons.schedule_rounded, height: 200),
           const SizedBox(height: 14),
           _proCard(),
           const SizedBox(height: 14),
-          ..._statusBanner(first),
+          ..._statusBanner(controller.first),
           StepTimeline(steps: controller.steps),
         ],
       ),
@@ -52,7 +51,7 @@ class TrackingView extends GetView<TrackingController> {
                   children: [
                     const Icon(Icons.star_outline_rounded, size: 16, color: AppColors.orange),
                     const SizedBox(width: 4),
-                    Text('${pro.rating}', style: AppTextStyles.caption.copyWith(color: AppColors.navy, fontWeight: FontWeight.w600)),
+                    Text(pro.ratingText, style: AppTextStyles.caption.copyWith(color: AppColors.navy, fontWeight: FontWeight.w600)),
                   ],
                 ),
               ],

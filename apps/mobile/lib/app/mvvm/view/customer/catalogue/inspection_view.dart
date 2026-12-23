@@ -29,7 +29,7 @@ class InspectionView extends GetView<InspectionController> {
         const SectionTitle('Choose a time'),
         Obx(
           () => ChipGroup(
-            options: InspectionController.slots,
+            options: controller.slots,
             selected: {controller.slot.value},
             onTap: (i) => controller.slot.value = i,
           ),

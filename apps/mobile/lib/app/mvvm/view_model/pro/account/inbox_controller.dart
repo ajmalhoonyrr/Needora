@@ -48,7 +48,10 @@ class InboxController extends GetxController {
     }
     final jobId = (data['data'] as Map?)?['job_id'] as String?;
     final kind = data['kind'];
-    if (n.route != null) {
+    final ticketId = (data['data'] as Map?)?['ticket_id'];
+    if (ticketId != null) {
+      Get.toNamed(AppRoutes.cTicket, arguments: {'ticketId': ticketId});
+    } else if (n.route != null) {
       Get.toNamed(n.route!, arguments: {'jobId': jobId});
     } else if (kind == 'lead') {
       Get.offAllNamed(AppRoutes.pShell, arguments: {'tab': 1});

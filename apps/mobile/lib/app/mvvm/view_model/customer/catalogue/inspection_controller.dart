@@ -13,12 +13,12 @@ class InspectionController extends GetxController {
 
   final CustomerRepository _repo;
 
-  static const slots = ['Today, 5 PM', 'Tomorrow, 10 AM', 'Tomorrow, 3 PM', 'Sat, 11 AM'];
+  final slots = CategoryRouter.upcoming(['Today, 5 PM', 'Tomorrow, 10 AM', 'Tomorrow, 3 PM', 'Sat, 11 AM']);
 
   late final ServiceCategory category;
   late final String scope;
 
-  final slot = 1.obs;
+  late final slot = slots.indexOf('Tomorrow, 10 AM').obs;
   final confirming = false.obs;
 
   int get visitFee => category.visitFee;

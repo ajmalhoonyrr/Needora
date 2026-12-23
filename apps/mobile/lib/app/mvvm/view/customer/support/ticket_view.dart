@@ -14,9 +14,19 @@ class TicketView extends GetView<TicketController> {
     return NPage(
       title: 'Ticket ${t.number}',
       subtitle: t.subject,
-      bottom: PrimaryButton(label: 'Reply to support', icon: Icons.chat_bubble_outline_rounded, onTap: _openReply),
+      bottom: Obx(
+        () => controller.closed
+            ? PrimaryButton(label: 'Create new ticket', icon: Icons.add_rounded, onTap: controller.newTicket)
+            : PrimaryButton(label: 'Reply to support', icon: Icons.chat_bubble_outline_rounded, onTap: _openReply),
+      ),
       body: [
-        DetailRows(rows: [('Category', t.category), ('Created', t.created), ('Status', t.status)], emphasizeLast: true),
+        Obx(() {
+          final t = controller.ticket;
+          return DetailRows(
+            rows: [('Category', t.category), ('Created', t.created), ('Status', t.status)],
+            emphasizeLast: true,
+          );
+        }),
         if (controller.screenshots.isNotEmpty) ...[
           const SizedBox(height: 14),
           PhotoGrid(
@@ -27,6 +37,13 @@ class TicketView extends GetView<TicketController> {
           ),
         ],
         const SizedBox(height: 14),
+        Obx(
+          () => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [for (final m in controller.messages) _message(m)],
+          ),
+        ),
+        const SizedBox(height: 6),
         Obx(
           () => StepTimeline(steps: [
             TimelineStep('Ticket submitted', t.created, StepStatus.done),
@@ -43,6 +60,32 @@ class TicketView extends GetView<TicketController> {
           ]),
         ),
       ],
+    );
+  }
+
+  Widget _message(Map m) {
+    final staff = m['from_staff'] == true;
+    final photos = controller.photosOf(m);
+    return Container(
+      margin: EdgeInsets.only(bottom: 10, left: staff ? 0 : 36, right: staff ? 36 : 0),
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+      decoration: BoxDecoration(
+        color: staff ? const Color(0xFFF1F4F8) : AppColors.blueTint,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('${staff ? 'Needora support' : 'You'} · ${controller.timeOf(m)}', style: AppTextStyles.caption),
+          const SizedBox(height: 4),
+          Text('${m['body']}', style: AppTextStyles.body),
+          // right after sending, the photos above are already the same ones
+          if (photos.isNotEmpty && controller.screenshots.isEmpty) ...[
+            const SizedBox(height: 8),
+            PhotoGrid(images: photos, max: photos.length, height: 80, onAdd: () {}),
+          ],
+        ],
+      ),
     );
   }
 

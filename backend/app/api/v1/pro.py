@@ -1,7 +1,7 @@
 """Professional side: application, profile, leads, active jobs, earnings."""
 
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, Header, Query
 from sqlalchemy import func, select
@@ -62,6 +62,8 @@ def _id(value: str) -> uuid.UUID:
 @router.get("/me")
 def me(pro: ProfessionalProfile = Depends(current_pro), db: Session = Depends(get_db)):
     data = pro_view(pro, db)
+    data["cnic_number"] = pro.cnic_number
+    data["date_of_birth"] = pro.date_of_birth.isoformat() if pro.date_of_birth else None
     docs = db.scalars(select(ProfessionalDocument).where(ProfessionalDocument.professional_id == pro.id)).all()
     data["documents"] = [{"id": str(d.id), "document_type": d.document_type, "review_status": d.review_status,
                           "review_note": d.review_note, "created_at": iso(d.created_at)} for d in docs]
@@ -180,6 +182,12 @@ def update_me(body: ProUpdate, pro: ProfessionalProfile = Depends(current_pro), 
         if not code:
             raise ApiError(400, "CODE_REQUIRED", "Confirm this change with the code sent to your number.")
         check_otp(db, pro.user.phone, code)
+    if any(changes.get(k) and getattr(pro, k) and changes[k] != getattr(pro, k) for k in ("cnic_number", "date_of_birth")) and approved:
+        raise conflict("ALREADY_VERIFIED", "Your identity is already verified. Contact support to correct it.")
+    born = changes.get("date_of_birth")
+    today = date.today()
+    if born and today.year - born.year - ((today.month, today.day) < (born.month, born.day)) < 18:
+        raise ApiError(400, "TOO_YOUNG", "You must be at least 18 years old to work on Needora.")
     if changes.get("is_online") and pro.verification_status != ProStatus.APPROVED:
         raise forbidden("You can go online after your account is verified.")
     for key, value in changes.items():
@@ -377,6 +385,15 @@ def depart(job_id: str, pro: ProfessionalProfile = Depends(current_pro), db: Ses
 def arrive(job_id: str, body: ArriveIn, pro: ProfessionalProfile = Depends(current_pro), db: Session = Depends(get_db)):
     j = _my_job(db, job_id, pro)
     work.arrive(db, j, pro, body.code)
+    db.commit()
+    return _job(db, j, pro)
+
+
+@router.post("/jobs/{job_id}/access-attempt")
+def access_attempt(job_id: str, body: ReasonIn, pro: ProfessionalProfile = Depends(current_pro), db: Session = Depends(get_db)):
+    """The pro is at the address but nobody answers."""
+    j = _my_job(db, job_id, pro)
+    work.access_attempt(db, j, pro, body.reason.strip())
     db.commit()
     return _job(db, j, pro)
 

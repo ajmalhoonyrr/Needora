@@ -24,7 +24,7 @@ class TrustScoreController extends GetxController {
 
   String get completion => _percent(_done, _done + cancelled);
   String get response => _percent(answered, _received);
-  String get rating => '${_repo.rating.value}';
+  String get rating => _repo.rating.value == 0 ? '-' : _repo.rating.value.toStringAsFixed(1);
   String get cancelRate => _percent(cancelled, _done + cancelled);
 
   String get label {

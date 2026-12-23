@@ -4,6 +4,7 @@ import '../../../../config/app_contacts.dart';
 import '../../../../config/material.dart';
 import '../../../../custom_widgets/dialogs.dart';
 import '../../../../repository/customer_repository.dart';
+import '../../../../services/api_client.dart';
 import '../../../../services/device_service.dart';
 
 /// C-52 Emergency help. Calls open the real dialer, location and SOS are
@@ -43,14 +44,35 @@ class EmergencyController extends GetxController {
     if (ok) await DeviceService.call(AppContacts.police);
   }
 
+  String get _jobCode => jobId.isEmpty ? '' : _repo.job(jobId).code;
+
+  /// Safety ticket on this job, operations see it in the admin panel.
+  Future<bool> _tellNeedora(String text) async {
+    try {
+      await _repo.createTicket(
+        category: 'Safety',
+        subject: 'Emergency help needed',
+        description: text,
+        jobId: jobId.isEmpty ? null : jobId,
+      );
+      return true;
+    } on ApiException catch (e) {
+      AppToast.show(e.message, error: true);
+      return false;
+    }
+  }
+
   Future<void> alertSupport() async {
     final ok = await _ask(
-      title: 'Call Needora support?',
-      message: 'Our safety team will see your job $jobId and help you right away.',
-      confirmText: 'Call support',
+      title: 'Alert Needora support?',
+      message: 'Our safety team gets an alert with your job. In danger, call 1122 or 15 first.',
+      confirmText: 'Send alert',
       icon: Icons.support_agent_rounded,
     );
-    if (ok) await DeviceService.call(AppContacts.support);
+    if (!ok) return;
+    if (await _tellNeedora('The customer asked for safety help from the emergency screen.')) {
+      AppToast.show('Needora support has been alerted');
+    }
   }
 
   Future<void> shareLocation() async {
@@ -64,7 +86,7 @@ class EmergencyController extends GetxController {
     final link = await _mapsLink();
     if (link == null) return;
     await DeviceService.shareText(
-      'My current location (Needora job $jobId): $link',
+      'My current location (Needora job $_jobCode): $link',
       subject: 'My location',
     );
   }
@@ -77,10 +99,12 @@ class EmergencyController extends GetxController {
       kind: DialogKind.danger,
     );
     if (!ok) return;
+    // no GPS must not stop the SOS, the job already has the address
     final link = await _mapsLink();
-    if (link == null) return;
+    final where = link == null ? '' : ' My location: $link';
+    await _tellNeedora('SOS sent by the customer.$where');
     await DeviceService.shareText(
-      'SOS - I need help. Needora job $jobId. My location: $link',
+      'SOS - I need help. Needora job $_jobCode.$where',
       subject: 'SOS from Needora',
     );
   }

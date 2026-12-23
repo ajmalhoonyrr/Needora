@@ -50,7 +50,7 @@ class VisitDetailController extends GetxController {
     }
     final quoted = _pro.workQuotes.isNotEmpty;
     return [
-      const TimelineStep('Arrived', 'Location verified', StepStatus.done),
+      const TimelineStep('Arrived', 'Confirmed', StepStatus.done),
       TimelineStep('Inspection', quoted ? 'Done' : 'In progress', quoted ? StepStatus.done : StepStatus.current),
       TimelineStep('Fee recorded', Fmt.rs(fee), StepStatus.done),
     ];

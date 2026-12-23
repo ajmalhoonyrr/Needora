@@ -34,6 +34,35 @@ DEFAULT_SETTINGS = {
     "min_payout_amount": 1000,
 }
 
+# smallest and largest value the admin can save for the number settings
+NUMBER_LIMITS = {
+    "matching_radius_km": (1, 50),
+    "matching_max_offers": (1, 10),
+    "lead_response_minutes": (1, 120),
+    "quote_valid_hours": (1, 168),
+    "platform_fee_percent": (0, 50),
+    "max_photos_per_job": (1, 10),
+    "max_upload_mb": (1, 25),
+    "dispute_window_hours": (1, 720),
+    "ai_daily_user_limit": (1, 100),
+    "min_payout_amount": (0, 100000),
+}
+
+
+def setting_problem(key: str, value) -> str | None:
+    """Why this value can not be saved, or None when it is fine."""
+    if key in NUMBER_LIMITS:
+        low, high = NUMBER_LIMITS[key]
+        if isinstance(value, bool) or not low <= value <= high:
+            return f"{key.replace('_', ' ').capitalize()} must be between {low} and {high}."
+    if key == "matching_weights":
+        parts = [value.get(k) for k in ("distance", "trust", "response", "category")]
+        if any(isinstance(p, bool) or not isinstance(p, (int, float)) or p < 0 for p in parts) or sum(parts) != 100:
+            return "The four matching weights must add up to 100."
+    if key == "support_email" and value and ("@" not in value or " " in value):
+        return "Enter a valid support email."
+    return None
+
 
 def get_setting(db: Session, key: str):
     row = db.get(PlatformSetting, key)

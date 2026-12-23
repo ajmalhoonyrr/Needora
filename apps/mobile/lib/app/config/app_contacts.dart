@@ -1,6 +1,6 @@
 /// Phone numbers the app dials. Rescue and police are the real Pakistan
-/// numbers. The Needora lines are placeholders until the call relay and the
-/// support desk are set up; change them here and every screen follows.
+/// numbers. The two Needora lines stay empty until they really exist, the app
+/// then opens the chat or a support ticket instead of dialling a stranger.
 class AppContacts {
   AppContacts._();
 
@@ -8,8 +8,10 @@ class AppContacts {
   static const police = '15';
 
   /// Masked number used for customer <-> professional calls (relay).
-  static const callRelay = '+923000000000';
+  static const callRelay = '';
+
+  static bool get canCall => callRelay.isNotEmpty;
 
   /// Needora support / operations desk.
-  static const support = '+923000000001';
+  static const support = '';
 }

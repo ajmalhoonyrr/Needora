@@ -55,7 +55,7 @@ class MatchesView extends GetView<MatchesController> {
                       alignment: PlaceholderAlignment.middle,
                       child: Icon(Icons.star_rounded, size: 15, color: AppColors.muted),
                     ),
-                    TextSpan(text: ' ${pro.rating} · ${pro.jobs} jobs · ${pro.distance}'),
+                    TextSpan(text: ' ${pro.ratingText} · ${pro.jobs} jobs · ${pro.distance}'),
                   ]),
                   style: AppTextStyles.small,
                 ),

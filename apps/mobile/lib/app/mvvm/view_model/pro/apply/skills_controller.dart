@@ -14,7 +14,12 @@ class SkillsController extends GetxController {
 
   /// Category names from GET /categories.
   List<String> get allCategories => [for (final c in _pro.catalogue) c['name'] as String];
-  static const allSkills = ['Leak repair', 'Geyser fitting', 'Wiring', 'Fan install', 'Tile work'];
+  /// Services inside the picked categories, e.g. "Drain unblock" for plumbing.
+  List<String> get allSkills => [
+        for (final c in _pro.catalogue)
+          if (categories.contains(c['name']))
+            for (final s in (c['subcategories'] as List? ?? const [])) s['name'] as String,
+      ];
   static const experience = ['0-1', '1-3', '3-5', '5+'];
 
   final bioCtrl = TextEditingController();
@@ -79,7 +84,9 @@ class SkillsController extends GetxController {
       AppToast.show('Pick at least one service category', error: true);
       return;
     }
-    if (skills.isEmpty) {
+    final offered = allSkills;
+    skills.removeWhere((s) => offered.isNotEmpty && !offered.contains(s));
+    if (skills.isEmpty && offered.isNotEmpty) {
       AppToast.show('Pick at least one skill', error: true);
       return;
     }

@@ -21,7 +21,7 @@ class CancelJobController extends GetxController {
   Future<void> requestCancellation() async {
     final ok = await AppDialogs.confirm(
       title: 'Cancel this job?',
-      message: 'Proposed: free to cancel before you set off; late cancellations lower your trust score.',
+      message: 'It is free to cancel before you set off. Late cancellations lower your trust score.',
       confirmText: 'Yes, cancel job',
       cancelText: 'Keep job',
       kind: DialogKind.danger,
@@ -58,7 +58,12 @@ class CancelJobController extends GetxController {
       actionText: 'Continue',
     );
     if (picked == 0) {
-      await DeviceService.call(AppContacts.support);
+      if (AppContacts.support.isEmpty) {
+        AppToast.show('The support line is not open yet. Create a ticket and we will reply in the app.');
+        Get.toNamed(AppRoutes.pHelp);
+      } else {
+        await DeviceService.call(AppContacts.support);
+      }
     } else if (picked == 1) {
       Get.toNamed(AppRoutes.pHelp);
     }

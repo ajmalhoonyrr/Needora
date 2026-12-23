@@ -1,7 +1,7 @@
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 
-from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy import JSON, Boolean, Date, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, IdMixin, TimeMixin, utcnow
@@ -34,6 +34,11 @@ class ProfessionalProfile(IdMixin, TimeMixin, Base):
     payout_method: Mapped[dict] = mapped_column(JSON, default=dict)
     sub_skills: Mapped[list] = mapped_column(JSON, default=list)
     equipment: Mapped[list] = mapped_column(JSON, default=list)
+    # checked against the CNIC photo, only staff and the pro himself see them
+    cnic_number: Mapped[str | None] = mapped_column(String(15))
+    date_of_birth: Mapped[date | None] = mapped_column(Date)
+    asked_visit_fee: Mapped[int | None] = mapped_column(Integer)
+    hourly_rate: Mapped[int | None] = mapped_column(Integer)
 
     rating_avg: Mapped[float] = mapped_column(Float, default=0)
     rating_count: Mapped[int] = mapped_column(Integer, default=0)
