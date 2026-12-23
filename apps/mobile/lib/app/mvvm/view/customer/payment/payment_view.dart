@@ -27,8 +27,10 @@ class PaymentView extends GetView<PaymentController> {
         Obx(
           () => Column(
             children: [
-              _option(0, 'Debit or credit card', 'Coming soon', Icons.credit_card_rounded, Tone.blue),
-              _option(1, 'Mobile wallet', 'JazzCash or Easypaisa, coming soon', Icons.account_balance_wallet_outlined, Tone.green),
+              if (controller.online.value) ...[
+                _option(0, 'Debit or credit card', 'Pay on the gateway page', Icons.credit_card_rounded, Tone.blue),
+                _option(1, 'Mobile wallet', 'JazzCash or Easypaisa', Icons.account_balance_wallet_outlined, Tone.green),
+              ],
               _option(2, 'Cash on completion', 'Pay the professional directly', Icons.payments_outlined, Tone.orange),
             ],
           ),

@@ -14,10 +14,14 @@ class GatewayView extends GetView<GatewayController> {
       subtitle: 'You will be redirected to the gateway',
       bottom: Obx(
         () => PrimaryButton(
-          label: 'Continue to secure gateway',
-          icon: Icons.lock_outline_rounded,
+          label: controller.method.value == 3
+              ? 'Pay cash'
+              : controller.waiting.value
+                  ? 'Check payment'
+                  : 'Continue to secure gateway',
+          icon: controller.waiting.value ? Icons.refresh_rounded : Icons.lock_outline_rounded,
           loading: controller.redirecting.value,
-          onTap: controller.continueToGateway,
+          onTap: controller.next,
         ),
       ),
       body: [
@@ -26,9 +30,20 @@ class GatewayView extends GetView<GatewayController> {
         Obx(
           () => Column(
             children: [
-              _option(0, 'Debit or credit card', 'Coming soon', Icons.credit_card_rounded, Tone.blue),
-              _option(1, 'JazzCash', 'Coming soon', Icons.account_balance_wallet_outlined, Tone.red),
-              _option(2, 'Easypaisa', 'Coming soon', Icons.account_balance_wallet_outlined, Tone.green),
+              if (controller.testMode.value)
+                const Padding(
+                  padding: EdgeInsets.only(bottom: 12),
+                  child: InfoBanner(
+                    text: 'Test mode: you will see a practice page and no real money moves.',
+                    tone: Tone.orange,
+                    icon: Icons.info_outline_rounded,
+                  ),
+                ),
+              if (controller.online.value) ...[
+                _option(0, 'Debit or credit card', 'Visa or Mastercard', Icons.credit_card_rounded, Tone.blue),
+                _option(1, 'JazzCash', 'Mobile wallet', Icons.account_balance_wallet_outlined, Tone.red),
+                _option(2, 'Easypaisa', 'Mobile wallet', Icons.account_balance_wallet_outlined, Tone.green),
+              ],
               _option(3, 'Cash on completion', 'Pay the professional', Icons.payments_outlined, Tone.orange),
             ],
           ),
@@ -49,7 +64,7 @@ class GatewayView extends GetView<GatewayController> {
       icon: icon,
       tone: tone,
       selected: controller.method.value == i,
-      onTap: () => controller.method.value = i,
+      onTap: () => controller.choose(i),
     );
   }
 }

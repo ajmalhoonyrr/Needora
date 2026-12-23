@@ -17,7 +17,6 @@ function rupees(value: string) {
 type Errors = Partial<Record<"fee" | "min" | "max", string>>;
 
 // A-26 pricing of one category, with a "what the customer sees" preview.
-// The visit fee is stored on the category; the price range has no table yet (see backend-gaps.md).
 export default function PricingEditor({ category, onSaved }: { category: ApiCategory; onSaved: () => void }) {
   const slug = category.slug;
   const [fee, setFee] = useState(String(category.visit_fee));

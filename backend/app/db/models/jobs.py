@@ -105,7 +105,7 @@ class JobMessage(IdMixin, Base):
 
 
 class AiAssessment(IdMixin, Base):
-    """Filled by the AI module later. Kept now so customer corrections can be stored."""
+    """One AI intake: what the customer wrote, what we guessed and what turned out right."""
 
     __tablename__ = "ai_assessments"
 
@@ -116,4 +116,32 @@ class AiAssessment(IdMixin, Base):
     confidence: Mapped[float | None] = mapped_column(Float)
     response_json: Mapped[dict] = mapped_column(JSON, default=dict)
     customer_confirmed_category_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("service_categories.id"))
+    code: Mapped[str | None] = mapped_column(String(20))
+    description: Mapped[str] = mapped_column(Text, default="")
+    language: Mapped[str] = mapped_column(String(10), default="en")
+    llm_used: Mapped[bool] = mapped_column(Boolean, default=False)
+    latency_ms: Mapped[int] = mapped_column(Integer, default=0)
+    # NONE, PENDING (waiting for staff) or RESOLVED
+    review_status: Mapped[str] = mapped_column(String(20), default="NONE", index=True)
+    review_decision: Mapped[str | None] = mapped_column(String(20))
+    corrected_category_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("service_categories.id"))
+    review_note: Mapped[str | None] = mapped_column(String(300))
+    reviewed_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("profiles.id"))
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class KnowledgeItem(IdMixin, TimeMixin, Base):
+    """Notes written by staff. Published ones guide the Gemini follow-up questions."""
+
+    __tablename__ = "knowledge_items"
+
+    title: Mapped[str] = mapped_column(String(120), unique=True)
+    category_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("service_categories.id"))
+    language: Mapped[str] = mapped_column(String(10), default="en")
+    body: Mapped[str] = mapped_column(Text, default="")
+    tags: Mapped[str] = mapped_column(String(200), default="")
+    source: Mapped[str] = mapped_column(String(200), default="")
+    status: Mapped[str] = mapped_column(String(20), default="DRAFT")
+    approved_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("profiles.id"))
+    approved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

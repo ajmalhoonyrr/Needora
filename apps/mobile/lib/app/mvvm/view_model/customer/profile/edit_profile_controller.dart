@@ -6,6 +6,7 @@ import '../../../../custom_widgets/dialogs.dart';
 import '../../../../repository/session_repository.dart';
 import '../../../../services/api_client.dart';
 import '../../../../services/device_service.dart';
+import '../../../view/pro/account/widgets/prompt_dialog.dart';
 
 /// C-47 Edit profile.
 class EditProfileController extends GetxController {
@@ -67,14 +68,20 @@ class EditProfileController extends GetxController {
 
   Future<void> save() async {
     if (!_validate()) return;
-    // the number is the login, changing it needs a new OTP through support
+    // the number is the login, so a new one has to be confirmed with a code
     final digits = _phoneDigits.replaceAll(RegExp(r'\D'), '');
-    if ('${digits.substring(0, 3)} ${digits.substring(3)}' != _session.customerPhone.value) {
-      phoneError.value = 'To change your number, contact support';
-      return;
-    }
+    final number = '${digits.substring(0, 3)} ${digits.substring(3)}';
     saving.value = true;
     try {
+      if (number != _session.customerPhone.value) {
+        await _session.sendPhoneCode(number);
+        final code = await PromptDialog.otp('+92 $number');
+        if (code == null) {
+          saving.value = false;
+          return;
+        }
+        await _session.changePhone(number, code);
+      }
       await _session.updateProfile({
         'full_name': name.text.trim(),
         'email': email.text.trim().isEmpty ? null : email.text.trim(),

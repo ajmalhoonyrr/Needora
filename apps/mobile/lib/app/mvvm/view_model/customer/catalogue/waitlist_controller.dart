@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import '../../../../custom_widgets/dialogs.dart';
 import '../../../../repository/customer_repository.dart';
 import '../../../../repository/session_repository.dart';
+import '../../../../services/api_client.dart';
 import '../../../model/models.dart';
 
 /// C-38 Coming Soon / Waitlist.
@@ -25,6 +26,7 @@ class WaitlistController extends GetxController {
     super.onInit();
     final args = Get.arguments is Map ? Get.arguments as Map : const {};
     category = _repo.category(args['categoryId'] as String? ?? 'pest');
+    _repo.loadWaitlist().catchError((_) {});
   }
 
   /// "Sahiwal, Punjab" -> "Sahiwal"
@@ -43,9 +45,14 @@ class WaitlistController extends GetxController {
       return;
     }
     joining.value = true;
-    await Future.delayed(const Duration(milliseconds: 600));
-    _repo.waitlist.add(category.id);
-    joining.value = false;
+    try {
+      await _repo.joinWaitlist(category.id);
+    } on ApiException catch (e) {
+      AppToast.show(e.message, error: true);
+      return;
+    } finally {
+      joining.value = false;
+    }
     AppToast.show('You will be notified when ${category.name.toLowerCase()} launches in $city');
     Get.back();
   }

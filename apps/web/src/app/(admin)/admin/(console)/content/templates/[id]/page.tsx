@@ -31,7 +31,6 @@ export default function TemplatePage() {
         back={{ href: "/admin/content", label: "Notifications & Content" }}
         actions={
           <>
-            {/* no test-send endpoint yet, see backend-gaps.md */}
             <ConfirmAction label="Send test" title="Send a test" text="Sends this template to your own device." done="Test sent to your device" onConfirm={() => api(`/admin/templates/${template.key}/test`, { body: {} })} />
             {/* submits the form below through the form attribute */}
             <button type="submit" form="template-form" className={buttonClass("primary")}>

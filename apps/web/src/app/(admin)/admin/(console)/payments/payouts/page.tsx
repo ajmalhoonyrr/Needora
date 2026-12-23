@@ -51,6 +51,7 @@ export default function PayoutsPage() {
               { label: "Method", cell: (p) => methodText(p.method) },
               { label: "Date", cell: (p) => shortDate(p.created_at) },
               { label: "Status", cell: (p) => <Pill tone={moneyStatusTone(p.status)}>{label(p.status)}</Pill> },
+              { label: "Check", cell: (p) => (p.test_money ? <Pill tone="red">Has test payments</Pill> : "-") },
               {
                 label: "Action",
                 cell: (p) =>

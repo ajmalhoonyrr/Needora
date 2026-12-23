@@ -73,15 +73,17 @@ class PayoutMethodController extends GetxController {
     accountError.value = _checkAccount(account.text);
     if (titleError.value != null || accountError.value != null) return;
 
-    final verified = await PromptDialog.otp(_repo.phone.value);
-    if (!verified) return;
-
-    _repo.payoutMethod.value = options[selected.value].name;
-    _repo.accountTitle.value = title.text.trim();
-    _repo.iban.value = account.text.trim().toUpperCase();
     saving.value = true;
     try {
-      await _repo.savePayout();
+      await _repo.sendCode();
+      final code = await PromptDialog.otp(_repo.phone.value);
+      if (code == null) return;
+      await _repo.savePayout(
+        method: options[selected.value].name,
+        title: title.text.trim(),
+        account: account.text.trim().toUpperCase(),
+        code: code,
+      );
     } on ApiException catch (e) {
       AppToast.show(e.message, error: true);
       return;

@@ -51,14 +51,13 @@ class PayoutSetupController extends GetxController {
     accountError.value = _checkAccount(accountCtrl.text);
     if (titleError.value != null || accountError.value != null) return;
 
-    _pro.payoutMethod.value = isBank ? 'Bank account' : 'Mobile wallet';
-    _pro.accountTitle.value = titleCtrl.text.trim();
-    _pro.iban.value = accountCtrl.text.trim();
-
     submitting.value = true;
     try {
-      await _pro.savePayout();
-      await _pro.saveWorkingHours();
+      await _pro.saveSetup(
+        method: isBank ? 'Bank account' : 'Mobile wallet',
+        title: titleCtrl.text.trim(),
+        account: accountCtrl.text.trim(),
+      );
       await _pro.saveApplication(submit: true);
     } on ApiException catch (e) {
       AppToast.show(e.message, error: true);

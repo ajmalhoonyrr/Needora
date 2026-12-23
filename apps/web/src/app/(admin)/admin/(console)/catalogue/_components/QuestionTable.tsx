@@ -12,7 +12,6 @@ import SavedNote from "./SavedNote";
 import CatalogueFooter from "./CatalogueFooter";
 
 // A-29 question templates of one category, with an "Add question" dialog.
-// The backend has no intake question table yet (see backend-gaps.md).
 export default function QuestionTable({ category }: { category: ApiCategory }) {
   const slug = category.slug;
   const categoryName = category.name;

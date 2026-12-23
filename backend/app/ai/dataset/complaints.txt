@@ -1,0 +1,835 @@
+# One line = one independent complaint (a "family" in the dataset). # category lines start with @
+@electrical
+the switch in my bedroom is not working
+wall socket makes a crackling noise when I plug something in
+half of the house has no electricity but the neighbours do
+the main breaker keeps tripping every few minutes
+ceiling fan has stopped, need a new one installed
+lights in the lounge keep flickering at night
+I want extra power sockets in the kitchen
+the wiring in this room is old and needs changing
+tube light holder is broken and the light does not come on
+doorbell button does nothing when pressed
+need someone to hang a chandelier and connect it
+fan regulator is stuck on full speed
+bijli ka board kharab ho gaya hai
+kamre ka switch kaam nahi kar raha
+pankha nahi chal raha awaz karta hai
+breaker baar baar gir jata hai
+socket dheela hai plug nahi rukta
+ghar ki wiring purani hai badalni hai
+naya pankha lagwana hai chhat par
+light jalti bujhti rehti hai
+ek phase band hai aadhay ghar mein bijli nahi
+bulb holder toot gaya hai
+کمرے کا سوئچ خراب ہے
+پنکھا نہیں چل رہا
+بجلی کا بریکر بار بار گر جاتا ہے
+گھر کی وائرنگ تبدیل کروانی ہے
+@plumbing
+the kitchen tap is leaking from the base
+bathroom drain is blocked and water stands on the floor
+toilet flush keeps running and does not stop
+pipe under the sink has burst
+the wash basin is cracked and must be replaced
+no water is coming from the shower
+need a new mixer tap fitted in the bathroom
+the overhead water tank overflows because the float valve is broken
+commode is blocked and will not flush
+bad smell and gurgling from the gutter line
+water drips from the pipe joint behind the wall
+install a muslim shower and new angle valves
+nalka tapak raha hai
+bathroom ki naali band hai
+flush se pani behta rehta hai
+sink ke neeche pipe leak hai
+gutter bhar gaya hai pani wapas aa raha hai
+tanki ka valve kharab hai pani girta rehta hai
+wash basin lagwana hai
+pani ka pipe phat gaya
+shower mein pani nahi aa raha
+toilet jam ho gaya hai
+نلکا ٹپک رہا ہے
+باتھ روم کی نالی بند ہے
+پانی کا پائپ لیک کر رہا ہے
+فلش خراب ہے
+@ac
+the AC is running but not cooling the room
+split AC needs a service before summer
+air conditioner gas has finished and needs a refill
+water drips inside the room from the indoor AC unit
+I bought a new split unit and need it installed
+AC outdoor unit is very noisy
+AC remote works but the unit will not start
+ice forms on the AC pipe
+inverter AC shows an error code on the display
+move my AC from one room to another
+air conditioner smells bad when it turns on
+AC filter cleaning and full wash needed
+AC thandi hawa nahi de raha
+AC ki service karwani hai
+AC mein gas bharwani hai
+AC se kamre mein pani gir raha hai
+naya AC lagwana hai
+AC chalte chalte band ho jata hai
+AC ka compressor start nahi ho raha
+AC utar ke doosri jagah lagana hai
+AC ki awaz bohat zyada hai
+window AC cooling kam kar raha hai
+اے سی ٹھنڈا نہیں کر رہا
+اے سی کی سروس کروانی ہے
+اے سی میں گیس بھروانی ہے
+اے سی سے پانی ٹپک رہا ہے
+@cleaning
+I need deep cleaning of the whole house
+kitchen is greasy and needs a proper scrub
+bathroom tiles have stains, please clean them
+we are moving out and want the empty flat cleaned
+clean the windows and glass doors
+house full of dust after construction, need cleaning staff
+need a maid for one day to clean before guests arrive
+office floor needs mopping and dusting
+clean the kitchen cabinets and stove hood grease
+wash the marble floor and stairs
+full bathroom sanitising and descaling
+clean the garage and store room
+poore ghar ki safai karwani hai
+kitchen ki chiknai saaf karni hai
+bathroom ki tiles gandi hain saaf karwani hain
+mehman aa rahe hain ghar saaf karwana hai
+construction ke baad ghar mein mitti hai safai chahiye
+khirkiyan aur sheeshay saaf karne hain
+naye ghar mein shift hona hai pehle safai chahiye
+farsh dhulwana hai
+daftar ki safai ke liye banda chahiye
+seerhiyan aur sehan saaf karwana hai
+گھر کی مکمل صفائی کروانی ہے
+کچن کی صفائی چاہیے
+باتھ روم صاف کروانا ہے
+فرش دھلوانا ہے
+@appliances
+washing machine does not spin
+the refrigerator is not cooling and food is going bad
+microwave turns on but does not heat food
+washing machine leaves clothes full of water
+fridge makes a loud humming noise
+water dispenser is not giving cold water
+electric oven door will not close and it does not heat
+dryer drum is not rotating
+deep freezer has stopped freezing
+juicer blender motor burnt out
+dishwasher does not drain after a wash
+automatic washing machine shows a door error
+washing machine nahi ghoom rahi
+fridge thanda nahi kar raha
+microwave khana garam nahi karta
+washing machine se pani nahi nikalta
+freezer mein barf nahi jam rahi
+dispenser ka pani thanda nahi hota
+fridge ki gas khatam ho gayi hai
+oven kharab hai theek karwana hai
+kapre dhone wali machine awaz karti hai
+iron press garam nahi ho rahi
+واشنگ مشین نہیں گھوم رہی
+فریج ٹھنڈا نہیں کر رہا
+مائیکرو ویو خراب ہے
+کپڑے دھونے والی مشین ٹھیک کروانی ہے
+@painting
+I want to paint two bedrooms
+the paint on the walls is peeling and needs redoing
+outside of the house needs a fresh coat of paint
+polish the wooden doors again
+wall putty and primer before painting the lounge
+change the colour of my drawing room walls
+paint the main gate, it has faded
+need distemper on the ceiling
+want a textured feature wall behind the TV
+how much for whitewash of a five marla house
+enamel paint for window grills
+repaint the kitchen in an oil based colour
+kamre mein rang karwana hai
+deewar ka paint utar raha hai
+bahar se ghar paint karwana hai
+darwazon ki polish karwani hai
+safedi karwani hai poore ghar ki
+gate par rang karna hai
+deewaron par putty lagwani hai
+chhat par distemper karwana hai
+drawing room ka rang badalna hai
+grill par enamel karwana hai
+کمرے میں رنگ کروانا ہے
+گھر کو پینٹ کروانا ہے
+دروازوں کی پالش کروانی ہے
+دیواروں پر سفیدی کروانی ہے
+@sofa
+sofa is dirty and needs shampooing
+clean the carpet in the living room
+there is a juice stain on my sofa
+mattress has a bad smell, please wash it
+seven seater sofa set needs dry cleaning
+rug has mud marks that will not come out
+baby wet the mattress and it needs deep cleaning
+fabric dining chairs need a foam wash
+wall to wall carpet needs vacuum and shampoo
+leather couch needs cleaning and conditioning
+curtains and sofa covers need steam cleaning
+remove pet hair and smell from the couch
+sofa dhulwana hai
+qaleen saaf karwana hai
+sofay par daagh lag gaya hai
+gadda dhulwana hai badbu aati hai
+sofa set ki shampoo wash chahiye
+carpet par chai gir gayi hai
+mattress ki safai karni hai
+kursiyon ka kapra ganda ho gaya hai
+qaleen se mitti nahi nikal rahi
+sofay ki dry cleaning ka rate
+صوفہ دھلوانا ہے
+قالین صاف کروانا ہے
+گدے کی صفائی چاہیے
+صوفے پر داغ ہے
+@solar_wash
+solar panels are covered in dust and need washing
+clean my rooftop solar plates
+monthly washing plan for 12 solar panels
+bird droppings on the solar panels
+solar output dropped because the panels are dirty
+wash 10 kw solar panels with soft brush
+need someone every two weeks to wash the panels
+panels on the roof have not been cleaned for a year
+remove hard water marks from solar glass
+solar plate cleaning before the summer season
+is there a package for regular panel wash
+sticky dust on solar modules after the storm
+solar plate dhulwani hai
+solar panel par mitti jam gayi hai
+chhat par lagi solar plates saaf karni hain
+solar ki plates par parindon ki beet hai
+har mahine solar panel dhone wala chahiye
+panel gande hain is liye unit kam ban rahe hain
+aandhi ke baad solar plates saaf karwani hain
+bees plates ki dhulai ka kya rate hai
+solar plates ki washing ka monthly plan
+plates ka sheesha saaf karwana hai chhat par
+سولر پینل دھلوانے ہیں
+سولر پلیٹ صاف کروانی ہے
+سولر پینل پر مٹی جمی ہے
+ہر مہینے سولر پلیٹوں کی دھلائی
+@carpentry
+the bedroom door does not close properly
+kitchen cabinet hinge is broken
+I need shelves made for my books
+bed frame is broken and squeaks
+door lock is jammed and needs replacing
+make a new wooden wardrobe for the kids room
+drawer slides are stuck
+the wooden door is swollen and rubs on the floor
+assemble a flat pack study table
+dining table leg is loose
+fit a new handle and lock on the main door
+wooden window frame has been eaten and must be replaced with new wood
+darwaza theek se band nahi hota
+almari ka darwaza toot gaya hai
+bed ki lakri toot gayi hai
+kitchen cabinet banwane hain
+darwazay ka lock badalna hai
+kitabon ke liye shelf banwani hai
+mez ka paya toot gaya hai
+lakri ka kaam karwana hai
+daraz phans gaya hai nahi khulta
+naya darwaza lagwana hai
+دروازہ ٹھیک سے بند نہیں ہوتا
+الماری ٹوٹ گئی ہے
+دروازے کا تالا بدلنا ہے
+لکڑی کی شیلف بنوانی ہے
+@solar
+UPS does not give backup when the light goes
+inverter is beeping and shows a fault
+UPS battery is dead and needs replacing
+I want a 5 kw solar system installed
+solar inverter is not producing any units
+batteries drain within ten minutes of load shedding
+add two more solar panels to my system
+connect the new inverter with net metering
+UPS does not charge the battery
+solar system stopped after the storm, inverter display is off
+lithium battery installation with hybrid inverter
+wires from the solar panels to the inverter are loose
+UPS backup nahi de raha
+inverter kharab ho gaya hai
+UPS ki battery badalni hai
+solar system lagwana hai
+light jati hai to UPS on nahi hota
+battery jaldi khatam ho jati hai load shedding mein
+solar inverter error de raha hai
+battery charge nahi ho rahi UPS ki
+naya inverter lagwana hai ghar par
+solar ki plates aur lagwani hain system barhana hai
+یو پی ایس بیک اپ نہیں دے رہا
+سولر سسٹم لگوانا ہے
+انورٹر خراب ہے
+بیٹری تبدیل کروانی ہے
+@cctv
+install four security cameras at my house
+one of the CCTV cameras shows a black screen
+DVR is not recording anymore
+wifi signal is weak in the upstairs room
+I want to see my cameras on my mobile
+internet cable needs to be laid to the second floor
+camera picture is blurry at night
+set up a new router and extender
+NVR hard disk is full or damaged
+video door phone installation
+network cabling for a small office
+CCTV password forgotten, need a reset
+camera lagwana hai ghar ke bahar
+CCTV camera kaam nahi kar raha
+DVR recording nahi kar raha
+wifi upar walay kamre mein nahi aata
+camera mobile par dekhna hai
+router lagwana hai internet slow hai
+camera ki tasveer saaf nahi
+dukan ke liye camere lagwane hain
+LAN cable bichwani hai office mein
+camere ka adapter kharab hai
+سی سی ٹی وی کیمرے لگوانے ہیں
+کیمرہ کام نہیں کر رہا
+وائی فائی کے سگنل کمزور ہیں
+ڈی وی آر ریکارڈنگ نہیں کر رہا
+@pumps
+water motor is not pulling water
+the pump runs but no water reaches the tank
+motor hums but does not start
+need a pressure pump installed for the shower
+submersible pump in the bore has stopped
+water pump is leaking from the seal
+donkey pump makes a grinding noise
+motor gets very hot and turns off
+install a new one horsepower water motor
+automatic pressure pump keeps switching on and off
+pump winding is burnt
+bore water level is low, check the motor and foot valve
+pani ki motor nahi chal rahi
+motor chalti hai magar pani nahi uthati
+donkey pump kharab hai
+pressure pump lagwana hai
+motor garam ho kar band ho jati hai
+bore ki motor jal gayi hai
+submersible pump nikalwana hai
+motor ki winding karwani hai
+pump se pani leak ho raha hai seal se
+tanki tak pani nahi charhta motor kamzor hai
+پانی کی موٹر نہیں چل رہی
+موٹر پانی نہیں اٹھا رہی
+پریشر پمپ لگوانا ہے
+موٹر کی وائنڈنگ جل گئی
+@geyser
+the geyser is not heating water
+geyser pilot flame goes out again and again
+install a new instant geyser in the bathroom
+electric geyser trips when I switch it on
+hot water finishes too quickly from the geyser
+gas heater does not ignite
+geyser tank is leaking from the bottom
+geyser thermostat needs replacing
+room heater flame is yellow and weak
+geyser needs a service before winter
+convert my geyser from gas to electric
+burner of the heater is clogged
+geyser pani garam nahi kar raha
+geyser ka pilot bujh jata hai
+naya geyser lagwana hai
+heater nahi jal raha
+geyser ki service karwani hai sardiyan aa gayi hain
+geyser neeche se tapak raha hai
+garam pani nahi aata geyser on hai
+instant geyser ka sensor kharab hai
+heater ka burner saaf karwana hai
+geyser ka thermostat badalna hai
+گیزر پانی گرم نہیں کر رہا
+نیا گیزر لگوانا ہے
+گیس ہیٹر نہیں جل رہا
+گیزر کا پائلٹ بجھ جاتا ہے
+@generator
+generator will not start
+generator needs an oil change and service
+generator starts and then shuts down
+install a changeover switch for the generator
+generator gives low voltage under load
+recoil rope of the generator is broken
+petrol leaks from the generator carburettor
+self start of the genset is not working
+convert the generator from petrol to gas kit
+generator exhaust gives white fumes and loses power
+annual maintenance of a 5 kva generator
+generator is too loud, silencer needs changing
+generator start nahi ho raha
+generator ki service karwani hai
+generator chal ke band ho jata hai
+changeover lagwana hai generator ke liye
+generator ka carburetor saaf karwana hai
+generator voltage kam de raha hai
+generator ki rassi toot gayi hai
+generator ka oil badalwana hai
+generator ko gas par karna hai
+genset self start nahi hota
+جنریٹر سٹارٹ نہیں ہو رہا
+جنریٹر کی سروس کروانی ہے
+جنریٹر چل کر بند ہو جاتا ہے
+جنریٹر کا آئل بدلنا ہے
+@seepage
+roof leaks when it rains
+damp patches on the bedroom wall
+bathroom water is seeping into the room below
+need waterproofing of the roof before monsoon
+salt and moisture is coming out of the wall
+ceiling has wet marks after every rain
+basement walls are always damp
+cracks in the roof slab let rain water in
+apply membrane or chemical coating on the roof
+terrace floor needs waterproof treatment
+mould is growing on the wall because of moisture
+water tank walls sweat and wet the roof slab
+baarish mein chhat tapakti hai
+deewar mein seelan aa gayi hai
+chhat ki waterproofing karwani hai
+bathroom ki seepage neeche kamre mein aa rahi hai
+deewaron mein nami hai plaster jhar raha hai
+chhat mein daraar hai baarish ka pani aata hai
+basement mein seelan rehti hai
+chhat par chemical karwana hai
+shora nikal raha hai deewar se
+baarish ke baad chhat par geele nishan
+چھت بارش میں ٹپکتی ہے
+دیوار میں سیلن ہے
+چھت کی واٹر پروفنگ کروانی ہے
+دیواروں میں نمی آ گئی ہے
+@pest
+there are cockroaches in the kitchen
+termites are eating my wooden doors
+mosquito spray needed for the whole house
+rats are running in the store room
+bed bugs in the mattress bite us at night
+ants are coming out of the kitchen wall
+need fumigation before moving into the house
+lizards everywhere, want pest treatment
+termite treatment for a new plot before construction
+dengue spray for lawn and garage
+wasps have made a nest near the window
+mice chewed the wires behind the fridge
+kitchen mein cockroach bohat hain
+deemak lag gayi hai darwazon ko
+machar ka spray karwana hai
+ghar mein choohay aa gaye hain
+khatmal ho gaye hain bistar mein
+cheentiyan khatam karwani hain
+fumigation karwani hai poore ghar ki
+chipkaliyan bohat hain spray chahiye
+deemak ka treatment karwana hai
+dengue ka spray chahiye lawn mein
+گھر میں کاکروچ بہت ہیں
+دیمک لگ گئی ہے
+مچھر مار سپرے کروانا ہے
+گھر میں چوہے آ گئے ہیں
+
+# second batch, written to widen the vocabulary
+@electrical
+no power in the drawing room sockets
+spark came from the switch when I turned the light on
+fuse blows whenever the iron is used
+I need an exhaust fan fitted in the kitchen
+ceiling lights and LED strips to be installed
+electric meter wire looks burnt
+the fan wobbles and makes noise
+install a separate line for the AC with a new breaker
+dimmer switch stopped working
+earthing of the house is not done
+outside gate light needs a new wire
+distribution board has loose connections
+bijli chali gayi hai sirf hamare ghar ki
+switch board se spark aata hai
+fuse baar baar ur jata hai
+exhaust fan lagwana hai
+LED lights lagwani hain chhat mein
+pankhay ka capacitor badalna hai
+extension aur sockets lagane hain
+bijli ki taar jal gayi hai
+main switch garam ho raha hai
+بجلی کے بورڈ سے چنگاری نکلتی ہے
+نئی لائٹس لگوانی ہیں
+ساکٹ کام نہیں کر رہا
+@plumbing
+low water pressure in all the taps
+sink is clogged with food and drains slowly
+sewer line is choked outside the house
+geyser line pipe joint is leaking, only the pipe
+need new sanitary fittings in two bathrooms
+toilet seat is broken and the tank does not fill
+main water pipe under the lawn is broken
+kitchen sink installation and drain connection
+tap handle came off and water will not stop
+shower mixer drips all night
+bathtub drain does not hold water
+manhole is overflowing in the street side
+tooti band nahi hoti pani behta rehta hai
+sink band ho gaya hai pani khara hai
+commode ki tanki nahi bharti
+paip ka jor leak kar raha hai
+naye bathroom ki fitting karwani hai
+muslim shower toot gaya hai
+sewerage ki line band hai badbu aa rahi hai
+plumber chahiye pani ka pressure kam hai
+basin ke neeche se pani tapak raha hai
+ٹونٹی سے پانی بہہ رہا ہے
+گٹر بند ہو گیا ہے
+نیا کموڈ لگوانا ہے
+@ac
+air conditioning is weak and the room stays hot
+AC blows warm air
+split unit compressor does not switch on
+need freon top up in my split
+AC indoor blower fan is stuck
+uninstall the AC because we are shifting
+AC trips after ten minutes
+AC swing flap is broken
+annual maintenance contract for six air conditioners
+AC drain pipe is blocked and wets the wall
+copper piping for a one ton AC
+cassette AC in the office is not cooling
+AC garam hawa phenk raha hai
+AC ka pani andar tapakta hai
+split AC fit karwana hai deewar par
+AC ki gas leak ho gayi hai
+AC dhulwana hai garmi se pehle
+AC ka outdoor nahi chal raha
+AC ka remote kaam nahi karta
+do ton ka AC shift karna hai
+AC par barf jam jati hai
+اے سی گرم ہوا دے رہا ہے
+نیا اے سی لگوانا ہے
+اے سی کا کمپریسر نہیں چل رہا
+@cleaning
+need a cleaner for my apartment on sunday
+sweep and mop three rooms and two bathrooms
+kitchen chimney and tiles are oily
+spring cleaning of the entire home
+washroom needs acid wash and descaling
+clean up after a party at home
+housekeeping staff for two days
+remove cobwebs and dust from the ceilings
+clean the shop before opening
+floor polishing and scrubbing of marble
+wipe down walls doors and switchboards after renovation
+glass facade cleaning of the office
+jharoo pocha karne wala chahiye
+ghar bohat ganda hai deep cleaning chahiye
+washroom dhulwana hai tezab se
+kitchen ka chulha aur cabinet chikne hain
+shaadi ke baad ghar ki safai karni hai
+safai wali chahiye ek din ke liye
+sheeshay ki khirkiyan dhulwani hain
+jaalay utarwane hain chhat se
+marble ka farsh ragarwana hai
+پورے گھر کی دھلائی اور صفائی
+کھڑکیاں اور شیشے صاف کروانے ہیں
+صفائی کے لیے بندہ چاہیے
+@appliances
+fridge compressor clicks but does not cool
+washing machine leaks from the bottom
+the oven heating element has burnt
+cooking range burner knob is broken
+washing machine drum is stuck and will not turn
+refrigerator door seal is torn
+tumble dryer stops midway
+microwave plate does not rotate
+vacuum cleaner has lost suction and needs repair
+food processor motor smells burnt
+twin tub washer timer is broken
+water dispenser leaks and hot side does not heat
+fridge mein barf zyada jamti hai
+washing machine ka timer kharab hai
+machine kapre nahi nichorti
+fridge ka darwaza theek nahi lagta
+microwave chalta hai par garam nahi hota
+blender aur juicer theek karwana hai
+washing machine ka dryer nahi chalta
+deep freezer theek karwana hai
+istri kharab ho gayi hai
+فریج کی گیس ختم ہو گئی ہے
+واشنگ مشین پانی نہیں نکالتی
+استری گرم نہیں ہوتی
+@painting
+need a painter for the whole house
+cream colour paint for three walls
+paint has bubbles and is flaking off
+exterior weather shield paint for the front
+varnish on the wooden stairs
+fill the wall cracks and paint over them
+paint job for a rented flat before tenants come
+spray paint for metal railings
+wallpaper removal and repainting
+two coats of emulsion in the kids room
+boundary wall needs painting
+lacquer polish for the doors and frames
+painter chahiye do kamron ke liye
+deewaron ka rang kharab ho gaya hai
+paint phool kar utar raha hai
+weather shield karwana hai bahar
+lakri ke darwazon par varnish karwani hai
+ghar ka rang o roghan karwana hai
+lohay ki railing paint karni hai
+chuna karwana hai deewaron par
+plastic paint ka rate per foot
+رنگ و روغن والا چاہیے
+باہر کی دیوار پینٹ کروانی ہے
+لکڑی کی پالش کروانی ہے
+@sofa
+shampoo wash for a five seater couch
+persian carpet needs professional cleaning
+tea was spilled on the rug
+cushions and couch smell of smoke
+upholstery cleaning for office chairs
+king size mattress sanitising against dust mites
+sofa fabric has turned black from dust
+carpet in the masjid needs washing
+clean the velvet sofa without damaging it
+ink mark on the couch seat
+bed mattress has yellow stains
+carpets smell damp after a spill
+sofa cum bed ki dhulai karwani hai
+carpet dhulwana hai drawing room ka
+gadday par daagh hain
+sofay ganday ho gaye hain shampoo karna hai
+rug par siyahi gir gayi hai
+office ki kursiyan dhulwani hain
+bed ke mattress ki dry cleaning
+qaleen ki dhulai ghar par ho sakti hai
+sofay ki seat se badbu aati hai
+کارپٹ دھلوانا ہے
+صوفہ سیٹ کی ڈرائی کلیننگ
+میٹرس پر داغ لگ گئے ہیں
+@solar_wash
+rooftop pv panels need a rinse
+cleaning service for 20 solar plates
+dirt on my panels is lowering the generation
+wash the solar array on the second floor roof
+yearly contract for solar panel cleaning
+leaves and mud stuck on the solar panels
+panel glass is foggy with dust
+water and wiper cleaning for solar plates
+solar panels cleaning price per plate
+smog layer on the panels needs washing off
+clean solar panels at my farm
+my panels are filthy after the rain
+solar plates par dhool hai unit kam bante hain
+solar panel dhone ka kitna loge
+panels ki safai har do hafte baad
+chhat ki solar plates dhulwani hain
+solar ke panel saaf karne wala banda
+barish ke baad panel par keechar hai
+plates par gard jam gayi hai
+solar plate cleaning ka package batayen
+smog se solar plates kali ho gayi hain
+سولر پینلز کی صفائی کروانی ہے
+چھت پر لگے سولر پینل گندے ہیں
+سولر پلیٹوں پر گرد ہے
+@carpentry
+carpenter needed for wardrobe repair
+cupboard door has fallen off its hinges
+build a TV unit with wooden panels
+main door lock key is stuck inside
+sofa wooden leg is broken, needs a carpenter
+wooden stairs creak and one step is broken
+install curtain rods and wooden pelmets
+kitchen drawers do not close
+make a custom study desk
+window latch and hinges need replacing
+door frame is cracked
+hang wooden shelves on the wall
+carpenter chahiye almari theek karni hai
+darwazay ka kabza toot gaya hai
+wardrobe banwani hai kamre mein
+chabi taalay mein phans gayi hai
+palang ki marammat karwani hai
+parday ki rod lagwani hai
+lakri ki khirki nahi khulti
+kitchen ki daraz band nahi hoti
+kursi ki taang toot gayi hai
+الماری بنوانی ہے
+بیڈ کی مرمت کروانی ہے
+کھڑکی کی لکڑی خراب ہے
+@solar
+hybrid inverter keeps going to bypass mode
+UPS makes a continuous beep sound
+batteries are swollen and do not hold charge
+3 kw solar installation with net metering
+solar charge controller is faulty
+no backup during load shedding
+inverter does not switch to battery
+solar plates are fitted but give no current
+replace the UPS transformer
+need a quote for a 10 kw on grid system
+battery terminals are corroded and need water
+panel stand is loose, wind moved the solar structure
+UPS beep karta rehta hai
+bijli jane par inverter nahi chalta
+battery phool gayi hai
+solar lagwane ka kharcha batayen 5 kw
+net metering karwani hai
+UPS overload dikhata hai
+solar se bijli nahi ban rahi inverter band hai
+battery ka pani khatam hai
+lithium battery lagwani hai
+سولر انورٹر فالٹ دکھا رہا ہے
+لوڈ شیڈنگ میں بیٹری جلدی ختم ہوتی ہے
+نیٹ میٹرنگ کروانی ہے
+@cctv
+surveillance camera at the main gate is offline
+need 8 camera setup with DVR for my shop
+wireless router setup in my home
+internet does not reach the back bedroom
+camera night vision is not working
+connect cameras to the mobile app
+ethernet points needed in every room
+hard drive for the camera recorder
+intercom and access control installation
+the camera view has lines and disturbance
+add one more camera at the back side
+wifi keeps disconnecting on all devices
+security camera lagwana hai gate par
+camera band ho gaya hai screen kali hai
+wifi ka signal nahi aata peeche wale kamre mein
+DVR ka password bhool gaya hoon
+camere ki recording dekhni hai nahi chal rahi
+router ki setting karwani hai
+internet ki taar lagwani hai
+raat ko camera saaf nahi dikhata
+dukan mein char camere aur DVR
+سیکیورٹی کیمرہ لگوانا ہے
+انٹرنیٹ راؤٹر لگوانا ہے
+کیمرے کی ریکارڈنگ نہیں ہو رہی
+@pumps
+water motor does not fill the overhead tank
+motor makes noise but no water comes
+pump lost its prime and runs dry
+need a new submersible for a 200 feet bore
+booster pump for low pressure on the first floor
+water motor bearing is worn out
+motor gives electric shock when touched
+suction pump pulls air instead of water
+pump capacitor needs changing
+float switch for the automatic water motor
+borewell pump stopped after a voltage spike
+tube well motor rewinding
+motor se awaz aati hai pani nahi aata
+motor hawa le gayi hai
+tanki bharne wali motor kharab hai
+pani khenchne wali motor jal gayi
+naya bore pump lagwana hai
+motor ka bearing kharab hai
+booster pump lagana hai upar wali manzil ke liye
+motor ka capacitor badalna hai
+tubewell ki motor theek karwani hai
+پانی والی موٹر خراب ہے
+ٹینکی بھرنے والی موٹر نہیں چلتی
+نیا پمپ لگوانا ہے
+@geyser
+no hot water in the bathroom this morning
+instant water heater does not light
+gas geyser makes a banging noise
+geyser safety valve is dripping
+electric water heater element burnt out
+geyser takes too long to heat
+fit a 35 gallon geyser on the roof
+room heater needs cleaning before winter
+geyser flame is very low
+water from the geyser is only lukewarm
+heater hose and regulator need replacing
+geyser rusted and must be changed
+subah garam pani nahi aata
+geyser on nahi hota
+geyser ka burner band hai
+bijli wala geyser lagwana hai
+geyser ka valve tapakta hai
+heater ki service sardi se pehle
+geyser se thanda pani aa raha hai
+kamre ka heater theek karwana hai
+geyser ka element jal gaya
+گیزر سے گرم پانی نہیں آ رہا
+بجلی والا گیزر لگوانا ہے
+ہیٹر کی صفائی کروانی ہے
+@generator
+genset does not pick up load
+generator battery is dead and it will not crank
+generator oil is leaking from the engine
+tune up needed for my petrol generator
+generator spark plug and filter change
+diesel generator makes black smoke fumes when loaded
+automatic transfer switch for the genset
+generator hunting, engine speed goes up and down
+generator produces no electricity but the engine runs
+gas kit of the generator is faulty
+generator pull start is jammed
+rental generator maintenance before an event
+generator load nahi utha raha
+generator ka plug badalna hai
+generator petrol zyada pee raha hai
+generator chalta hai magar bijli nahi deta
+generator ka engine garam ho jata hai
+generator ki tuning karwani hai
+generator dhuan deta hai
+ATS panel lagwana hai generator ke sath
+generator ki battery kharab hai
+جنریٹر بجلی نہیں دے رہا
+جنریٹر کی ٹیوننگ کروانی ہے
+جنریٹر دھواں دیتا ہے
+@seepage
+water stains on the ceiling after rain
+paint is wet and the wall feels moist
+roof waterproof coating estimate
+bathroom floor leaks to the ground floor ceiling
+white powder and dampness at the bottom of walls
+roof slab drips in the monsoon
+heat proofing and waterproofing for the roof
+leakage through the roof joint and parapet
+damp proof course for old walls
+basement gets wet through the walls
+rain water enters from the wall crack
+fungus on the wall due to dampness
+chhat se pani aata hai jab baarish hoti hai
+deewarein geeli rehti hain
+seepage ka ilaj karwana hai
+heat proofing karwani hai chhat ki
+upar wale bathroom se chhat geeli hoti hai
+deewar par kai jam gayi hai nami se
+plaster geela ho kar gir raha hai
+chhat ke jor se pani rista hai
+kallar lag gaya hai deewaron ko
+چھت سے پانی رس رہا ہے
+سیلن کی وجہ سے پلستر گر رہا ہے
+تہہ خانے میں نمی ہے
+@pest
+insects in the kitchen cabinets
+white ants are destroying the wardrobe
+need rat traps and poison service
+house fly and mosquito problem in the yard
+roach gel treatment for a restaurant
+spider and insect spray for the store
+bed is full of bugs
+rodents in the ceiling
+exterminator needed for termites
+honey bees hive on the balcony must be removed
+ticks and fleas from the dog in the house
+warehouse fumigation certificate
+keeray makoray bohat ho gaye hain
+laal baig khatam karwane hain
+ghar mein spray karwana hai keeron ka
+choohay pakarne wala chahiye
+deemak lakri kha rahi hai
+machar bohat hain spray wala bhejen
+khatmal ka spray karwana hai
+shehad ki makhi ka chatta hatwana hai
+godam mein fumigation karwani hai
+کیڑے مار سپرے چاہیے
+کھٹمل کا علاج کروانا ہے
+لال بیگ ختم کروانے ہیں

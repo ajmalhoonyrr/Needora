@@ -34,8 +34,8 @@ class ProRepository {
   final years = 0.obs;
   final bio = ''.obs;
   final categories = <String>{}.obs;
-  final skills = <String>{}.obs; // sub skills are only kept on the phone (no API field yet)
-  final equipment = <String>{}.obs; // same, no API field yet
+  final skills = <String>{}.obs; // sub skills, e.g. "Ceiling fan"
+  final equipment = <String>{}.obs;
   final portfolio = <String>[].obs;
   final portfolioItems = <PortfolioPhoto>[];
   final policeClearanceUploaded = false.obs;
@@ -77,7 +77,6 @@ class ProRepository {
   // Notification and security settings (P-37, P-38)
   final paymentAlerts = true.obs;
   final tipsAlerts = false.obs;
-  final biometric = true.obs;
 
   final trustScore = 0.obs;
   final rating = 0.0.obs;
@@ -223,6 +222,12 @@ class ProRepository {
       ..clear()
       ..addAll(skillList.map((s) => (s['category'] ?? '') as String).where((s) => s.isNotEmpty));
     trade.value = categories.isEmpty ? 'Professional' : categories.first;
+
+    // empty means nothing saved yet, keep what the pro is picking right now
+    final subSkills = List<String>.from(data['sub_skills'] as List? ?? const []);
+    if (subSkills.isNotEmpty) skills.assignAll(subSkills);
+    final tools = List<String>.from(data['equipment'] as List? ?? const []);
+    if (tools.isNotEmpty) equipment.assignAll(tools);
 
     final areaList = List<Map>.from(data['areas'] as List? ?? const []);
     if (areaList.isNotEmpty) {
@@ -467,6 +472,7 @@ class ProRepository {
     final status = switch (p['status']) {
       'CASH_CONFIRMED' || 'PAID' => 'Settled',
       'CASH_DUE' => 'Cash due',
+      'INITIATED' => 'Paying online',
       'REFUNDED' || 'PARTIALLY_REFUNDED' => 'Refunded',
       _ => 'Pending',
     };
@@ -619,6 +625,14 @@ class ProRepository {
         'time_off': [for (final t in timeOff) {'title': t.title, 'dates': t.dates}],
       };
 
+  /// Everything from the last steps that belongs to the profile (P-07).
+  Future<void> saveSetup({required String method, required String title, required String account}) => updateMe({
+        'payout_method': {'method': method, 'title': title, 'account': account},
+        'working_hours': _hoursBody,
+        'sub_skills': skills.toList(),
+        'equipment': equipment.toList(),
+      });
+
   /// POST /pro/application. With submit the application goes to the admin team.
   Future<void> saveApplication({bool submit = false}) async {
     await loadCatalogue();
@@ -651,9 +665,13 @@ class ProRepository {
 
   Future<void> saveWorkingHours() => updateMe({'working_hours': _hoursBody});
 
-  Future<void> savePayout() => updateMe({
-        'payout_method': {'method': payoutMethod.value, 'title': accountTitle.value, 'account': iban.value},
+  /// The server checks the code we sent to the pro's own number first.
+  Future<void> savePayout({required String method, required String title, required String account, required String code}) => updateMe({
+        'payout_method': {'method': method, 'title': title, 'account': account},
+        'code': code,
       });
+
+  Future<void> sendCode() => _api.post('/me/code');
 
   /// PATCH /pro/me {is_online}. The server says 403 until the pro is approved.
   Future<void> setOnline(bool value) async {
@@ -666,10 +684,12 @@ class ProRepository {
   }
 
   Future<void> saveSkills() async {
+    final picked = skills.toList();
     await loadCatalogue();
     final ids = categories.map(categoryId).whereType<String>().toList();
     final data = await _api.put('/pro/me/skills', {'category_ids': ids}) as Map<String, dynamic>;
     _applyMe({...?me.value, ...data});
+    await updateMe({'sub_skills': picked});
   }
 
   Future<void> saveAreas() async {

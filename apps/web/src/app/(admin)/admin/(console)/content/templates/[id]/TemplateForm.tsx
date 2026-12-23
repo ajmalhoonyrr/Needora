@@ -11,7 +11,6 @@ type Errors = { titleEn?: string; bodyEn?: string };
 export default function TemplateForm({ template, onSaved }: { template: Template; onSaved: () => void }) {
   const [titleEn, setTitleEn] = useState(template.title);
   const [bodyEn, setBodyEn] = useState(template.body);
-  // Urdu title is not stored by the backend yet (see backend-gaps.md)
   const [titleUr, setTitleUr] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [saved, setSaved] = useState(false);

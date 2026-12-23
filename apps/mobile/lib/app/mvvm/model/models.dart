@@ -315,6 +315,19 @@ class PaymentRecord {
 }
 
 /// Everything the customer fills in while reporting a problem (C-09 to C-15).
+/// Follow-up question from the AI intake (C-12).
+class AiQuestion {
+  const AiQuestion(this.text, this.options);
+
+  final String text;
+  final List<String> options;
+
+  static List<AiQuestion> listFrom(Object? items) => [
+        for (final q in (items as List? ?? const []))
+          AiQuestion('${q['text']}', [for (final o in q['options'] as List) '$o']),
+      ];
+}
+
 class RequestDraft {
   String description = '';
   String language = 'English';
@@ -330,6 +343,13 @@ class RequestDraft {
   String issue = '';
   String severity = 'Normal';
   bool risky = false;
+
+  /// What the AI said: its result id, the services it thinks fit (best first)
+  /// and the questions for [questionsFor].
+  String? aiResultId;
+  List<String> aiGuesses = [];
+  List<AiQuestion> questions = [];
+  String? questionsFor;
 
   /// The backend safety check found gas, fire or shock words.
   bool emergency = false;

@@ -99,7 +99,7 @@ from app.services import accounts, matching, work
 from app.services import jobs as job_service
 from app.services.events import queue_event
 from app.services.notify import notify
-from app.services.platform import DEFAULT_SETTINGS, all_settings, audit, new_code
+from app.services.platform import DEFAULT_SETTINGS, all_settings, audit, get_setting, new_code
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 staff = require_staff
@@ -728,8 +728,11 @@ def payouts(status: str | None = None, user: Profile = Depends(staff), db: Sessi
     if status:
         q = q.where(PayoutRequest.status == status)
     rows = db.scalars(q.order_by(PayoutRequest.created_at.desc())).all()
+    # balances built from practice payments must never be paid out with real money
+    test_pros = set(db.scalars(select(Payment.professional_id).where(Payment.provider == "test", Payment.status == PaymentStatus.PAID)))
     return {"items": [{"id": str(p.id), "code": p.code, "professional": p.professional.public_name, "professional_id": str(p.professional_id),
-                       "amount": p.amount, "method": p.method, "status": p.status, "note": p.note, "created_at": iso(p.created_at)} for p in rows]}
+                       "amount": p.amount, "method": p.method, "status": p.status, "note": p.note, "test_money": p.professional_id in test_pros,
+                       "created_at": iso(p.created_at)} for p in rows]}
 
 
 @router.post("/payouts/{payout_id}/decision")
@@ -966,8 +969,11 @@ def change_setting(key: str, body: SettingIn, user: Profile = Depends(admin_only
     default = DEFAULT_SETTINGS[key]
     if default is not None and not isinstance(body.value, type(default)) and not (isinstance(default, (int, float)) and isinstance(body.value, (int, float))):
         raise ApiError(400, "BAD_VALUE", f"{key} needs a value of type {type(default).__name__}.")
-    if key == "ai_enabled" and body.value:
-        raise conflict("AI_NOT_READY", "The AI module is not deployed yet.")
+    if key in ("ai_suggest_confidence", "ai_review_confidence"):
+        other = get_setting(db, "ai_review_confidence" if key == "ai_suggest_confidence" else "ai_suggest_confidence")
+        low, high = (other, body.value) if key == "ai_suggest_confidence" else (body.value, other)
+        if not 0.2 <= low < high <= 0.99:
+            raise ApiError(400, "BAD_VALUE", "Use 0.2 to 0.99, and keep the manual limit lower than the suggest limit.")
     row = db.get(PlatformSetting, key)
     old = row.value_json if row else default
     if row is None:
@@ -1167,18 +1173,49 @@ def skills(user: Profile = Depends(staff), db: Session = Depends(get_db)):
     return {"items": items}
 
 
+VERSION_FIELDS = ("name", "name_ur", "description", "visit_fee", "is_active", "safety_note", "risk_tags", "sort_order", "synonyms",
+                  "checklist", "safety_rules", "questions", "min_price", "max_price", "price_unit")
+
+
 @router.post("/catalogue/publish")
 def publish(body: ReasonOnlyIn, user: Profile = Depends(admin_only), db: Session = Depends(get_db)):
-    # catalogue edits are saved live already, this only records that the team checked them
-    audit(db, user.id, "catalogue_publish", "catalogue", "all", body.reason)
+    """Edits are live as soon as they are saved. Publishing keeps a copy that rollback can bring back."""
+    copy = {str(c.id): {**{f: getattr(c, f) for f in VERSION_FIELDS},
+                        "subcategories": {str(x.id): {"name": x.name, "is_active": x.is_active} for x in c.subcategories}}
+            for c in db.scalars(select(ServiceCategory))}
+    audit(db, user.id, "catalogue_publish", "catalogue", "all", body.reason, copy=copy)
     queue_event(db, [], "catalogue.updated")
     db.commit()
     return {"ok": True, "message": "Catalogue is live in all apps."}
 
 
 @router.post("/catalogue/rollback")
-def rollback(body: ReasonOnlyIn, user: Profile = Depends(admin_only)):
-    raise conflict("NO_VERSIONS", "Catalogue versions are not kept yet. Undo the change from the category page.")
+def rollback(body: ReasonOnlyIn, user: Profile = Depends(admin_only), db: Session = Depends(get_db)):
+    rows = db.scalars(select(AuditLog).where(AuditLog.action == "catalogue_publish").order_by(AuditLog.created_at.desc()))
+    last = next((r for r in rows if (r.meta or {}).get("copy")), None)
+    if last is None:
+        raise conflict("NO_VERSIONS", "Nothing was published yet, so there is no version to go back to.")
+    changed = 0
+    for c in db.scalars(select(ServiceCategory)):
+        old = last.meta["copy"].get(str(c.id))
+        if old is None:
+            # added after that version: hide it, old jobs may still point to it
+            changed += c.is_active
+            c.is_active = False
+            continue
+        before = {f: getattr(c, f) for f in old if f != "subcategories"}
+        for sub in c.subcategories:
+            saved = old["subcategories"].get(str(sub.id), {"name": sub.name, "is_active": False})
+            changed += (sub.name, sub.is_active) != (saved["name"], saved["is_active"])
+            sub.name, sub.is_active = saved["name"], saved["is_active"]
+        for field in before:
+            if before[field] != old[field]:
+                setattr(c, field, old[field])
+                changed += 1
+    audit(db, user.id, "catalogue_rollback", "catalogue", "all", body.reason, to=str(last.id), changes=changed)
+    queue_event(db, [], "catalogue.updated")
+    db.commit()
+    return {"ok": True, "changes": changed}
 
 
 @router.post("/templates/{key}/test")
@@ -1193,7 +1230,7 @@ def test_template(key: str, user: Profile = Depends(admin_only), db: Session = D
 
 @router.put("/roles")
 def save_roles(body: dict, user: Profile = Depends(super_admin)):
-    raise conflict("ROLES_FIXED", "Role permissions are fixed in this version. Change a person's role from the staff list.")
+    raise conflict("ROLES_FIXED", "Role permissions are fixed. Change a person's role from the staff list.")
 
 
 @router.get("/audit/{audit_id}")

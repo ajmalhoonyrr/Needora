@@ -17,7 +17,7 @@ class AiProcessingView extends GetView<AiProcessingController> {
       },
       child: LightSheetPage(
         title: 'Analysing your report',
-        subtitle: 'Our AI is reviewing your description and photos.',
+        subtitle: 'Our AI is reading your description.',
         bottom: SecondaryButton(label: 'Cancel', onTap: controller.cancel),
         children: [
           Center(child: _halo()),

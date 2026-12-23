@@ -11,7 +11,7 @@ class AssessmentView extends GetView<AssessmentController> {
   Widget build(BuildContext context) {
     return NPage(
       title: 'AI assessment',
-      subtitle: 'Based on your photo and description',
+      subtitle: 'Based on your description and answers',
       bottom: ButtonPair(
         primary: PrimaryButton(label: 'Looks right, continue', icon: Icons.check_rounded, onTap: controller.looksRight),
         secondary: SecondaryButton(label: 'Edit details', icon: Icons.auto_awesome, onTap: controller.editDetails),
@@ -22,7 +22,7 @@ class AssessmentView extends GetView<AssessmentController> {
         DetailRows(rows: controller.rows, emphasizeLast: true),
         const SizedBox(height: 14),
         const InfoBanner(
-          text: 'This is an AI estimate. Final scope and price are confirmed by the professional after inspection.',
+          text: 'You confirmed the service. The professional decides the final scope and price after inspection.',
           icon: Icons.auto_awesome,
         ),
       ],

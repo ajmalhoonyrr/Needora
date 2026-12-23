@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { PageHeader, ButtonLink, StatCard, Card, DataTable, Pill, ActivityList, Split, InfoNote } from "@/components/admin/ui";
+import { PageHeader, ButtonLink, StatCard, Card, DataTable, KeyValues, Pill, ActivityList, Split, InfoNote } from "@/components/admin/ui";
 import { ConfirmAction } from "@/components/admin/interactive";
 import {
   proStatus,
@@ -127,6 +127,14 @@ export default function ProfessionalDetailPage() {
                 { label: "Rating", cell: () => (pro.rating_count ? pro.rating.toFixed(1) : "-") },
                 { label: "Cancel rate", cell: (r) => r.cancelRate },
                 { label: "Status", cell: (r) => <Pill tone={proStatusTone[r.status]}>{r.status}</Pill> },
+              ]}
+            />
+          </Card>
+          <Card title="Skills & equipment" className="mt-4">
+            <KeyValues
+              items={[
+                { label: "Skills", value: pro.sub_skills.join(", ") || "Not added" },
+                { label: "Equipment", value: pro.equipment.join(", ") || "Not added" },
               ]}
             />
           </Card>

@@ -5,11 +5,14 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.deps import current_user
-from app.core.errors import forbidden, not_found
-from app.db.models import Address, DeviceToken, Job, Notification, Payment, ProfessionalProfile, Profile, Review
+from app.core.enums import AccountStatus, JobStatus, Role
+from app.core.errors import ApiError, forbidden, not_found
+from app.core.security import normalise_phone
+from app.db.models import Address, DeviceToken, Job, Notification, Payment, ProfessionalProfile, Profile, Review, ServiceCategory, UserSession, WebsiteLead
 from app.db.session import get_db
-from app.schemas.requests import AddressIn, AddressPatch, DeviceIn, ProfileUpdate
+from app.schemas.requests import AddressIn, AddressPatch, DeviceIn, PhoneChangeIn, PhoneVerifyIn, ProfileUpdate, WaitlistIn
 from app.schemas.views import iso, job_card, payment_view, pro_card, user_view
+from app.services import accounts
 from app.services.events import queue_event
 
 router = APIRouter(tags=["me"])
@@ -74,6 +77,88 @@ def add_device(body: DeviceIn, user: Profile = Depends(current_user), db: Sessio
     else:
         row.user_id = user.id  # same phone, new account signed in
     db.commit()
+    return {"ok": True}
+
+
+# ---------- devices, number, pause account ----------
+
+@router.get("/me/sessions")
+def my_sessions(user: Profile = Depends(current_user), db: Session = Depends(get_db)):
+    rows = db.scalars(select(UserSession).where(UserSession.user_id == user.id, UserSession.revoked_at.is_(None))
+                      .order_by(UserSession.last_seen_at.desc()).limit(20)).all()
+    return {"items": [{"id": str(s.id), "device": s.device or "Unknown device", "current": s.id == user.session_id,
+                       "last_seen_at": iso(s.last_seen_at), "created_at": iso(s.created_at)} for s in rows]}
+
+
+@router.delete("/me/sessions/{session_id}")
+def sign_out_session(session_id: str, user: Profile = Depends(current_user), db: Session = Depends(get_db)):
+    row = db.get(UserSession, _uuid(session_id))
+    if row is None or row.user_id != user.id:
+        raise not_found("Device")
+    row.revoked_at = datetime.now(timezone.utc)
+    db.commit()
+    return {"ok": True}
+
+
+@router.post("/me/code")
+def send_code(user: Profile = Depends(current_user), db: Session = Depends(get_db)):
+    """A code to the user's own number, used to confirm bank or wallet changes."""
+    return accounts.request_otp(db, user.phone)
+
+
+@router.post("/me/phone/request")
+def change_phone_code(body: PhoneChangeIn, user: Profile = Depends(current_user), db: Session = Depends(get_db)):
+    if normalise_phone(body.phone) == user.phone:
+        raise ApiError(400, "SAME_PHONE", "This is already your number.")
+    return accounts.request_otp(db, body.phone)
+
+
+@router.post("/me/phone/verify")
+def change_phone(body: PhoneVerifyIn, user: Profile = Depends(current_user), db: Session = Depends(get_db)):
+    phone = normalise_phone(body.phone)
+    accounts.check_otp(db, phone, body.code)
+    if db.scalar(select(Profile).where(Profile.phone == phone, Profile.id != user.id)):
+        db.commit()
+        raise ApiError(409, "PHONE_IN_USE", "Another account already uses this number.")
+    user.phone = phone
+    accounts.sign_out_devices(db, user, keep=user.session_id)
+    db.commit()
+    return user_view(user)
+
+
+@router.post("/me/deactivate")
+def deactivate(user: Profile = Depends(current_user), db: Session = Depends(get_db)):
+    """Hides the account until the owner signs in again."""
+    if set(user.role_codes) & Role.STAFF:
+        raise ApiError(409, "STAFF_ACCOUNT", "Staff accounts are managed from the admin portal.")
+    pro = db.scalar(select(ProfessionalProfile).where(ProfessionalProfile.user_id == user.id))
+    mine = Job.customer_id == user.id
+    if pro:
+        mine = mine | (Job.assigned_professional_id == pro.id)
+    if db.scalar(select(func.count(Job.id)).where(mine, Job.status.notin_(list(JobStatus.FINISHED)))):
+        raise ApiError(409, "ACTIVE_JOBS", "Finish or cancel your active jobs first.")
+    if pro:
+        pro.is_online = False
+    user.account_status = AccountStatus.DEACTIVATED
+    accounts.sign_out_devices(db, user)
+    db.commit()
+    return {"ok": True, "message": "Your account is paused. Sign in again any time to bring it back."}
+
+
+@router.get("/me/waitlist")
+def my_waitlist(user: Profile = Depends(current_user), db: Session = Depends(get_db)):
+    return {"items": list(db.scalars(select(WebsiteLead.category).where(WebsiteLead.kind == "waitlist", WebsiteLead.phone == user.phone)))}
+
+
+@router.post("/me/waitlist")
+def join_waitlist(body: WaitlistIn, user: Profile = Depends(current_user), db: Session = Depends(get_db)):
+    """C-38: saved with the website leads, so staff see the demand in one list."""
+    if db.scalar(select(ServiceCategory).where(ServiceCategory.slug == body.category_slug)) is None:
+        raise not_found("Service")
+    if body.category_slug not in my_waitlist(user, db)["items"]:
+        db.add(WebsiteLead(kind="waitlist", name=user.full_name or "Customer", phone=user.phone, city=user.city, category=body.category_slug))
+        queue_event(db, [], "lead.new", kind="waitlist")
+        db.commit()
     return {"ok": True}
 
 

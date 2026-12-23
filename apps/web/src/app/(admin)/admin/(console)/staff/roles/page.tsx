@@ -1,68 +1,29 @@
-"use client";
-
-import { useState } from "react";
-import { PageHeader, Card, DataTable, type Column } from "@/components/admin/ui";
-import { ConfirmAction } from "@/components/admin/interactive";
-import { api } from "@/lib/admin-api";
+import { PageHeader, Card, DataTable, InfoNote, type Column } from "@/components/admin/ui";
 import { roleMatrix, permissions } from "@/data/admin-staff";
 import BottomCards from "../_components/BottomCards";
 
-type Row = (typeof roleMatrix)[number] & { index: number };
+type Row = (typeof roleMatrix)[number];
 
-// A-52 Role & Permission Matrix
-// Permissions are fixed in the backend for now; saving calls PUT /admin/roles (see backend-gaps.md).
+// A-52 Role & Permission Matrix. The API checks these itself, so this page only shows them.
 export default function RolesPage() {
-  const [matrix, setMatrix] = useState(roleMatrix.map((r) => r.allowed));
-
-  function toggle(row: number, col: number) {
-    setMatrix(matrix.map((allowed, r) => (r === row ? allowed.map((on, c) => (c === col ? !on : on)) : allowed)));
-  }
-
   const columns: Column<Row>[] = [
-    { label: "Permission", cell: (r) => <span className="font-medium text-ink">{r.role}</span> },
-    // one checkbox column per permission
+    { label: "Role", cell: (r) => <span className="font-medium text-ink">{r.role}</span> },
     ...permissions.map((perm, col) => ({
       label: perm,
       className: "w-[110px] text-center",
-      cell: (r: Row) => (
-        <input
-          type="checkbox"
-          checked={matrix[r.index][col]}
-          onChange={() => toggle(r.index, col)}
-          aria-label={`${r.role}: ${perm}`}
-          className="size-[18px] cursor-pointer accent-brand"
-        />
-      ),
+      cell: (r: Row) => <span className={r.allowed[col] ? "font-semibold text-[#027a50]" : "text-muted"}>{r.allowed[col] ? "Yes" : "No"}</span>,
     })),
   ];
 
   return (
     <>
-      <PageHeader
-        title="Role Permissions"
-        text="What each role can do"
-        back={{ href: "/admin/staff", label: "Staff, Roles & Audit" }}
-        actions={
-          <ConfirmAction
-            label="Save"
-            variant="primary"
-            title="Save role permissions"
-            done="Permissions saved"
-            confirmLabel="Save"
-            onConfirm={(reason) =>
-              api("/admin/roles", {
-                method: "PUT",
-                body: { roles: roleMatrix.map((r, i) => ({ role: r.role, allowed: permissions.filter((_, c) => matrix[i][c]) })), reason },
-              })
-            }
-          />
-        }
-      />
-
+      <PageHeader title="Role Permissions" text="What each role can do" back={{ href: "/admin/staff", label: "Staff, Roles & Audit" }} />
       <Card title="Permissions">
-        <DataTable rows={roleMatrix.map((r, index) => ({ ...r, index }))} rowKey={(r) => r.role} columns={columns} />
+        <DataTable rows={roleMatrix} rowKey={(r) => r.role} columns={columns} />
+        <div className="mt-4">
+          <InfoNote>Permissions are fixed for each role. To change what a person can do, change their role in the staff list.</InfoNote>
+        </div>
       </Card>
-
       <BottomCards />
     </>
   );

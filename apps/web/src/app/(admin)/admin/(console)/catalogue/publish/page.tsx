@@ -24,7 +24,7 @@ function sign(a: AuditEntry): "+" | "-" | "" {
 }
 
 // A-30 Catalogue publish preview & rollback
-// Catalogue versions / rollback are not in the backend yet (see backend-gaps.md); the list shows the latest saved changes.
+// Every publish keeps a copy on the server, rollback brings the last copy back.
 export default function PublishPage() {
   const { data, loading, error } = useAdminData<{ items: AuditEntry[] }>("/admin/audit?target_type=category&limit=10", ["catalogue."]);
 
@@ -40,7 +40,7 @@ export default function PublishPage() {
               label="Rollback"
               variant="danger"
               title="Roll back the catalogue"
-              text="The previous version goes back live in all apps. Past jobs keep their history. A reason is required for the audit log."
+              text="The last published version goes back live in all apps. Past jobs keep their history. A reason is required for the audit log."
               done="Catalogue rolled back"
               onConfirm={(reason) => api("/admin/catalogue/rollback", { body: { reason } })}
             />
@@ -75,7 +75,7 @@ export default function PublishPage() {
               ))}
             </ol>
             <div className="mt-4">
-              <InfoNote>Saved changes are already live. Rollback needs catalogue versions on the server.</InfoNote>
+              <InfoNote>Saved changes are already live. Publish keeps a copy, and rollback goes back to the last copy.</InfoNote>
             </div>
           </Card>
         }

@@ -37,7 +37,7 @@ class RescheduleController extends GetxController {
       await _repo.reschedule(job, when);
     } on ApiException catch (e) {
       saving.value = false;
-      AppToast.show(e.status == 404 ? 'Rescheduling is not available yet. Please chat with ${proName.split(' ').first}.' : e.message,
+      AppToast.show(e.message,
           error: true);
       return;
     }

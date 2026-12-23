@@ -43,6 +43,7 @@ from app.schemas.requests import (
 from app.schemas.views import iso, job_card, job_detail, lead_view, payment_view, pro_view, quote_view, review_view
 from app.services import jobs as job_service
 from app.services import work
+from app.services.accounts import check_otp
 from app.services.events import queue_event
 from app.services.platform import get_setting, new_code
 
@@ -172,6 +173,13 @@ def add_document(body: DocumentIn, pro: ProfessionalProfile = Depends(current_pr
 @router.patch("/me")
 def update_me(body: ProUpdate, pro: ProfessionalProfile = Depends(current_pro), db: Session = Depends(get_db)):
     changes = body.model_dump(exclude_unset=True)
+    code = changes.pop("code", None)
+    # before approval there is no money to protect, the first details come with the application
+    approved = pro.verification_status == ProStatus.APPROVED
+    if approved and "payout_method" in changes and changes["payout_method"] != pro.payout_method:
+        if not code:
+            raise ApiError(400, "CODE_REQUIRED", "Confirm this change with the code sent to your number.")
+        check_otp(db, pro.user.phone, code)
     if changes.get("is_online") and pro.verification_status != ProStatus.APPROVED:
         raise forbidden("You can go online after your account is verified.")
     for key, value in changes.items():

@@ -135,7 +135,11 @@ def create_job(db: Session, user: Profile, data) -> Job:
                         purpose="ISSUE", duration_seconds=m.duration_seconds))
 
     change_status(db, job, JobStatus.SUBMITTED, user.id, "created")
-    # AI review is pending for now, so confirmed requests go straight to matching
+    if data.ai_assessment_id:
+        from app.services.intake import save_choice
+
+        save_choice(db, user, data.ai_assessment_id, category.id, job.id)
+    # the customer confirmed the category, so the request goes straight to matching
     change_status(db, job, JobStatus.PENDING_MATCH, user.id, "matching_started")
     if get_setting(db, "auto_broadcast_leads"):
         from app.services.matching import broadcast_leads

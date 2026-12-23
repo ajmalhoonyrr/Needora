@@ -13,6 +13,7 @@ export type ApiPayment = {
   job_title: string;
   job_code: string;
   method: string;
+  test_mode?: boolean; // paid on the practice page, no real money
   amount: number;
   status: string;
   customer_confirmed_at: string | null;
@@ -45,6 +46,7 @@ export type ApiPayout = {
   amount: number;
   method: Record<string, string> | null;
   status: string;
+  test_money?: boolean; // the balance includes practice payments
   note: string | null;
   created_at: string;
 };

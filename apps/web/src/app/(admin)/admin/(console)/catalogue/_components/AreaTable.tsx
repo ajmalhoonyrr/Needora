@@ -11,7 +11,6 @@ import CatalogueFooter from "./CatalogueFooter";
 import LoadNote from "../../staff/_components/LoadNote";
 
 // A-54 service areas (zones). Click Yes/No to switch an area on or off.
-// Per-category availability is not stored by the backend yet (see backend-gaps.md).
 export default function AreaTable() {
   const { data, loading, error, reload } = useAdminData<{ items: ApiZone[] }>("/admin/zones", ["catalogue."]);
   const rows = data?.items ?? [];

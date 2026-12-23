@@ -26,7 +26,8 @@ Set `FCM_PROJECT_ID` and `FCM_SERVICE_ACCOUNT_FILE`.
 ## 4. Real contact numbers
 From the admin portal settings: `support_phone`, `support_email`, emergency numbers.
 
-## 5. Later (pending modules)
-- Gemini API key for the AI module (`GEMINI_API_KEY`).
-- Safepay sandbox merchant account for online payments.
+## 5. AI and payments
+- `GEMINI_API_KEY` is optional, it only makes the follow-up questions smarter.
+- Safepay sandbox merchant account, then `PAYMENT_PROVIDER=safepay` with the keys from `.env.example`.
+  Test it fully in the sandbox first, this adapter has not met a real account yet.
 - Legal review of the terms, privacy and safety text (seeded text is a draft).

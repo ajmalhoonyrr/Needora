@@ -93,6 +93,7 @@ class BriefController extends GetxController {
           voiceNotes: draft.voiceNotes,
           video: draft.video,
           language: draft.language,
+          aiResultId: draft.aiResultId,
         );
         draft.jobId = job.id;
       } on ApiException catch (e) {

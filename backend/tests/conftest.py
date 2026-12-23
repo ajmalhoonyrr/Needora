@@ -8,6 +8,8 @@ os.environ["AUTH_MODE"] = "dev"
 os.environ["STORAGE_MODE"] = "local"
 os.environ["OTP_COOLDOWN_SECONDS"] = "0"
 os.environ["OTP_PER_HOUR"] = "100"
+os.environ["PAYMENT_PROVIDER"] = "test"
+os.environ["GEMINI_API_KEY"] = ""
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402

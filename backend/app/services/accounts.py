@@ -6,11 +6,11 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
-from app.core.enums import ProStatus, Role
+from app.core.enums import AccountStatus, ProStatus, Role
 from app.core.errors import ApiError
 from app.core.security import check_password, hash_code, make_access_token, new_otp, normalise_phone
 from app.db.base import aware
-from app.db.models import OtpCode, ProfessionalProfile, Profile, UserRole
+from app.db.models import OtpCode, ProfessionalProfile, Profile, UserRole, UserSession
 
 log = logging.getLogger("needora.auth")
 
@@ -67,7 +67,7 @@ def check_otp(db: Session, phone: str, code: str):
     otp.used = True
 
 
-def verify_otp(db: Session, raw_phone: str, code: str, role: str) -> dict:
+def verify_otp(db: Session, raw_phone: str, code: str, role: str, device: str = "") -> dict:
     if role not in (Role.CUSTOMER, Role.PROFESSIONAL):
         raise ApiError(400, "BAD_ROLE", "Choose customer or professional mode.")
     phone = normalise_phone(raw_phone)
@@ -77,12 +77,25 @@ def verify_otp(db: Session, raw_phone: str, code: str, role: str) -> dict:
     is_new = user is None
     if is_new:
         user = create_profile(db, phone)
+    wake_up(user)
     add_role(db, user, role)
     if role == Role.PROFESSIONAL:
         ensure_pro_profile(db, user)
     user.last_seen_at = datetime.now(timezone.utc)
     db.commit()
-    return session_payload(user, is_new)
+    return session_payload(db, user, is_new, device)
+
+
+def wake_up(user: Profile):
+    """Signing in again brings back an account its owner had deactivated."""
+    if user.account_status == AccountStatus.DEACTIVATED:
+        user.account_status = AccountStatus.ACTIVE
+
+
+def sign_out_devices(db: Session, user: Profile, keep=None):
+    for row in db.scalars(select(UserSession).where(UserSession.user_id == user.id, UserSession.revoked_at.is_(None))):
+        if row.id != keep:
+            row.revoked_at = datetime.now(timezone.utc)
 
 
 def password_user(db: Session, raw_phone: str, password: str) -> Profile:
@@ -92,12 +105,13 @@ def password_user(db: Session, raw_phone: str, password: str) -> Profile:
     user = db.scalar(select(Profile).where(Profile.phone == phone))
     if user is None or not check_password(password, user.password_hash):
         raise ApiError(400, "WRONG_PASSWORD", "The number or password is not correct.")
+    wake_up(user)
     if user.account_status != "ACTIVE":
         raise ApiError(403, "ACCOUNT_BLOCKED", "This account is not active. Contact Needora support.")
     return user
 
 
-def password_login(db: Session, raw_phone: str, password: str, role: str) -> dict:
+def password_login(db: Session, raw_phone: str, password: str, role: str, device: str = "") -> dict:
     if role not in (Role.CUSTOMER, Role.PROFESSIONAL):
         raise ApiError(400, "BAD_ROLE", "Choose customer or professional mode.")
     user = password_user(db, raw_phone, password)
@@ -106,7 +120,7 @@ def password_login(db: Session, raw_phone: str, password: str, role: str) -> dic
         ensure_pro_profile(db, user)
     user.last_seen_at = datetime.now(timezone.utc)
     db.commit()
-    return session_payload(user)
+    return session_payload(db, user, device=device)
 
 
 def ensure_pro_profile(db: Session, user: Profile) -> ProfessionalProfile:
@@ -118,9 +132,15 @@ def ensure_pro_profile(db: Session, user: Profile) -> ProfessionalProfile:
     return pro
 
 
-def session_payload(user: Profile, is_new: bool = False) -> dict:
+def session_payload(db: Session, user: Profile, is_new: bool = False, device: str = "", session_id=None) -> dict:
+    """Token + user. Keeps the given session, or opens a new one for this device."""
+    if session_id is None:
+        row = UserSession(user_id=user.id, device=device[:80])
+        db.add(row)
+        db.commit()
+        session_id = row.id
     return {
-        "access_token": make_access_token(user.id, user.role_codes),
+        "access_token": make_access_token(user.id, user.role_codes, session_id),
         "token_type": "bearer",
         "expires_in": settings.access_token_minutes * 60,
         "is_new_user": is_new or not user.full_name,

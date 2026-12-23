@@ -66,7 +66,7 @@ export default function PaymentsPage() {
             columns={[
               { label: "Transaction", cell: (t) => <RowLink href={`/admin/payments/${t.id}`}>{t.code}</RowLink> },
               { label: "Job", cell: (t) => t.job_code },
-              { label: "Method", cell: (t) => (t.method === "CASH" ? "Cash" : "Online") },
+              { label: "Method", cell: (t) => (t.method === "CASH" ? "Cash" : t.test_mode ? <Pill tone="amber">Online (test)</Pill> : "Online") },
               { label: "Amount", cell: (t) => rupees(t.amount) },
               { label: "Date", cell: (t) => shortDate(t.created_at) },
               { label: "Status", cell: (t) => <Pill tone={moneyStatusTone(t.status)}>{label(t.status)}</Pill> },

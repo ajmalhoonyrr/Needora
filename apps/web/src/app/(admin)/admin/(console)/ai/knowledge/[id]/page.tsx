@@ -1,11 +1,31 @@
-import { PageHeader, ComingSoon } from "@/components/admin/ui";
+"use client";
 
-// A-34 Knowledge Item Editor (AI module not built yet)
+import { useParams } from "next/navigation";
+import { PageHeader, Card } from "@/components/admin/ui";
+import { useAdminData } from "@/lib/admin-api";
+import type { KnowledgeItem } from "@/data/admin-ai";
+import type { ApiCategory } from "@/data/admin-catalogue";
+import LoadNote from "../../../staff/_components/LoadNote";
+import KnowledgeForm from "./KnowledgeForm";
+
+// A-34 Knowledge Item Editor & Retrieval Test ("new" opens an empty form)
 export default function KnowledgeItemPage() {
+  const { id } = useParams<{ id: string }>();
+  const isNew = id === "new";
+  const item = useAdminData<KnowledgeItem>(isNew ? null : `/admin/ai/knowledge/${id}`, []);
+  const categories = useAdminData<{ items: ApiCategory[] }>("/admin/categories", []);
+  const ready = categories.data && (isNew || item.data);
+
   return (
     <>
-      <PageHeader title="Knowledge Item" text="Help article used by AI" back={{ href: "/admin/ai/knowledge", label: "Knowledge Base" }} />
-      <ComingSoon title="Article editor is on the way" text="Articles will be written and tested against AI retrieval here." />
+      <PageHeader title={isNew ? "New knowledge item" : (item.data?.title ?? "Knowledge item")} back={{ href: "/admin/ai/knowledge", label: "Knowledge Base" }} />
+      {ready ? (
+        <KnowledgeForm key={item.data?.id ?? "new"} item={item.data} categories={categories.data!.items} />
+      ) : (
+        <Card>
+          <LoadNote loading={categories.loading || item.loading} error={item.error ?? categories.error} />
+        </Card>
+      )}
     </>
   );
 }

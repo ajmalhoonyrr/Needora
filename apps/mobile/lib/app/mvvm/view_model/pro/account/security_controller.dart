@@ -6,6 +6,7 @@ import '../../../../custom_widgets/dialogs.dart';
 import '../../../../custom_widgets/password_sheet.dart';
 import '../../../../repository/pro_repository.dart';
 import '../../../../repository/session_repository.dart';
+import '../../../../services/api_client.dart';
 import '../../../view/pro/account/widgets/prompt_dialog.dart';
 import 'pro_settings_menu.dart';
 
@@ -15,12 +16,26 @@ class SecurityController extends GetxController {
 
   final ProRepository _repo;
 
-  final devices = <String>['This phone · Sahiwal · Active now', 'Samsung A54 · Lahore · 2 days ago'].obs;
+  /// Phones and browsers signed in to this account, from GET /me/sessions.
+  final devices = <Map<String, dynamic>>[].obs;
 
   RxString get phone => _repo.phone;
-  RxBool get biometric => _repo.biometric;
 
-  String get devicesLine => devices.length == 1 ? '1 device signed in' : '${devices.length} devices signed in';
+  String get devicesLine {
+    if (devices.isEmpty) return 'See where you are signed in';
+    return devices.length == 1 ? '1 device signed in' : '${devices.length} devices signed in';
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
+    _loadDevices().catchError((_) {});
+  }
+
+  Future<void> _loadDevices() async => devices.assignAll(await _session.loadDevices());
+
+  static String _deviceName(Map<String, dynamic> d) =>
+      d['current'] == true ? '${d['device']} · This device' : '${d['device']} · ${ProRepository.when(d['last_seen_at'])}';
 
   SessionRepository get _session => Get.find<SessionRepository>();
 
@@ -42,35 +57,49 @@ class SecurityController extends GetxController {
     );
     if (number == null) return;
     final formatted = '+92 ${number.substring(0, 3)} ${number.substring(3)}';
-    final verified = await PromptDialog.otp(formatted);
-    if (!verified) return;
+    try {
+      await _session.sendPhoneCode(number);
+      final code = await PromptDialog.otp(formatted);
+      if (code == null) return;
+      await _session.changePhone(number, code);
+    } on ApiException catch (e) {
+      AppToast.show(e.message, error: true);
+      return;
+    }
     phone.value = formatted;
-    AppToast.show('Phone number updated');
+    AppToast.show('Phone number updated. Use it the next time you sign in.');
   }
 
   Future<void> manageDevices() async {
+    try {
+      await _loadDevices();
+    } on ApiException catch (e) {
+      AppToast.show(e.message, error: true);
+      return;
+    }
     final i = await AppSheets.choose(
       title: 'Active devices',
       subtitle: 'Pick a device to sign it out.',
-      options: devices.toList(),
+      options: [for (final d in devices) _deviceName(d)],
       actionText: 'Sign out device',
     );
     if (i == null) return;
-    if (i == 0) {
+    final device = devices[i];
+    if (device['current'] == true) {
       AppToast.show('Use "Sign out this device" to sign out of this phone');
       return;
     }
-    final name = devices[i].split(' · ').first;
+    try {
+      await _session.signOutDevice(device['id'] as String);
+    } on ApiException catch (e) {
+      AppToast.show(e.message, error: true);
+      return;
+    }
     devices.removeAt(i);
-    AppToast.show('Signed out of $name');
+    AppToast.show('Signed out of ${device['device']}');
   }
 
   void openPrivacy() => Get.toNamed(AppRoutes.cPrivacy);
-
-  void setBiometric(bool on) {
-    biometric.value = on;
-    AppToast.show(on ? 'Biometric unlock turned on' : 'Biometric unlock turned off');
-  }
 
   Future<void> signOut() => ProSettingsMenu.signOut();
 

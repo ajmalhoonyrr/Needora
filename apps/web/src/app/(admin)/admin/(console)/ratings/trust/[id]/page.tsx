@@ -24,7 +24,6 @@ export default function TrustScorePage() {
   const change = newScore - pro.trust_score;
 
   async function recalculate(reason: string) {
-    // endpoint not in the backend yet (see backend-gaps.md)
     await api(`/admin/professionals/${id}/recalculate-trust`, { body: { reason } });
     reload();
   }

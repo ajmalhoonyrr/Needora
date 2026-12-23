@@ -49,7 +49,7 @@ app/
   schemas/       request bodies and the JSON views sent back
   services/      business rules (job flow, matching, visit/quote/work, notifications)
   integrations/  file storage (local / Supabase) and Firebase push
-  ai/            safety keyword rules (the classifier is pending)
+  ai/            category model, safety words, questions, knowledge search
 migrations/      Alembic
 scripts/seed.py  16 categories, Sahiwal areas, FAQs, policies, admin, demo data
 tests/           end to end API tests
@@ -103,9 +103,17 @@ booking, visit, quotes with versions, work progress, chat, cash payments, review
 support tickets, notifications (in-app + live + push ready), admin portal API, settings, audit log,
 website forms, file uploads, live updates.
 
-Pending (on purpose): AI intake / classifier / Gemini (`/ai/intake` returns `AI_NOT_READY`, only the
-safety keyword check works), online payment gateway and webhooks (`/payments/checkout` returns 501),
-Redis based rate limits for more than one server.
+AI (`app/ai`): a text model picks the service category from the customer's words (English, Urdu, Roman Urdu),
+danger words are checked first, unclear cases go to the admin review queue. `python -m app.ai.train` trains it
+again and writes `model/metrics.json`. The complaints in `dataset/` were written by the team, so the scores say
+nothing yet about real customers. With `GEMINI_API_KEY` set the follow-up questions come from Gemini, without it
+they come from `questions.py`.
+
+Online payment: `PAYMENT_PROVIDER=test` opens a practice page (no real money, refused when `APP_ENV=production`).
+`safepay` is written from their documentation but was never run against a real merchant account. A job counts as
+paid only after a signed event or a status check from our server.
+
+Pending: Redis based rate limits for more than one server, real payouts to bank or wallet, push and SMS keys.
 
 ## Going live
 

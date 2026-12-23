@@ -32,6 +32,8 @@ class ProfessionalProfile(IdMixin, TimeMixin, Base):
     live_longitude: Mapped[float | None] = mapped_column(Float)
     live_updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     payout_method: Mapped[dict] = mapped_column(JSON, default=dict)
+    sub_skills: Mapped[list] = mapped_column(JSON, default=list)
+    equipment: Mapped[list] = mapped_column(JSON, default=list)
 
     rating_avg: Mapped[float] = mapped_column(Float, default=0)
     rating_count: Mapped[int] = mapped_column(Integer, default=0)

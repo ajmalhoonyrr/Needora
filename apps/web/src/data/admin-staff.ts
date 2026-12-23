@@ -78,7 +78,7 @@ export const generalFields: { key: string; label: string; type?: string }[] = [
   { key: "platform_fee_percent", label: "Platform fee (%)", type: "number" },
 ];
 
-// on/off settings shown in the "Switches" card (ai_enabled stays off until the AI module is ready)
+// on/off settings shown in the "Switches" card (the AI switches are on the AI safety page)
 export const settingSwitches: { key: string; label: string; text?: string }[] = [
   { key: "auto_broadcast_leads", label: "Auto-send leads", text: "Send new requests to the top 5 pros" },
   { key: "arrival_code_required", label: "Arrival code", text: "Pro enters the customer's 4 digit code" },

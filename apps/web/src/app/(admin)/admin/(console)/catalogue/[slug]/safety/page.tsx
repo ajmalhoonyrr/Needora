@@ -12,7 +12,6 @@ import LoadNote from "../../../staff/_components/LoadNote";
 import { useCategory } from "../../_components/useCategory";
 
 // A-28 Category safety policy editor
-// High-risk tags + safety note come from the category. The on/off rules have no table yet (see backend-gaps.md).
 export default function SafetyEditorPage() {
   const { category, loading, error } = useCategory();
   const rules = useAdminData<{ items: SafetyRule[] }>(category ? `/admin/categories/${category.id}/safety-rules` : null, ["catalogue."]);

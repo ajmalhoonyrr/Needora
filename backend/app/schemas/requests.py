@@ -1,6 +1,6 @@
 import uuid
 from datetime import datetime
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -117,6 +117,7 @@ class JobCreate(BaseModel):
     preferred_to: datetime | None = None
     media: list[MediaRef] = []
     customer_confirmed_category: bool = False
+    ai_assessment_id: uuid.UUID | None = None
 
 
 class RequestPro(BaseModel):
@@ -214,6 +215,9 @@ class AreaIn(BaseModel):
     radius_km: float = Field(default=10, ge=1, le=50)
 
 
+ShortText = Annotated[str, Field(max_length=60)]
+
+
 class ProUpdate(BaseModel):
     public_name: str | None = None
     bio: str | None = None
@@ -223,6 +227,9 @@ class ProUpdate(BaseModel):
     working_hours: dict | None = None
     max_concurrent_jobs: int | None = Field(default=None, ge=1, le=10)
     payout_method: dict | None = None
+    sub_skills: list[ShortText] | None = Field(default=None, max_length=40)
+    equipment: list[ShortText] | None = Field(default=None, max_length=40)
+    code: str | None = Field(default=None, max_length=8)  # needed to change where the money goes
     base_latitude: float | None = None
     base_longitude: float | None = None
 
@@ -446,3 +453,54 @@ class ReasonOnlyIn(BaseModel):
 class InviteIn(BaseModel):
     phone: str
     name: str | None = None
+
+
+# ---------- AI ----------
+
+class AiIntakeIn(BaseModel):
+    description: str = Field(default="", max_length=1000)
+    category_slug: str | None = Field(default=None, max_length=40)  # set when the customer already chose a service
+
+
+class AiFeedbackIn(BaseModel):
+    assessment_id: uuid.UUID
+    category_id: uuid.UUID
+
+
+class AiReviewIn(BaseModel):
+    decision: Literal["APPROVED", "CORRECTED", "UNSUPPORTED", "QUEUE"]
+    category_id: uuid.UUID | None = None
+    note: str = Field(default="", max_length=300)
+
+
+class AiTestIn(BaseModel):
+    text: str = Field(min_length=3, max_length=1000)
+
+
+class KnowledgeIn(BaseModel):
+    title: str = Field(min_length=4, max_length=120)
+    body: str = Field(min_length=20, max_length=5000)
+    category_id: uuid.UUID | None = None
+    language: Literal["en", "ur", "roman"] = "en"
+    tags: str = Field(default="", max_length=200)
+    source: str = Field(default="", max_length=200)
+    status: Literal["DRAFT", "PUBLISHED", "RETIRED"] = "DRAFT"
+
+
+# ---------- online payment, account ----------
+
+class CheckoutIn(BaseModel):
+    payment_id: uuid.UUID
+    channel: Literal["CARD", "JAZZCASH", "EASYPAISA"] = "CARD"
+
+
+class PhoneChangeIn(BaseModel):
+    phone: str = Field(max_length=20)
+
+
+class PhoneVerifyIn(PhoneChangeIn):
+    code: str = Field(max_length=8)
+
+
+class WaitlistIn(BaseModel):
+    category_slug: str = Field(max_length=40)

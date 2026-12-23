@@ -44,7 +44,7 @@ export const catalogueLinks = [
 
 export const priceUnits = ["Per job", "Per hour", "Per point", "Per sq ft"];
 
-// ---- A-27 skills (no skills table in the backend yet, see backend-gaps.md) ----
+// ---- A-27 skills ----
 
 export type SkillRow = { name: string; category_slug: string; docs: string; status: "Active" | "Draft" };
 
@@ -54,11 +54,11 @@ export const checklist = [
   { title: "Police clearance", text: "High-risk skills" },
 ];
 
-// ---- A-28 safety rules (no table yet) ----
+// ---- A-28 safety rules ----
 
 export type SafetyRule = { label: string; on: boolean };
 
-// ---- A-29 question templates (no table yet) ----
+// ---- A-29 question templates ----
 
 export type QuestionRow = { question: string; type: string; required: boolean; usedIn: string; status: "Active" | "Draft" };
 export const questionTypes = ["Choice", "Yes / No", "Photo", "Short text"];

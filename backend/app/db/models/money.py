@@ -87,6 +87,24 @@ class Payment(IdMixin, TimeMixin, Base):
     job: Mapped[Job] = relationship(lazy="joined")
 
 
+class PaymentCheckout(IdMixin, Base):
+    """One try to pay online. A payment can have a few of these if earlier ones failed."""
+
+    __tablename__ = "payment_checkouts"
+
+    payment_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("payments.id"), index=True)
+    provider: Mapped[str] = mapped_column(String(30))
+    ref: Mapped[str] = mapped_column(String(120), unique=True)
+    channel: Mapped[str] = mapped_column(String(20))
+    amount: Mapped[int] = mapped_column(Integer)
+    currency: Mapped[str] = mapped_column(String(3))
+    url: Mapped[str] = mapped_column(Text)
+    # OPEN, PAID, FAILED, CANCELLED or EXPIRED
+    status: Mapped[str] = mapped_column(String(20), default="OPEN")
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 class PaymentEvent(IdMixin, Base):
     __tablename__ = "payment_events"
 

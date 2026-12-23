@@ -15,17 +15,18 @@ class CompletionController extends GetxController {
 
   final ProRepository _pro;
 
-  /// 0 cash received, 1 paid online (online payment is not ready yet).
-  final method = 0.obs;
   final submitting = false.obs;
 
   int get visitFee => _pro.currentVisitFee;
 
   String get status => _pro.currentStatus;
   Map<String, dynamic>? get payment => _pro.payment;
-  bool get cashDue => payment?['status'] == 'CASH_DUE';
+  /// The customer opened the payment page. Cash is still possible until it is paid.
+  bool get payingOnline => payment?['status'] == 'INITIATED';
+  bool get paidOnline => payment?['status'] == 'PAID';
+  bool get cashDue => payment?['status'] == 'CASH_DUE' || payingOnline;
   bool get waiting => status == 'COMPLETION_REQUESTED';
-  bool get closed => status == 'CLOSED' || payment?['status'] == 'CASH_CONFIRMED';
+  bool get closed => status == 'CLOSED' || payment?['status'] == 'CASH_CONFIRMED' || paidOnline;
 
   String get buttonLabel {
     if (cashDue) return 'Confirm cash received';
@@ -50,13 +51,12 @@ class CompletionController extends GetxController {
     ];
   }
 
-  void setMethod(int i) {
-    if (i == 1) {
-      AppToast.show('Online payment is coming soon. Collect cash for now.');
-      return;
-    }
-    method.value = 0;
+  String get onlineText {
+    if (paidOnline) return 'Paid, added to your balance';
+    return payingOnline ? 'The customer is on the payment page' : 'The customer can pay in their app';
   }
+
+  void onlineInfo() => AppToast.show('The customer pays from their app. This screen updates by itself.');
 
   Future<void> submit() async {
     if (submitting.value || waiting || closed) return;

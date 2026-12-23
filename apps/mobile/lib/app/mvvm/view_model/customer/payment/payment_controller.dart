@@ -7,9 +7,8 @@ import '../../../../repository/customer_repository.dart';
 import '../../../../services/api_client.dart';
 import '../../../model/models.dart';
 
-/// C-23 Payment. Only cash works for now: the customer marks the cash as
-/// paid and the job closes when the pro confirms it in his app. Card and
-/// wallet open the gateway screen which says they are coming soon.
+/// C-23 Payment. Cash: the customer marks it as paid and the job closes when
+/// the pro confirms it in his app. Card and wallet go on to the gateway screen.
 class PaymentController extends GetxController {
   PaymentController({CustomerRepository? repo}) : _repo = repo ?? Get.find<CustomerRepository>();
 
@@ -23,6 +22,8 @@ class PaymentController extends GetxController {
 
   CustomerJob get job => _repo.job(jobId);
 
+  RxBool get online => _repo.onlinePayment;
+
   int get amountDue => job.paymentAmount ?? job.quoteTotal;
 
   String get proFirst => _repo.pro(job.proId).firstName;
@@ -34,6 +35,9 @@ class PaymentController extends GetxController {
     jobId = args['jobId'] as String? ?? _repo.currentJobId.value;
     method.value = args['method'] as int? ?? 2;
     _repo.loadJob(jobId).catchError((_) => job);
+    _repo.loadPaymentOptions().then((_) {
+      if (!online.value) method.value = 2;
+    });
   }
 
   Future<void> pay() async {

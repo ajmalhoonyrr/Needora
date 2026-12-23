@@ -104,6 +104,8 @@ def pro_view(p: ProfessionalProfile, db: Session) -> dict:
         "working_hours": p.working_hours,
         "max_concurrent_jobs": p.max_concurrent_jobs,
         "payout_method": p.payout_method,
+        "sub_skills": p.sub_skills,
+        "equipment": p.equipment,
         "trust_score": p.trust_score,
         "jobs_cancelled": p.jobs_cancelled,
         "leads_received": p.leads_received,
@@ -199,6 +201,7 @@ def payment_view(p: Payment, side: str = "customer") -> dict:
         "pro_confirmed_at": iso(p.pro_confirmed_at),
         "settled_at": iso(p.settled_at),
         "refunded_amount": p.refunded_amount,
+        "test_mode": p.provider == "test",
         "created_at": iso(p.created_at),
     }
     if side in ("pro", "staff"):

@@ -29,6 +29,8 @@ export type AdminPro = {
   submitted_at: string | null;
   approved_at: string | null;
   skills: ProSkill[];
+  sub_skills: string[];
+  equipment: string[];
   areas: { id: string; city: string; area_name: string }[];
 };
 

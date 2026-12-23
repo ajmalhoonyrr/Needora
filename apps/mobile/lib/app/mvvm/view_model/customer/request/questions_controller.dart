@@ -6,13 +6,6 @@ import '../../../../custom_widgets/dialogs.dart';
 import '../../../../repository/customer_repository.dart';
 import '../../../model/models.dart';
 
-class AiQuestion {
-  const AiQuestion(this.text, this.options);
-
-  final String text;
-  final List<String> options;
-}
-
 /// C-12 AI Follow-up Questions.
 class QuestionsController extends GetxController {
   QuestionsController({CustomerRepository? repo}) : _repo = repo ?? Get.find<CustomerRepository>();
@@ -30,7 +23,7 @@ class QuestionsController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    questions = _questionsFor(draft.category);
+    questions = draft.questions.isEmpty ? _basic : draft.questions;
     answers.assignAll(List.filled(questions.length, -1));
     // Coming back from the assessment keeps earlier answers.
     for (var i = 0; i < questions.length; i++) {
@@ -40,26 +33,11 @@ class QuestionsController extends GetxController {
     noteController.text = draft.note;
   }
 
-  List<AiQuestion> _questionsFor(String category) {
-    const howLong = AiQuestion('How long has it been happening?', ['Today', 'A few days', 'Over a week']);
-    switch (category) {
-      case 'Plumbing':
-        return const [
-          AiQuestion('Where is the leak?', ['Under the sink', 'Bathroom', 'Wall or ceiling', 'Outside pipe']),
-          howLong,
-        ];
-      case 'Electrical':
-        return const [
-          AiQuestion('Where is the problem?', ['Switchboard', 'Wiring', 'Main breaker', 'An appliance']),
-          howLong,
-        ];
-      default:
-        return const [
-          AiQuestion('Where is the problem?', ['Kitchen', 'Bathroom', 'Bedroom', 'Outside']),
-          howLong,
-        ];
-    }
-  }
+  /// Used when the server could not send its questions.
+  static const _basic = [
+    AiQuestion('What type of place is it?', ['House', 'Flat', 'Shop or office']),
+    AiQuestion('How long has it been happening?', ['Today', 'A few days', 'Over a week']),
+  ];
 
   bool get allAnswered => !answers.contains(-1);
 

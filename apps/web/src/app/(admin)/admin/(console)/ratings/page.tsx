@@ -24,7 +24,6 @@ export default function RatingsPage() {
   const lowTrust = (pros.data?.items ?? []).filter((p) => p.trust_score < 60).length;
 
   async function recalculate(reason: string) {
-    // endpoint not in the backend yet (see backend-gaps.md)
     await api("/admin/trust/recalculate", { body: { reason } });
     pros.reload();
   }

@@ -6,8 +6,7 @@ import '../../../../config/utils.dart';
 import '../../../../repository/customer_repository.dart';
 import '../../../model/models.dart';
 
-/// C-13 Assessment. The AI classifier is pending, so this shows what the
-/// customer told us and the category they confirmed.
+/// C-13 Assessment: the service the customer confirmed and what they told us.
 class AssessmentController extends GetxController {
   AssessmentController({CustomerRepository? repo}) : _repo = repo ?? Get.find<CustomerRepository>();
 

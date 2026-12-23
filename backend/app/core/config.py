@@ -36,13 +36,14 @@ class Settings(BaseSettings):
     fcm_project_id: str = ""
     fcm_service_account_file: str = ""
 
-    # AI module is still pending, keep it switched off for now
-    ai_enabled: bool = False
+    # optional: better follow-up questions. The category classifier works without it
     gemini_api_key: str = ""
     gemini_model: str = "gemini-3.1-flash-lite"
 
+    # "" = cash only, "test" = practice checkout page, "safepay" = hosted Safepay checkout
     payment_provider: str = ""
     payment_mode: str = "sandbox"
+    payment_public_key: str = ""
     payment_secret_key: str = ""
     payment_webhook_secret: str = ""
 

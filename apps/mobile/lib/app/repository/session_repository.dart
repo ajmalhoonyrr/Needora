@@ -168,6 +168,29 @@ class SessionRepository {
     await updateProfile({'avatar_path': stored});
   }
 
+  // Number, devices and pausing the account
+
+  Future<void> sendPhoneCode(String phone) => _api.post('/me/phone/request', {'phone': '0${phone.replaceAll(' ', '')}'});
+
+  /// POST /me/phone/verify. The number is the login, so the server checks the code.
+  Future<void> changePhone(String phone, String code) async {
+    final me = await _api.post('/me/phone/verify', {'phone': '0${phone.replaceAll(' ', '')}', 'code': code});
+    _applyUser(me as Map<String, dynamic>);
+  }
+
+  Future<List<Map<String, dynamic>>> loadDevices() async {
+    final res = await _api.get('/me/sessions') as Map;
+    return List<Map<String, dynamic>>.from(res['items'] as List);
+  }
+
+  Future<void> signOutDevice(String id) => _api.delete('/me/sessions/$id');
+
+  /// POST /me/deactivate. Signing in again brings the account back.
+  Future<String> deactivate() async {
+    final res = await _api.post('/me/deactivate') as Map;
+    return (res['message'] as String?) ?? 'Your account is paused.';
+  }
+
   /// DELETE /me. Returns the message from the server.
   Future<String> requestDeletion() async {
     final res = await _api.delete('/me') as Map;

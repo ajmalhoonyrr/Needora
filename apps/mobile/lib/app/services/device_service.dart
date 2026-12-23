@@ -133,6 +133,9 @@ class DeviceService {
   static Future<bool> showOnMap(String place) =>
       _open(Uri.https('www.google.com', '/maps/search/', {'api': '1', 'query': place}), 'Could not open maps.');
 
+  /// Opens a web page in the browser, e.g. the payment page.
+  static Future<bool> openLink(String url) => _open(Uri.parse(url), 'Could not open the page.');
+
   /// Opens this app's page in the phone settings.
   static Future<bool> openSettings() => openAppSettings();
 

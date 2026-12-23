@@ -1,4 +1,5 @@
 import uuid
+from datetime import datetime, timedelta, timezone
 
 from fastapi import Depends, Header
 from sqlalchemy import select
@@ -8,7 +9,8 @@ from app.core.config import settings
 from app.core.enums import AccountStatus, Role
 from app.core.errors import ApiError, forbidden
 from app.core.security import read_token
-from app.db.models import ProfessionalProfile, Profile
+from app.db.base import aware
+from app.db.models import ProfessionalProfile, Profile, UserSession
 from app.db.session import get_db
 
 
@@ -34,7 +36,22 @@ def user_from_token(db: Session, token: str) -> Profile:
         raise ApiError(401, "UNAUTHENTICATED", "Account not found. Please sign in again.")
     if user.account_status != AccountStatus.ACTIVE:
         raise ApiError(403, "ACCOUNT_SUSPENDED", "This account is not active. Contact Needora support.")
+    _check_session(db, user, claims.get("sid"))
     return user
+
+
+def _check_session(db: Session, user: Profile, sid: str | None):
+    user.session_id = None
+    if not sid:
+        return  # Supabase tokens and tokens from before this feature have no session row
+    row = db.get(UserSession, uuid.UUID(sid))
+    if row is None or row.revoked_at or row.user_id != user.id:
+        raise ApiError(401, "SIGNED_OUT", "You were signed out on this device. Please sign in again.")
+    user.session_id = row.id
+    now = datetime.now(timezone.utc)
+    if now - aware(row.last_seen_at) > timedelta(minutes=10):
+        row.last_seen_at = now
+        db.commit()
 
 
 def current_user(authorization: str | None = Header(default=None), db: Session = Depends(get_db)) -> Profile:

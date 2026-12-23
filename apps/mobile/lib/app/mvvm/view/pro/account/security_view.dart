@@ -54,14 +54,6 @@ class SecurityView extends GetView<SecurityController> {
           tone: Tone.green,
           onTap: controller.openPrivacy,
         ),
-        Obx(
-          () => ToggleTile(
-            title: 'Biometric unlock',
-            subtitle: 'Use fingerprint or face',
-            value: controller.biometric.value,
-            onChanged: controller.setBiometric,
-          ),
-        ),
       ],
     );
   }

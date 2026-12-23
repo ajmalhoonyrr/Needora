@@ -11,7 +11,6 @@ import LoadNote from "../../../staff/_components/LoadNote";
 import { useCategory } from "../../_components/useCategory";
 
 // A-27 Skill & verification profile editor
-// GET /admin/skills is not in the backend yet (see backend-gaps.md).
 export default function SkillsEditorPage() {
   const { category, data: categories, loading, error } = useCategory();
   const skills = useAdminData<{ items: SkillRow[] }>("/admin/skills", ["catalogue."]);

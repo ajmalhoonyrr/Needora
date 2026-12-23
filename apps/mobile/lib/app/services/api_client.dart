@@ -36,6 +36,8 @@ class ApiClient {
 
   Map<String, String> _headers([Map<String, String>? extra]) => {
         'Content-Type': 'application/json',
+        // shown in the "Active devices" list
+        'X-Device-Name': Platform.isIOS ? 'iPhone' : 'Android phone',
         if (hasToken) 'Authorization': 'Bearer $token',
         ...?extra,
       };

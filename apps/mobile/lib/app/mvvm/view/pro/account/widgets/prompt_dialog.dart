@@ -54,9 +54,9 @@ class PromptDialog extends StatefulWidget {
     );
   }
 
-  /// The 4 digit code step used before saving payout or phone changes.
-  static Future<bool> otp(String sentTo) async {
-    final code = await show(
+  /// Asks for the 4 digit code. The server checks it, null means cancelled.
+  static Future<String?> otp(String sentTo) {
+    return show(
       title: 'Enter the code',
       message: 'We sent a 4 digit code to $sentTo.',
       label: 'OTP code',
@@ -65,7 +65,6 @@ class PromptDialog extends StatefulWidget {
       digits: 4,
       validator: (v) => RegExp(r'^\d{4}$').hasMatch(v) ? null : 'Enter the 4 digit code',
     );
-    return code != null;
   }
 
   @override

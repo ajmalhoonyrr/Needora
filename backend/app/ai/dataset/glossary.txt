@@ -1,0 +1,17 @@
+# Words customers use for each trade. Only used for training, never for testing.
+electrical: electrician, bijli wala, switchboard, socket, plug, wiring, wire, circuit breaker, MCB, fuse, fan, pankha, bulb, tube light, LED, chandelier, fanoos, current, voltage, short circuit, phase, earthing, meter, doorbell, الیکٹریشن, بجلی, تار, سوئچ, بلب, پنکھا
+plumbing: plumber, tap, nalka, tooti, faucet, pipe, drain, naali, gutter, sewer, toilet, commode, flush, wash basin, sink, shower, bathroom fitting, sanitary, float valve, water tank, blockage, پلمبر, نلکا, پائپ, نالی, گٹر, کموڈ, واش بیسن
+ac: AC, air conditioner, aircon, split AC, inverter AC, window AC, cooling, thandi hawa, compressor, outdoor unit, indoor unit, gas refill, AC service, AC installation, cassette, freon, AC remote, اے سی, کولنگ, ائیر کنڈیشنر
+cleaning: cleaner, safai, deep cleaning, maid, housekeeping, dusting, mopping, sweeping, jharoo, pocha, kitchen cleaning, bathroom cleaning, floor, farsh, windows, stains, move in, move out, janitor, صفائی, جھاڑو, پوچا, فرش
+appliances: washing machine, fridge, refrigerator, freezer, microwave, oven, dishwasher, dryer, dispenser, blender, juicer, iron, istri, cooking range, spin, drum, appliance repair, فریج, واشنگ مشین, اوون, استری, فریزر
+painting: painter, paint, rang, colour, color, whitewash, safedi, distemper, emulsion, enamel, primer, putty, polish, varnish, weather shield, wall design, peeling paint, پینٹ, رنگ, سفیدی, پالش, پینٹر
+sofa: sofa, couch, carpet, qaleen, rug, mattress, gadda, upholstery, cushion, shampoo wash, dry cleaning, stain, daagh, curtains, chair cleaning, صوفہ, قالین, گدا, کارپٹ, میٹرس
+solar_wash: solar panel washing, panel cleaning, solar plate dhulai, wash panels, dusty panels, bird droppings on panels, solar cleaning plan, panels saaf, solar panel safai, سولر دھلائی, پینل صفائی
+carpentry: carpenter, barhai, wood, lakri, door, darwaza, cabinet, almari, wardrobe, cupboard, shelf, bed, palang, furniture, table, chair, drawer, daraz, lock, taala, hinge, kabza, window frame, curtain rod, بڑھئی, دروازہ, الماری, لکڑی, تالا, میز
+solar: solar system, solar installation, UPS, inverter, battery, backup, load shedding, net metering, hybrid inverter, charge controller, lithium battery, kw system, on grid, solar structure, یو پی ایس, انورٹر, بیٹری, سولر سسٹم
+cctv: CCTV, camera, security camera, DVR, NVR, recording, surveillance, wifi, router, internet, network, LAN cable, ethernet, extender, access point, intercom, video door phone, کیمرہ, وائی فائی, انٹرنیٹ, راؤٹر
+pumps: water pump, water motor, pani ki motor, donkey pump, submersible, bore, borewell, pressure pump, booster pump, winding, foot valve, tube well, suction, prime, horsepower motor, موٹر, پمپ, بور, وائنڈنگ
+geyser: geyser, water heater, hot water, garam pani, instant geyser, gas heater, room heater, pilot, burner, thermostat, heating element, lukewarm, گیزر, ہیٹر, گرم پانی, برنر
+generator: generator, genset, petrol engine, diesel generator, changeover switch, self start, recoil, carburettor, spark plug, oil change generator, gas kit, ATS, جنریٹر, چینج اوور
+seepage: seepage, seelan, damp, dampness, moisture, nami, waterproofing, roof leak, chhat tapakna, wet wall, mould, fungus, rain water, slab leakage, heat proofing, membrane, kallar, shora, سیلن, نمی, واٹر پروفنگ, چھت ٹپکنا
+pest: pest control, cockroach, laal baig, termite, deemak, mosquito, machar, rat, mouse, choohay, bed bugs, khatmal, ants, cheenti, lizard, chipkali, insects, keeray, bugs, fumigation, spray, wasp, bees, flies, دیمک, مچھر, چوہے, کاکروچ, کیڑے, کھٹمل

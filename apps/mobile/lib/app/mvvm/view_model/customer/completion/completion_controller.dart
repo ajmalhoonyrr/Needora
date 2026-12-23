@@ -67,10 +67,15 @@ class CompletionController extends GetxController {
       confirming.value = false;
     }
 
+    await _repo.loadPaymentOptions();
+    if (!_repo.onlinePayment.value) {
+      Get.toNamed(AppRoutes.cPayment, arguments: {'jobId': jobId, 'method': 2});
+      return;
+    }
     final method = await AppSheets.choose(
       title: 'How will you pay?',
-      subtitle: 'Online payment is coming soon. For now please pay cash to the professional.',
-      options: const ['Online payment (coming soon)', 'Cash on completion'],
+      subtitle: 'Pay online now or give cash to the professional.',
+      options: const ['Card or mobile wallet', 'Cash on completion'],
       initial: 1,
       actionText: 'Continue',
     );

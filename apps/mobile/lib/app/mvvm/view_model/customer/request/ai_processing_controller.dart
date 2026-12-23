@@ -8,29 +8,28 @@ import '../../../../custom_widgets/dialogs.dart';
 import '../../../../repository/customer_repository.dart';
 import '../catalogue/category_router.dart';
 
-/// C-11 AI Processing. The AI module on the backend is still pending, so
-/// this runs the backend safety check (gas, fire, shock) and then makes
-/// sure the customer has picked the service category.
+/// C-11 AI Processing. The backend checks for danger words, suggests a
+/// service and sends the follow-up questions. The customer always confirms
+/// the service before going on.
 class AiProcessingController extends GetxController {
   AiProcessingController({CustomerRepository? repo}) : _repo = repo ?? Get.find<CustomerRepository>();
 
   final CustomerRepository _repo;
 
-  static const _titles = ['Reading your description', 'Reviewing your photos', 'Checking for safety risks', 'Preparing questions'];
+  static const _titles = ['Reading your description', 'Checking for safety risks', 'Finding the right service', 'Preparing questions'];
 
   /// Index of the step being worked on. Equal to the step count when finished.
   final current = 0.obs;
   Timer? _timer;
-  Future<void>? _safety;
+  Future<void>? _intake;
 
   List<TimelineStep> get steps {
-    final noPhotos = _repo.draft.photos.isEmpty;
     return [
       for (var i = 0; i < _titles.length; i++)
         TimelineStep(
           _titles[i],
           i < current.value
-              ? (i == 1 && noPhotos ? 'No photos added' : 'Done')
+              ? 'Done'
               : i == current.value
                   ? 'In progress'
                   : 'Next',
@@ -46,7 +45,7 @@ class AiProcessingController extends GetxController {
   @override
   void onReady() {
     super.onReady();
-    _safety = _repo.checkSafety();
+    _intake = _repo.runIntake();
     _timer = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
   }
 
@@ -59,13 +58,14 @@ class AiProcessingController extends GetxController {
   }
 
   Future<void> _finish() async {
-    await _safety;
+    await _intake;
+    if (isClosed) return;
     final draft = _repo.draft;
-    if (draft.categoryId == null) _guessCategory();
-    if (draft.categoryId == null && !await _pickCategory()) {
+    if (draft.categoryId == null && !await _confirmGuess() && !await _pickCategory()) {
       Get.back();
       return;
     }
+    if (draft.questionsFor != draft.categoryId) await _repo.loadQuestions(draft.categoryId!);
     if (draft.emergency) {
       draft.risky = true;
       draft.severity = 'Emergency';
@@ -73,21 +73,26 @@ class AiProcessingController extends GetxController {
     Get.offNamed(AppRoutes.cQuestions);
   }
 
-  /// Small keyword check so the customer only has to confirm the service.
-  void _guessCategory() {
-    final text = _repo.draft.description.toLowerCase();
-    String? id;
-    if (RegExp(r'spark|switch|wire|wiring|socket|breaker|bijli').hasMatch(text)) {
-      id = 'electrical';
-    } else if (RegExp(r'leak|tap|pipe|drain|nalka').hasMatch(text)) {
-      id = 'plumbing';
-    } else if (RegExp(r'\bac\b|cooling|air condition').hasMatch(text)) {
-      id = 'ac';
-    } else if (RegExp(r'geyser|heater').hasMatch(text)) {
-      id = 'geyser';
-    }
-    if (id == null || !_repo.categories.any((c) => c.id == id)) return;
-    CategoryRouter.useCategory(_repo.draft, _repo.category(id));
+  /// Shows the one or two services the AI thinks fit. False when it had no
+  /// good guess or the customer wants to pick from the full list.
+  Future<bool> _confirmGuess() async {
+    if (_repo.categories.isEmpty) await _repo.loadCategories().catchError((_) {});
+    final guesses = [
+      for (final slug in _repo.draft.aiGuesses)
+        for (final c in _repo.categories)
+          if (c.id == slug) c,
+    ];
+    if (guesses.isEmpty) return false;
+    final picked = await AppSheets.choose(
+      title: guesses.length == 1 ? 'Is this the right service?' : 'Which one fits better?',
+      subtitle: 'Suggested by AI from your description. You decide.',
+      options: [for (final c in guesses) c.name, 'Another service'],
+      initial: guesses.length == 1 ? 0 : null,
+      actionText: 'Continue',
+    );
+    if (picked == null || picked >= guesses.length) return false;
+    CategoryRouter.useCategory(_repo.draft, guesses[picked]);
+    return true;
   }
 
   Future<bool> _pickCategory() async {

@@ -71,7 +71,6 @@ export default function CataloguePage() {
             text="New top-level categories need Super Admin approval. Describe the category and why it is needed."
             confirmLabel="Send request"
             done="Request sent to Super Admin"
-            // no create endpoint yet, see backend-gaps.md
             onConfirm={(reason) => api("/admin/categories/requests", { body: { note: reason } })}
           />
         }

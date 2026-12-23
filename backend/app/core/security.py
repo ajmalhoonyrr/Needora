@@ -10,11 +10,12 @@ from app.core.config import settings
 from app.core.errors import ApiError
 
 
-def make_access_token(user_id: uuid.UUID, roles: list[str]) -> str:
+def make_access_token(user_id: uuid.UUID, roles: list[str], session_id: uuid.UUID) -> str:
     now = datetime.now(timezone.utc)
     payload = {
         "sub": str(user_id),
         "roles": roles,
+        "sid": str(session_id),
         "iss": "needora-api",
         "aud": "needora",
         "iat": now,

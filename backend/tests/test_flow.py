@@ -235,7 +235,7 @@ def test_website_forms_and_settings(client):
     r = client.patch(f"{API}/admin/settings/support_phone", headers=admin, json={"value": "+92 300 0000000", "reason": "Pilot number"})
     assert r.status_code == 200
     assert client.get(f"{API}/public/config").json()["support_phone"] == "+92 300 0000000"
-    assert client.patch(f"{API}/admin/settings/ai_enabled", headers=admin, json={"value": True, "reason": "try"}).status_code == 409
+    assert client.patch(f"{API}/admin/settings/ai_enabled", headers=admin, json={"value": True, "reason": "try"}).status_code == 200
     assert len(client.get(f"{API}/faqs").json()["items"]) >= 5
     assert client.get(f"{API}/pages/privacy").json()["title"] == "Privacy Policy"
 
@@ -256,12 +256,15 @@ def test_websocket_receives_events(client):
         assert event["type"] in ("notification.new", "ticket.updated")
 
 
-def test_ai_is_pending_but_safety_works(client):
-    customer = login(client, "+923001234567")
-    r = client.post(f"{API}/ai/intake", headers=customer, json={"description": "tap leaking"})
-    assert r.status_code == 503 and r.json()["error"]["code"] == "AI_NOT_READY"
-    r = client.post(f"{API}/ai/intake", headers=customer, json={"description": "there is a gas smell in kitchen"})
-    assert r.json()["status"] == "EMERGENCY"
+def test_catalogue_rollback(client):
+    admin = staff_login(client)
+    cat = _category(client, "painting")
+    assert client.post(f"{API}/admin/catalogue/publish", headers=admin, json={"reason": "First version"}).status_code == 200
+    client.patch(f"{API}/admin/categories/{cat['id']}", headers=admin, json={"visit_fee": 999, "reason": "Wrong fee"})
+    assert _category(client, "painting")["visit_fee"] == 999
+    r = client.post(f"{API}/admin/catalogue/rollback", headers=admin, json={"reason": "Undo"})
+    assert r.status_code == 200 and r.json()["changes"] == 1
+    assert _category(client, "painting")["visit_fee"] == cat["visit_fee"]
 
 
 def test_admin_catalogue_extras(client):

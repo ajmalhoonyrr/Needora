@@ -13,6 +13,7 @@ class Role:
 class AccountStatus:
     ACTIVE = "ACTIVE"
     SUSPENDED = "SUSPENDED"
+    DEACTIVATED = "DEACTIVATED"  # by the user, signing in again brings it back
     CLOSED = "CLOSED"
 
 

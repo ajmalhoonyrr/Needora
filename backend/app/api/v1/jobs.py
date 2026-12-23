@@ -17,6 +17,7 @@ from app.schemas.requests import DisputeIn, JobCreate, MessageIn, NoteIn, Reason
 from app.schemas.views import dispute_view, iso, job_card, job_detail, message_view, payment_view, pro_card, quote_view, review_view
 from app.services import jobs as job_service
 from app.services import matching, work
+from app.services.checkout import stop_for_cash
 from app.services.events import queue_event
 from app.services.notify import notify
 from app.services.platform import get_setting, new_code
@@ -204,20 +205,16 @@ def reject_completion(job_id: str, body: ReasonIn, user: Profile = Depends(requi
 
 @router.post("/payments/{payment_id}/confirm-cash")
 def confirm_cash(payment_id: str, user: Profile = Depends(current_user), db: Session = Depends(get_db)):
-    payment = db.get(Payment, _id(payment_id))
+    # locked, so an online payment arriving at the same moment has to wait
+    payment = db.get(Payment, _id(payment_id), with_for_update={"of": Payment})
     if payment is None:
         raise not_found("Payment")
     job, side = job_service.job_access(db, payment.job_id, user)
     job_service.require_side(side, "customer", "pro")
+    stop_for_cash(db, payment)
     work.confirm_cash(db, payment, side, user.id)
     db.commit()
     return payment_view(payment, side)
-
-
-@router.post("/payments/checkout")
-def online_checkout():
-    # Online payments come after the cash pilot (guide 5.6). Kept here so the apps know the route.
-    raise ApiError(501, "ONLINE_PAYMENT_NOT_READY", "Online payment is not available yet. Please pay cash on completion.")
 
 
 @router.get("/payments")

@@ -27,16 +27,11 @@ class LeaveController extends GetxController {
       kind: DialogKind.danger,
     );
     if (!ok) return;
-    if (!delete) {
-      // no deactivate route on the backend yet (see backend-gaps.md)
-      AppToast.show('Deactivation is not available yet. You can sign out or delete the account.', error: true);
-      return;
-    }
     working.value = true;
     String message;
     try {
       // DELETE /me records the request, the team closes the account within 7 days
-      message = await _session.requestDeletion();
+      message = delete ? await _session.requestDeletion() : await _session.deactivate();
     } on ApiException catch (e) {
       working.value = false;
       AppToast.show(e.message, error: true);

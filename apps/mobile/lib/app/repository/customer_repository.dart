@@ -192,21 +192,58 @@ class CustomerRepository {
     return fresh;
   }
 
+  Future<void> loadWaitlist() async {
+    final res = await _api.get('/me/waitlist') as Map;
+    waitlist.assignAll([for (final slug in res['items'] as List) '$slug']);
+  }
+
+  /// Saved on the server so the team sees where the demand is.
+  Future<void> joinWaitlist(String slug) async {
+    await _api.post('/me/waitlist', {'category_slug': slug});
+    waitlist.add(slug);
+  }
+
   // Request flow
 
   void startDraft() => draft = RequestDraft();
 
-  /// POST /ai/intake. The AI module is not ready yet, so this only tells us
-  /// whether the text sounds like an emergency (gas, fire, shock).
-  Future<void> checkSafety() async {
+  /// POST /ai/intake: danger check, service guess and follow-up questions.
+  /// If AI is off, over its daily limit or offline the customer simply picks
+  /// the service himself.
+  Future<void> runIntake() async {
+    draft
+      ..aiResultId = null
+      ..aiGuesses = []
+      ..questions = []
+      ..questionsFor = null
+      ..emergency = false
+      ..safetyMessage = '';
     try {
-      final res = await _api.post('/ai/intake', {'description': draft.description}) as Map;
+      final res = await _api.post('/ai/intake', {
+        'description': draft.description,
+        if (draft.categoryId != null) 'category_slug': draft.categoryId,
+      }) as Map;
       draft.emergency = res['status'] == 'EMERGENCY';
       draft.safetyMessage = (res['message'] as String?) ?? '';
+      draft.aiResultId = res['assessment_id'] as String?;
+      draft.aiGuesses = [for (final c in (res['candidates'] as List? ?? const [])) '${c['slug']}'];
+      draft.questionsFor = draft.categoryId ?? res['suggested_slug'] as String?;
+      if (draft.questionsFor != null) draft.questions = AiQuestion.listFrom(res['questions']);
+      if (res['urgency'] == 'URGENT') draft.urgent = true;
     } on ApiException {
-      // AI_NOT_READY: the customer picks / confirms the category instead
-      draft.emergency = false;
+      // manual selection
     }
+  }
+
+  /// The fixed questions of a service, when the customer picked another one.
+  Future<void> loadQuestions(String slug) async {
+    try {
+      final res = await _api.get('/ai/questions/$slug') as Map;
+      draft.questions = AiQuestion.listFrom(res['questions']);
+    } on ApiException {
+      draft.questions = [];
+    }
+    draft.questionsFor = slug;
   }
 
   /// Uploads the photos, video and voice notes, then POST /jobs.
@@ -222,6 +259,7 @@ class CustomerRepository {
     List<String> voiceNotes = const [],
     String? video,
     String language = 'English',
+    String? aiResultId,
   }) async {
     final address = defaultAddressOrNull;
     if (address == null) {
@@ -246,6 +284,7 @@ class CustomerRepository {
       if (when != null) 'preferred_from': when.toUtc().toIso8601String(),
       'media': media,
       'customer_confirmed_category': true,
+      if (aiResultId != null) 'ai_assessment_id': aiResultId,
     }) as Map;
     final job = _keepJob(res);
     currentJobId.value = job.id;
@@ -297,7 +336,7 @@ class CustomerRepository {
     _keepJob(await _api.post('/jobs/${job.id}/completion/reject', {'reason': reason}) as Map);
   }
 
-  /// Not in the backend yet (see backend-gaps.md), the error message is shown.
+  /// Moves the visit, allowed until the pro is on his way.
   Future<void> reschedule(CustomerJob job, DateTime when) async {
     _keepJob(await _api.post('/jobs/${job.id}/reschedule', {'preferred_from': when.toUtc().toIso8601String()}) as Map);
   }
@@ -317,10 +356,51 @@ class CustomerRepository {
     return record;
   }
 
-  /// Online payment is pending on the backend, this returns its message.
-  Future<void> payOnline(CustomerJob job) async {
-    await _api.post('/payments/checkout', {'payment_id': job.paymentId});
+  // Online payment
+
+  final onlinePayment = false.obs;
+
+  /// The server uses the practice checkout, no real money moves.
+  final testPayment = false.obs;
+
+  Future<void> loadPaymentOptions() async {
+    try {
+      final res = await _api.get('/payments/options') as Map;
+      onlinePayment.value = res['online'] == true;
+      testPayment.value = res['test_mode'] == true;
+    } on ApiException {
+      onlinePayment.value = false;
+    }
   }
+
+  /// POST /payments/checkout. Returns the page the customer pays on.
+  Future<String> startCheckout(CustomerJob job, String channel) async {
+    final paymentId = job.paymentId ?? (job.id.isEmpty ? null : (await loadJob(job.id)).paymentId);
+    if (paymentId == null) throw const ApiException(0, 'NO_PAYMENT', 'The payment is created after you confirm the work.');
+    final res = await _api.post('/payments/checkout', {'payment_id': paymentId, 'channel': channel}) as Map;
+    return (res['checkout'] as Map)['url'] as String;
+  }
+
+  /// GET /payments/{id}/checkout. The server decides if it is paid, not the app.
+  /// Returns the state of the last try (OPEN, PAID, FAILED...) and the receipt.
+  Future<(String, PaymentRecord)> checkoutState(CustomerJob job) async {
+    final res = await _api.get('/payments/${job.paymentId}/checkout') as Map;
+    final record = _paymentFrom(res['payment'] as Map);
+    if (record.settled) {
+      payments.removeWhere((p) => p.id == record.id);
+      payments.insert(0, record);
+      await loadJob(job.id);
+    }
+    return (((res['checkout'] as Map?)?['status'] as String?) ?? '', record);
+  }
+
+  static String payMethodName(Object? method) => switch (method) {
+        'CASH' => 'Cash',
+        'CARD' => 'Card',
+        'JAZZCASH' => 'JazzCash',
+        'EASYPAISA' => 'Easypaisa',
+        _ => 'Online',
+      };
 
   Future<void> rateJob(CustomerJob job, int stars, {String text = '', List<String> tags = const []}) async {
     await _api.post('/jobs/${job.id}/reviews', {'rating': stars, 'text': text, 'tags': tags});
@@ -469,7 +549,7 @@ class CustomerRepository {
       jobId: jobId,
       title: (p['job_title'] as String?) ?? '',
       date: at == null ? '' : Fmt.date(at),
-      method: p['method'] == 'CASH' ? 'Cash' : '${p['method']}',
+      method: '${payMethodName(p['method'])}${p['test_mode'] == true ? ' (test)' : ''}',
       amount: (p['amount'] as num?)?.toInt() ?? 0,
       proName: j?.proId == null ? '' : pro(j!.proId).name,
       status: (p['status'] as String?) ?? '',
@@ -696,7 +776,7 @@ class CustomerRepository {
     final address = (d['address'] as Map?) ?? const {};
     final status = (d['status'] as String?) ?? '';
     final done = _time(booking?['completed_at']) ?? _time(d['updated_at']);
-    final paid = payment != null && (payment['status'] == 'CASH_CONFIRMED' || payment['customer_confirmed_at'] != null);
+    final paid = payment != null && (payment['status'] == 'CASH_CONFIRMED' || payment['status'] == 'PAID' || payment['customer_confirmed_at'] != null);
 
     final job = CustomerJob(
       id: d['id'] as String,
@@ -711,7 +791,7 @@ class CustomerRepository {
       visitFee: (d['visit_fee'] as num?)?.toInt() ?? 0,
       quote: shown == null ? [] : _quoteLines(shown),
       paid: paid ? (payment['amount'] as num?)?.toInt() : null,
-      payMethod: payment == null ? null : (payment['method'] == 'CASH' ? 'Cash' : '${payment['method']}'),
+      payMethod: payment == null ? null : payMethodName(payment['method']),
       rating: (review?['rating'] as num?)?.toDouble(),
       completedOn: done == null ? null : Fmt.shortDate(done),
     );
